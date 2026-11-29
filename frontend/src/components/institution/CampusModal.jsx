@@ -279,7 +279,7 @@ export default function CampusModal({ isOpen, onClose, onSave, campus }) {
           {/* Es Sede Principal Checkbox */}
           <div className="rounded-xl border border-sand-line bg-cream/40 p-3 flex items-center justify-between">
             <div>
-              <span className="block text-xs font-bold text-ink">Sede Principal / Rectoría</span>
+              <span className="block text-xs font-bold text-ink">Sede Principal</span>
               <span className="block text-[0.7rem] text-secondary">
                 Marcar como la sede central administrativa de la institución
               </span>

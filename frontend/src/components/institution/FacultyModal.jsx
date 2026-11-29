@@ -1,13 +1,5 @@
 import { useEffect, useState } from 'react';
 
-const ACCENT_COLORS = [
-  { id: 'terracotta', label: 'Institucional', bg: 'bg-sand text-terracotta-dark border-sand-line' },
-  { id: 'ochre', label: 'Verde Sabio', bg: 'bg-emerald-50 text-emerald-900 border-emerald-300' },
-  { id: 'cocoa', label: 'Cacao Profundo', bg: 'bg-stone-200 text-stone-900 border-stone-300' },
-  { id: 'emerald', label: 'Esmeralda', bg: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
-  { id: 'rose', label: 'Coral / Rosa', bg: 'bg-rose-100 text-rose-800 border-rose-300' },
-];
-
 export default function FacultyModal({ isOpen, onClose, faculty, onSave }) {
   const isEditing = Boolean(faculty);
 
@@ -18,7 +10,6 @@ export default function FacultyModal({ isOpen, onClose, faculty, onSave }) {
     office: '',
     status: 'active',
     description: '',
-    accentColor: 'terracotta',
   });
 
   const [errors, setErrors] = useState({});
@@ -36,7 +27,6 @@ export default function FacultyModal({ isOpen, onClose, faculty, onSave }) {
         office: faculty.office || '',
         status: faculty.status || 'active',
         description: faculty.description || '',
-        accentColor: faculty.accentColor || 'terracotta',
       });
     } else {
       setForm({
@@ -47,7 +37,6 @@ export default function FacultyModal({ isOpen, onClose, faculty, onSave }) {
         office: '',
         status: 'active',
         description: '',
-        accentColor: 'terracotta',
       });
     }
     setErrors({});
@@ -240,31 +229,6 @@ export default function FacultyModal({ isOpen, onClose, faculty, onSave }) {
                 placeholder="Ej: Edificio D · Piso 2, Oficina 201"
                 className={inputClass}
               />
-            </div>
-          </div>
-
-          {/* Color Distintivo */}
-          <div>
-            <label className="block text-xs font-bold text-ink mb-1.5">
-              Identificador Visual / Color:
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {ACCENT_COLORS.map((c) => {
-                const active = form.accentColor === c.id;
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => setForm({ ...form, accentColor: c.id })}
-                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
-                      active ? `${c.bg} shadow-xs ring-2 ring-cocoa/30` : 'border-sand-line bg-cream/40 text-secondary hover:text-ink'
-                    }`}
-                  >
-                    <span className="size-2 rounded-full bg-current" />
-                    <span>{c.label}</span>
-                  </button>
-                );
-              })}
             </div>
           </div>
 

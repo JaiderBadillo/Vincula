@@ -22,6 +22,19 @@ def _exec_result(scalar=None):
 
 
 class InstitutionStructureServiceTests(unittest.IsolatedAsyncioTestCase):
+    async def test_program_sites_must_all_belong_to_the_institution(self):
+        a, b = (SimpleNamespace(id=uuid.uuid4()) for _ in range(2))
+        res = MagicMock()
+        res.scalars.return_value.all.return_value = [b, a]
+        session = MagicMock()
+        session.execute = AsyncMock(return_value=res)
+        ids = [str(a.id), str(b.id), str(a.id)]
+
+        self.assertEqual(await InstitutionService._validar_sedes(session, uuid.uuid4(), ids), [a, b])
+        for bad in ([], [str(a.id), str(uuid.uuid4()), str(b.id)]):
+            with self.assertRaises(HTTPException):
+                await InstitutionService._validar_sedes(session, uuid.uuid4(), bad)
+
     async def test_delete_facultad_refused_when_programs_exist(self):
         ies_id = str(uuid.uuid4())
         fac_id = str(uuid.uuid4())
