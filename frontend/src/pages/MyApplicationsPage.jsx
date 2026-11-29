@@ -547,7 +547,6 @@ export default function MyApplicationsPage() {
                               <h2 className="m-0 font-display text-base font-bold leading-tight">
                                 {selectedApp.companyName}
                               </h2>
-                              <i className="bx bxs-badge-check text-lime text-sm" />
                             </div>
                             <span className="text-xs text-white/70 block">
                               {selectedApp.companySector} · {selectedApp.location}

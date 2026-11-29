@@ -451,10 +451,15 @@ export default function InstitutionGraduateValidationPage() {
                                   {student.studentCode}
                                 </span>
                               )}
-                              {student.status === 'approved' && (
+                              {student.status === 'approved' && student.sello_digital && (
                                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 text-[0.65rem] font-bold">
                                   <i className="bx bxs-check-shield text-xs text-emerald-600" />
                                   <span>Sello Digital Activo</span>
+                                </span>
+                              )}
+                              {student.status === 'approved' && !student.sello_digital && (
+                                <span className="inline-flex items-center rounded-full border border-line bg-panel px-2 py-0.5 text-[0.65rem] font-bold text-secondary">
+                                  Aprobado sin sello digital
                                 </span>
                               )}
                               {student.status === 'rejected' && (

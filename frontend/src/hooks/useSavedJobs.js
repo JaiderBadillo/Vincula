@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { vacancyService } from '../services/vacancyService.js';
 import { mapPublicVacancy } from '../utils/publicVacancies.js';
+import { mapVacancyDetail } from '../utils/vacancyDetail.js';
 
 const STORAGE_KEY = 'vincula.savedJobs.v1';
 const SYNC_EVENT = 'vincula:saved-jobs-updated';
@@ -51,7 +52,8 @@ export function useSavedJobs() {
     vacancyService
       .getPublicVacancies({ limit: 50 })
       .then((res) => {
-        if (active) setPublicJobs((res?.items || []).map(mapPublicVacancy));
+        // La ficha necesita requisitos y competencias; la tarjeta, los campos del catálogo público.
+        if (active) setPublicJobs((res?.items || []).map((v) => ({ ...mapVacancyDetail(v), ...mapPublicVacancy(v) })));
       })
       .catch(() => {
         if (active) setPublicJobs([]);

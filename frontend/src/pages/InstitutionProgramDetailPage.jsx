@@ -28,8 +28,10 @@ export default function InstitutionProgramDetailPage() {
   const r = data?.report;
   const o = data?.outcomes;
   const tone = coverageTone(r?.indice_pertinencia);
-  const gaps = (r?.demanda || []).filter((d) => d.cobertura === 'brecha' && d.categoria === 'tecnica');
-  const covered = (r?.demanda || []).filter((d) => d.cobertura !== 'brecha' && d.categoria === 'tecnica');
+  const technical = (r?.demanda || []).filter((d) => d.categoria === 'tecnica');
+  const gaps = technical.filter((d) => d.cobertura === 'brecha');
+  const related = technical.filter((d) => d.cobertura === 'afin'); // el pensum enseña el área, no la herramienta
+  const covered = technical.filter((d) => d.cobertura === 'directa');
 
   return (
     <InstitutionPortalLayout activePage="competencias">
@@ -44,7 +46,7 @@ export default function InstitutionProgramDetailPage() {
               <>
                 <h1 className="m-0 mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">{r.programa_nombre}</h1>
                 <p className="m-0 mt-1 text-sm text-body-muted">
-                  {o.egresados_registrados} egresados · {o.egresados_contratados} contratados a través de Vincula · {r.total_vacantes_abiertas} vacantes abiertas dirigidas al programa
+                  {o.egresados_registrados} egresados · {o.egresados_contratados} contratados a través de Vincula · {r.vacantes_dirigidas} {r.vacantes_dirigidas === 1 ? 'vacante abierta dirigida' : 'vacantes abiertas dirigidas'} al programa
                 </p>
 
                 {r.indice_pertinencia == null ? (
@@ -63,15 +65,20 @@ export default function InstitutionProgramDetailPage() {
                       <div className="mt-4 h-2 overflow-hidden rounded-full bg-panel"><div className={`h-full rounded-full ${tone.bar}`} style={{ width: `${r.indice_pertinencia}%` }} /></div>
                       <p className="m-0 mt-2 text-xs text-secondary">Calculado sobre {r.total_vacantes_analizadas} vacantes · confianza {r.confianza}{r.pensum_version ? ` · pensum ${r.pensum_version}` : ''}</p>
                     </section>
-                    <div className="mt-9 grid grid-cols-1 gap-10 md:grid-cols-2">
+                    <div className="mt-9 grid grid-cols-1 gap-10 md:grid-cols-3">
                       <section>
                         <h2 className="m-0 font-display text-lg font-bold text-ink">Sin cubrir <span className="text-sm font-medium text-secondary">{gaps.length}</span></h2>
                         <p className="m-0 mt-1 text-xs text-secondary">Las empresas las piden y el plan de estudios no las enseña.</p>
                         <SkillList items={gaps} tone="bg-rose-500" empty="Sin brechas detectadas." />
                       </section>
                       <section>
-                        <h2 className="m-0 font-display text-lg font-bold text-ink">Cubiertas <span className="text-sm font-medium text-secondary">{covered.length}</span></h2>
-                        <p className="m-0 mt-1 text-xs text-secondary">Ya están en el pensum y tienen demanda.</p>
+                        <h2 className="m-0 font-display text-lg font-bold text-ink">Solo el área <span className="text-sm font-medium text-secondary">{related.length}</span></h2>
+                        <p className="m-0 mt-1 text-xs text-secondary">El pensum enseña el tema, pero no declara esa herramienta. Cuentan la mitad.</p>
+                        <SkillList items={related} tone="bg-amber-500" empty="Ninguna queda a medias." />
+                      </section>
+                      <section>
+                        <h2 className="m-0 font-display text-lg font-bold text-ink">En el pensum <span className="text-sm font-medium text-secondary">{covered.length}</span></h2>
+                        <p className="m-0 mt-1 text-xs text-secondary">Ya están en el plan de estudios y tienen demanda.</p>
                         <SkillList items={covered} tone="bg-emerald-600" empty="Ninguna competencia demandada está cubierta todavía." />
                       </section>
                     </div>

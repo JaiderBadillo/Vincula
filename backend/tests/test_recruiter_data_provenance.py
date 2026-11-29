@@ -1,5 +1,6 @@
 import unittest
 import uuid
+from datetime import datetime, timezone
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -86,6 +87,33 @@ class RecruiterNoPhantomRecordsTests(unittest.IsolatedAsyncioTestCase):
             await VacancyATSService.create_vacancy(session, str(company_id), 'aprobado', payload)
         self.assertEqual(error.exception.status_code, 422)
         session.add.assert_not_called()
+
+    async def test_application_stores_the_affinity_of_the_engine(self):
+        def found(value):
+            result = MagicMock()
+            result.scalar_one_or_none.return_value = value
+            return result
+
+        graduate = SimpleNamespace(id=uuid.uuid4(), nombre_completo='Egresado de prueba', correo_personal=None, telefono=None)
+        vacancy = SimpleNamespace(id=uuid.uuid4(), id_convenio=None, estado='abierta', id_empresa=uuid.uuid4(),
+                                  total_postulantes=0, titulo='Vacante de prueba', codigo_vacante='VAC-1')
+        company = SimpleNamespace(estado='aprobado', nombre_comercial='Empresa de prueba', razon_social='Empresa de prueba')
+        session = AsyncMock()
+        session.add = MagicMock()
+        session.execute.side_effect = [found(graduate), found(vacancy), found(company), found(None)]
+
+        async def refresh(obj):
+            obj.postulado_en = obj.actualizado_en = datetime.now(timezone.utc)
+        session.refresh.side_effect = refresh
+
+        with patch('app.modules.ai_engine.services.TalentMatcherService.calculate_match',
+                   return_value=SimpleNamespace(porcentaje_afinidad=72)) as engine, \
+                patch.object(VacancyATSService, '_notify_application_created', new_callable=AsyncMock), \
+                patch('app.modules.vacancies_ats.services.PostulacionResponse', MagicMock()):
+            await VacancyATSService.postular_egresado(session, str(uuid.uuid4()), str(vacancy.id))
+
+        engine.assert_called_once_with(graduate, vacancy)
+        self.assertEqual(session.add.call_args_list[0].args[0].porcentaje_afinidad, 72)
 
     async def test_unknown_vacancy_cannot_create_fake_application(self):
         graduate = SimpleNamespace(id=uuid.uuid4())

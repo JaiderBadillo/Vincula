@@ -101,7 +101,7 @@ export default function InstitutionAdminProgramsPage() {
 
       if (q) {
         const matchName = prog.name.toLowerCase().includes(q);
-        const matchCode = prog.code.toLowerCase().includes(q);
+        const matchCode = [prog.code, prog.sniesCode].some((code) => String(code || '').toLowerCase().includes(q));
         const matchFaculty = prog.faculty.toLowerCase().includes(q);
         const matchCampus = prog.campus?.toLowerCase().includes(q);
 
@@ -118,7 +118,7 @@ export default function InstitutionAdminProgramsPage() {
     } else if (sortBy === 'rate') {
       list.sort((a, b) => (b.employmentRate || 0) - (a.employmentRate || 0));
     } else if (sortBy === 'code') {
-      list.sort((a, b) => a.code.localeCompare(b.code));
+      list.sort((a, b) => String(a.sniesCode || '').localeCompare(String(b.sniesCode || '')));
     }
 
     return list;
@@ -455,7 +455,8 @@ export default function InstitutionAdminProgramsPage() {
                           <span className="text-secondary/50">•</span>
                           <span>{prog.level}</span>
                           <span className="text-secondary/50">•</span>
-                          <span className="font-mono text-ink">SNIES {prog.code}</span>
+                          <span className="font-mono text-ink">{prog.sniesCode ? `SNIES ${prog.sniesCode}` : 'Sin SNIES'}</span>
+                          {prog.code && prog.code !== prog.sniesCode && <span className="font-mono">· Código {prog.code}</span>}
                           {prog.modality && (
                             <>
                               <span className="text-secondary/50">•</span>

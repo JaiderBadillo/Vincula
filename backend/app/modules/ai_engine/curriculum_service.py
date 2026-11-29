@@ -300,6 +300,7 @@ class CurriculumTraceabilityService:
             total_semestres=len(semesters),
             total_asignaturas=total_subjects,
             total_vacantes_abiertas=len(vacantes),
+            vacantes_dirigidas=len(relevantes),
             total_vacantes_analizadas=n,
             vacantes_alta_cobertura=vacantes_alta,
             indice_pertinencia=indice,

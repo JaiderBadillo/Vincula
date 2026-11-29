@@ -46,8 +46,10 @@ async def panel_async(session: AsyncSession, iid: str) -> Dict[str, Any]:
     contrataciones_mes = await uno(f"""SELECT COUNT(DISTINCT po.id_egresado) FROM postulaciones po
         WHERE po.fase_actual = 'contratado' AND po.actualizado_en >= now() - interval '30 days'
           AND po.id_egresado IN ({_EGRESADOS_IES})""")
+    # Va debajo de "En búsqueda": quien ya fue contratado no cuenta aunque tenga otro proceso abierto.
     postulando = await uno(f"""SELECT COUNT(DISTINCT po.id_egresado) FROM postulaciones po
-        WHERE po.fase_actual NOT IN ('contratado', 'descartados') AND po.id_egresado IN ({_EGRESADOS_IES})""")
+        WHERE po.fase_actual NOT IN ('contratado', 'descartados') AND po.id_egresado IN ({_EGRESADOS_IES})
+          AND NOT EXISTS (SELECT 1 FROM postulaciones h WHERE h.id_egresado = po.id_egresado AND h.fase_actual = 'contratado')""")
     pendientes = await solicitudes_convenio_async(session, iid, "pendiente", limite=5)
 
     return {"resumen": colocacion["resumen"], "facultades": colocacion["facultades"], "egresados_nuevos_mes": nuevos_mes,

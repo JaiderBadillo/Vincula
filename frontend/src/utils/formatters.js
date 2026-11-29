@@ -12,16 +12,15 @@ export function formatApplicationDate(date) {
   return `${values.day} ${values.month.replace('.', '')} ${values.year}`;
 }
 
-/** Días que faltan hasta una fecha `YYYY-MM-DD` (negativo si ya pasó, null si no hay fecha). */
-export function daysUntil(date) {
-  if (!date) return null;
-  const target = new Date(`${String(date).slice(0, 10)}T23:59:59`);
-  if (Number.isNaN(target.getTime())) return null;
-  const diff = target.getTime() - Date.now();
-  return Math.ceil(diff / (1000 * 60 * 60 * 24));
-}
-
 const todayInColombia = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });
+
+/** Días de calendario hasta una fecha `YYYY-MM-DD`: 0 es hoy, negativo si ya pasó, null si no hay fecha. */
+export function daysUntil(date, today = todayInColombia()) {
+  if (!date) return null;
+  const target = Date.parse(`${String(date).slice(0, 10)}T00:00:00Z`);
+  if (Number.isNaN(target)) return null;
+  return Math.round((target - Date.parse(`${today}T00:00:00Z`)) / 86400000);
+}
 
 /** Una entrevista (`YYYY-MM-DD`) cuenta como pasada desde el día siguiente a la cita. */
 export function isPastInterview(date, today = todayInColombia()) {

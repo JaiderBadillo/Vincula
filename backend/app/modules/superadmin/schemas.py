@@ -34,6 +34,12 @@ class DocumentAuditItem(BaseModel):
     secure_url: Optional[str] = None
 
 
+class AuditLogItem(BaseModel):
+    accion: str  # 'subsanacion_solicitada', 'subsanacion_radicada', 'aprobacion_oficial', 'rechazo'
+    fecha: Optional[str] = None
+    observaciones: Optional[str] = None
+
+
 class CompanyAuditItem(BaseModel):
     id: str
     radicado: str
@@ -60,6 +66,7 @@ class CompanyAuditItem(BaseModel):
     sla_texto: str
     motivo_subsanacion: Optional[str] = None
     documentos: List[DocumentAuditItem] = []
+    historial: List[AuditLogItem] = []
 
 
 class InstitutionAuditItem(BaseModel):
@@ -86,6 +93,7 @@ class InstitutionAuditItem(BaseModel):
     sla_texto: str
     motivo_subsanacion: Optional[str] = None
     documentos: List[DocumentAuditItem] = []
+    historial: List[AuditLogItem] = []
 
 
 class SecureUrlResponse(BaseModel):

@@ -1059,13 +1059,15 @@ class VacancyATSService:
                 detail={"codigo": "POSTULACION_DUPLICADA", "mensaje": "Ya te has postulado previamente a esta vacante laboral."}
             )
 
-        # 4. Crear la postulación
+        # 4. Crear la postulación, con la misma afinidad que ve el egresado en el catálogo
+        from app.modules.ai_engine.services import TalentMatcherService  # aquí para evitar un import circular
+
         nueva_postulacion = Postulacion(
             id_vacante=vac_uuid,
             id_egresado=egresado.id,
             id_hoja_vida=uuid.UUID(str(id_hoja_vida)) if id_hoja_vida else None,
             fase_actual="en_revision",
-            porcentaje_afinidad=0,
+            porcentaje_afinidad=TalentMatcherService.calculate_match(egresado, vacante).porcentaje_afinidad,
         )
         session.add(nueva_postulacion)
         await session.flush()

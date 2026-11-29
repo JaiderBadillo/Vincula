@@ -158,10 +158,12 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               
-              <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/20 px-3 py-1 text-[0.68rem] font-bold text-white">
-                <i className="bx bxs-badge-check text-lime text-sm" aria-hidden="true" />
-                Candidato Verificado
-              </div>
+              {profile.isVerified && (
+                <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/20 px-3 py-1 text-[0.68rem] font-bold text-white">
+                  <i className="bx bxs-badge-check text-lime text-sm" aria-hidden="true" />
+                  Título verificado
+                </div>
+              )}
             </div>
 
             {/* Candidate Identity Block */}
@@ -216,10 +218,12 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
                       <h1 className="m-0 font-display text-xl sm:text-2xl font-bold text-ink">
                         {profile.fullName}
                       </h1>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[0.65rem] font-bold text-emerald-700">
-                        <span className="size-1.5 rounded-full bg-emerald-600 animate-pulse" />
-                        En búsqueda activa
-                      </span>
+                      {showOpenToWork && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[0.65rem] font-bold text-emerald-700">
+                          <span className="size-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                          En búsqueda activa
+                        </span>
+                      )}
                     </div>
 
                     <p className="m-0 mt-1 font-display text-sm sm:text-base font-semibold text-blue-muted">
@@ -422,21 +426,20 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
                         <h4 className="m-0 font-display text-sm font-bold text-ink">
                           {profile.institution || profile.university || 'Institución Universitaria'}
                         </h4>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.2 text-[0.62rem] font-bold text-emerald-800">
-                          <i className="bx bxs-badge-check text-green text-xs" /> Formación Acreditada
-                        </span>
+                        {profile.isVerified && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.2 text-[0.62rem] font-bold text-emerald-800">
+                            <i className="bx bxs-badge-check text-green text-xs" /> Formación Acreditada
+                          </span>
+                        )}
                       </div>
                       <p className="m-0 mt-0.5 text-xs font-semibold text-blue-muted">
                         {profile.program}
                       </p>
                       <p className="m-0 mt-0.5 text-[0.7rem] text-secondary">
-                        {profile.faculty ? `${profile.faculty} · ` : ''}Graduado {profile.graduationYear}
+                        {[profile.faculty, profile.graduationYear && `Graduado ${profile.graduationYear}`].filter(Boolean).join(' · ')}
                       </p>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full bg-green/10 border border-green/20 px-2.5 py-0.5 text-[0.62rem] font-bold text-green-dark">
-                    Título Oficial
-                  </span>
                 </div>
 
                 {profile.thesis && (
@@ -575,13 +578,6 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
                         </span>
                       ))}
                     </div>
-                  </div>
-
-                  <div>
-                    <span className="text-[0.65rem] font-bold uppercase text-secondary block mb-1">Disponibilidad de ingreso:</span>
-                    <span className="font-bold text-ink bg-white border border-line px-2 py-0.5 rounded-md inline-block">
-                      {prefs.availability || 'Inmediata'}
-                    </span>
                   </div>
 
                   {prefs.cities?.length > 0 && (

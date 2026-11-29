@@ -112,7 +112,7 @@ export default function GraduateDashboard() {
                 <span className="text-lime">Tenemos algunas vacantes para ti</span>
               </>
             )}
-            subtitle="Aquí puedes ver un resumen de tu actividad, tus convocatorias guardadas, subir tu hoja de vida y explorar nuevas oportunidades con convenios institucionales."
+            subtitle="Aquí puedes ver un resumen de tu actividad, tus convocatorias guardadas, subir tu hoja de vida y explorar nuevas oportunidades."
           />
         </div>
 
