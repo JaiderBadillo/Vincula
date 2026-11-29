@@ -11,6 +11,7 @@ function mapApiProgram(p) {
     id: p.id,
     facultyId: p.id_facultad,
     campusId: p.id_sede,
+    campusIds: p.sedes_ids || [p.id_sede],
     code: p.codigo_interno || p.codigo_snies,
     sniesCode: p.codigo_snies,
     name: p.nombre,
@@ -126,12 +127,12 @@ export function useInstitutionPrograms() {
   }, []);
 
   const addProgram = useCallback(async (newProg) => {
-    if (!newProg.facultyId || !newProg.campusId) {
+    if (!newProg.facultyId || !newProg.campusIds?.length) {
       throw new Error('Selecciona la facultad y la sede del programa.');
     }
     const created = await institutionService.createPrograma({
       id_facultad: newProg.facultyId,
-      id_sede: newProg.campusId,
+      sedes_ids: newProg.campusIds,
       codigo_interno: newProg.code,
       codigo_snies: newProg.sniesCode || newProg.code,
       nombre: newProg.name,
@@ -158,7 +159,7 @@ export function useInstitutionPrograms() {
   const updateProgram = useCallback(async (id, patch) => {
     const updated = await institutionService.updatePrograma(id, {
       id_facultad: patch.facultyId,
-      id_sede: patch.campusId,
+      sedes_ids: patch.campusIds,
       nombre: patch.name,
       codigo_interno: patch.code,
       codigo_snies: patch.sniesCode || patch.code,

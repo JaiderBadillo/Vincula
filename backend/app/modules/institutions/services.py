@@ -10,7 +10,7 @@ import math
 import hashlib
 from datetime import datetime, timezone
 from fastapi import HTTPException, status
-from sqlalchemy import select, desc, func, update, delete
+from sqlalchemy import select, desc, func, update, delete, or_
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -195,7 +195,7 @@ class InstitutionService:
 
         programas = (await session.execute(
             select(func.count()).select_from(ProgramaAcademico).where(
-                ProgramaAcademico.id_sede == val_sede,
+                or_(ProgramaAcademico.id_sede == val_sede, ProgramaAcademico.sedes.any(SedeInstitucion.id == val_sede)),
                 ProgramaAcademico.id_institucion == val_ies,
             )
         )).scalar() or 0
@@ -367,6 +367,39 @@ class InstitutionService:
     # 3. PROGRAMAS ACADÉMICOS (SNIES)
     # =========================================================================
 
+    @staticmethod
+    def _campos_sede(prog) -> Dict[str, Any]:
+        sedes = sorted(prog.sedes, key=lambda s: (s.id != prog.id_sede, s.nombre)) or ([prog.sede] if prog.sede else [])
+        return {
+            "id_sede": str(prog.id_sede),
+            "sedes_ids": [str(s.id) for s in sedes],
+            "nombre_sede": ", ".join(s.nombre for s in sedes) or "Sin sede",
+        }
+
+    @staticmethod
+    async def _validar_sedes(session: AsyncSession, val_ies: uuid.UUID, ids: List[str]) -> list:
+        """Devuelve las sedes pedidas, en el mismo orden; todas deben ser de la institución."""
+        try:
+            vals = list(dict.fromkeys(uuid.UUID(str(i)) for i in ids))
+        except ValueError:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail={"codigo": "ID_SEDE_INVALIDO", "mensaje": "El ID de la sede no es un UUID válido."})
+        encontradas = {}
+        if vals:
+            res = await session.execute(
+                select(SedeInstitucion).where(SedeInstitucion.id.in_(vals), SedeInstitucion.id_institucion == val_ies)
+            )
+            encontradas = {s.id: s for s in res.scalars().all()}
+        if not vals or len(encontradas) != len(vals):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail={
+                    "codigo": "SEDE_NO_ENCONTRADA",
+                    "titulo": "Sede Institucional No Válida",
+                    "mensaje": "Selecciona al menos una sede registrada en tu institución.",
+                }
+            )
+        return [encontradas[v] for v in vals]
+
     @classmethod
     async def list_programas(
         cls,
@@ -390,7 +423,8 @@ class InstitutionService:
                 pass
         if id_sede and id_sede != "all":
             try:
-                base_filters.append(ProgramaAcademico.id_sede == uuid.UUID(id_sede))
+                val_filtro = uuid.UUID(id_sede)
+                base_filters.append(or_(ProgramaAcademico.id_sede == val_filtro, ProgramaAcademico.sedes.any(SedeInstitucion.id == val_filtro)))
             except ValueError:
                 pass
         if nivel_formacion and nivel_formacion != "all":
@@ -425,8 +459,7 @@ class InstitutionService:
                     id_institucion=str(p.id_institucion),
                     id_facultad=str(p.id_facultad),
                     nombre_facultad=p.facultad.nombre if p.facultad else "Sin facultad",
-                    id_sede=str(p.id_sede),
-                    nombre_sede=p.sede.nombre if p.sede else "Sin sede",
+                    **cls._campos_sede(p),
                     codigo_interno=p.codigo_interno,
                     codigo_snies=p.codigo_snies,
                     nombre=p.nombre,
@@ -478,8 +511,7 @@ class InstitutionService:
             id_institucion=str(p.id_institucion),
             id_facultad=str(p.id_facultad),
             nombre_facultad=p.facultad.nombre if p.facultad else "Sin facultad",
-            id_sede=str(p.id_sede),
-            nombre_sede=p.sede.nombre if p.sede else "Sin sede",
+            **cls._campos_sede(p),
             codigo_interno=p.codigo_interno,
             codigo_snies=p.codigo_snies,
             nombre=p.nombre,
@@ -522,28 +554,8 @@ class InstitutionService:
                 }
             )
 
-        # 2. Validar existencia y pertenencia de la sede
-        try:
-            val_sede = uuid.UUID(str(payload.id_sede))
-        except ValueError:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail={"codigo": "ID_SEDE_INVALIDO", "mensaje": "El ID de la sede no es un UUID válido."}
-            )
-        sede = (await session.execute(
-            select(SedeInstitucion).where(SedeInstitucion.id == val_sede, SedeInstitucion.id_institucion == val_ies)
-        )).scalar_one_or_none()
-        if not sede:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail={
-                    "codigo": "SEDE_NO_ENCONTRADA",
-                    "titulo": "Sede Institucional No Válida",
-                    "mensaje": "La sede seleccionada no existe o no corresponde a esta institución.",
-                    "motivo": "El registro calificado del programa ante el MEN exige especificar la sede autorizada de oferta.",
-                    "accion_sugerida": "Registra una sede institucional antes de crear el programa."
-                }
-            )
+        # 2. Validar existencia y pertenencia de las sedes
+        sedes = await cls._validar_sedes(session, val_ies, payload.sedes_ids or ([payload.id_sede] if payload.id_sede else []))
 
         # 3. Validar duplicidad de código SNIES en la misma institución
         snies_clean = payload.codigo_snies.strip()
@@ -569,7 +581,8 @@ class InstitutionService:
         nuevo_prog = ProgramaAcademico(
             id_institucion=val_ies,
             id_facultad=val_fac,
-            id_sede=val_sede,
+            id_sede=sedes[0].id,
+            sedes=sedes,
             codigo_interno=payload.codigo_interno.strip(),
             codigo_snies=snies_clean,
             nombre=payload.nombre.strip(),
@@ -591,8 +604,9 @@ class InstitutionService:
             id_institucion=str(nuevo_prog.id_institucion),
             id_facultad=str(nuevo_prog.id_facultad),
             nombre_facultad=fac.nombre,
-            id_sede=str(nuevo_prog.id_sede),
-            nombre_sede=sede.nombre,
+            id_sede=str(sedes[0].id),
+            sedes_ids=[str(s.id) for s in sedes],
+            nombre_sede=", ".join(s.nombre for s in sedes),
             codigo_interno=nuevo_prog.codigo_interno,
             codigo_snies=nuevo_prog.codigo_snies,
             nombre=nuevo_prog.nombre,
@@ -647,17 +661,11 @@ class InstitutionService:
                 raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail={"codigo": "FACULTAD_NO_ENCONTRADA", "mensaje": "La facultad seleccionada no existe en tu institución."})
             prog.id_facultad = val_fac
 
-        if payload.id_sede is not None:
-            try:
-                val_sede = uuid.UUID(str(payload.id_sede))
-            except ValueError:
-                raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail={"codigo": "ID_SEDE_INVALIDO", "mensaje": "El ID de la sede no es válido."})
-            sede = (await session.execute(
-                select(SedeInstitucion).where(SedeInstitucion.id == val_sede, SedeInstitucion.id_institucion == val_ies)
-            )).scalar_one_or_none()
-            if not sede:
-                raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail={"codigo": "SEDE_NO_ENCONTRADA", "mensaje": "La sede seleccionada no existe en tu institución."})
-            prog.id_sede = val_sede
+        nuevas_sedes = payload.sedes_ids if payload.sedes_ids is not None else ([payload.id_sede] if payload.id_sede else None)
+        if nuevas_sedes is not None:
+            sedes = await cls._validar_sedes(session, val_ies, nuevas_sedes)
+            prog.id_sede = sedes[0].id
+            prog.sedes = sedes
 
         if payload.codigo_snies is not None:
             snies_clean = payload.codigo_snies.strip()
@@ -768,8 +776,7 @@ class InstitutionService:
             id_institucion=str(prog.id_institucion),
             id_facultad=str(prog.id_facultad),
             nombre_facultad=prog.facultad.nombre if prog.facultad else None,
-            id_sede=str(prog.id_sede),
-            nombre_sede=prog.sede.nombre if prog.sede else None,
+            **cls._campos_sede(prog),
             codigo_interno=prog.codigo_interno,
             codigo_snies=prog.codigo_snies,
             nombre=prog.nombre,

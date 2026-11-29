@@ -38,7 +38,7 @@ export default function ProgramModal({
     name: '',
     code: '',
     facultyId: '',
-    campusId: '',
+    campusIds: [],
     level: LEVELS[0],
     modality: MODALITIES[0],
     semesters: 10,
@@ -62,16 +62,11 @@ export default function ProgramModal({
         availableFaculties.find((f) => f.id === program.facultyId) ||
         availableFaculties.find((f) => f.name === program.faculty) ||
         null;
-      const matchedCampus =
-        availableCampuses.find((c) => c.id === program.campusId) ||
-        availableCampuses.find((c) => c.name === program.campus || c.shortName === program.campus) ||
-        null;
-
       setForm({
         name: program.name || '',
         code: program.sniesCode || program.code || '',
         facultyId: matchedFaculty?.id || program.facultyId || '',
-        campusId: matchedCampus?.id || program.campusId || '',
+        campusIds: program.campusIds?.length ? program.campusIds : [program.campusId].filter(Boolean),
         level: LEVELS.includes(program.level) ? program.level : LEVELS[0],
         modality: MODALITIES.includes(program.modality) ? program.modality : MODALITIES[0],
         semesters: parseSemesters(program),
@@ -88,7 +83,7 @@ export default function ProgramModal({
         name: '',
         code: '',
         facultyId: defaultFaculty?.id || '',
-        campusId: defaultCampus?.id || '',
+        campusIds: defaultCampus ? [defaultCampus.id] : [],
         level: LEVELS[0],
         modality: MODALITIES[0],
         semesters: '',
@@ -115,11 +110,8 @@ export default function ProgramModal({
   useEffect(() => {
     if (!isOpen) return;
     if (suggestedCampusId && availableCampuses.some((c) => c.id === suggestedCampusId)) {
-      setForm((prev) => ({ ...prev, campusId: suggestedCampusId }));
-      setErrors((prev) => ({ ...prev, campusId: null }));
-    } else if (!form.campusId && availableCampuses.length > 0) {
-      const first = availableCampuses.find((c) => c.isMain) || availableCampuses[0];
-      setForm((prev) => ({ ...prev, campusId: first.id }));
+      setForm((prev) => ({ ...prev, campusIds: [...new Set([...prev.campusIds, suggestedCampusId])] }));
+      setErrors((prev) => ({ ...prev, campusIds: null }));
     }
   }, [isOpen, suggestedCampusId, availableCampuses]);
 
@@ -136,8 +128,8 @@ export default function ProgramModal({
     if (!form.facultyId) {
       errs.facultyId = 'Debes seleccionar o crear una facultad antes de registrar la carrera.';
     }
-    if (!form.campusId) {
-      errs.campusId = 'Debes seleccionar o crear una sede antes de registrar la carrera.';
+    if (form.campusIds.length === 0) {
+      errs.campusIds = 'Selecciona al menos una sede para la carrera.';
     }
     const sem = Number(form.semesters);
     if (!Number.isFinite(sem) || sem < 1 || sem > 14) {
@@ -160,7 +152,6 @@ export default function ProgramModal({
     }
 
     const selectedFacultyObj = availableFaculties.find((f) => f.id === form.facultyId);
-    const selectedCampusObj = availableCampuses.find((c) => c.id === form.campusId);
 
     const payload = {
       name: form.name.trim(),
@@ -168,8 +159,7 @@ export default function ProgramModal({
       sniesCode: form.code.trim(),
       facultyId: form.facultyId,
       faculty: selectedFacultyObj?.name || '',
-      campusId: form.campusId,
-      campus: selectedCampusObj?.name || '',
+      campusIds: form.campusIds,
       level: form.level,
       modality: form.modality,
       semesters: Number(form.semesters),
@@ -188,6 +178,16 @@ export default function ProgramModal({
     } finally {
       setIsSaving(false);
     }
+  }
+
+  const selectedCampuses = availableCampuses.filter((c) => form.campusIds.includes(c.id));
+
+  function toggleCampus(id) {
+    setForm((prev) => ({
+      ...prev,
+      campusIds: prev.campusIds.includes(id) ? prev.campusIds.filter((x) => x !== id) : [...prev.campusIds, id],
+    }));
+    setErrors((prev) => ({ ...prev, campusIds: null }));
   }
 
   const inputClass =
@@ -405,9 +405,9 @@ export default function ProgramModal({
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label htmlFor="prog-campus" className="block text-xs font-bold text-ink">
-                  Sede / Campus de Impartición <span className="text-rose-500">*</span>:
-                </label>
+                <span className="block text-xs font-bold text-ink">
+                  Sedes / Campus de Impartición <span className="text-rose-500">*</span>:
+                </span>
                 {onOpenNewCampus && (
                   <button
                     type="button"
@@ -418,31 +418,28 @@ export default function ProgramModal({
                   </button>
                 )}
               </div>
-              <select
-                id="prog-campus"
-                value={form.campusId}
-                onChange={(e) => {
-                  setForm({ ...form, campusId: e.target.value });
-                  if (errors.campusId) setErrors((prev) => ({ ...prev, campusId: null }));
-                }}
-                className={`${inputClass} ${errors.campusId ? 'border-rose-500 bg-rose-50/20' : ''}`}
-              >
-                {availableCampuses.length === 0 ? (
-                  <option value="">Sin sedes registradas en la institución</option>
-                ) : (
-                  <>
-                    <option value="" disabled>
-                      Selecciona una sede...
-                    </option>
-                    {availableCampuses.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.name}{c.city ? ` (${c.city})` : ''}
-                      </option>
-                    ))}
-                  </>
-                )}
-              </select>
-              {errors.campusId && <p className="m-0 mt-1 text-[0.7rem] text-rose-600 font-medium">{errors.campusId}</p>}
+              <details className="group">
+                <summary className={`${inputClass} flex cursor-pointer list-none items-center justify-between gap-2 ${errors.campusIds ? 'border-rose-500 bg-rose-50/20' : ''}`}>
+                  <span className="truncate">
+                    {selectedCampuses.map((c) => c.name).join(', ') || (availableCampuses.length ? 'Selecciona una o varias sedes...' : 'Sin sedes registradas en la institución')}
+                  </span>
+                  <i className="bx bx-chevron-down text-base text-secondary group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <div className="mt-1 max-h-40 overflow-y-auto rounded-xl border border-sand-line bg-white p-1">
+                  {availableCampuses.map((c) => (
+                    <label key={c.id} className="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-ink hover:bg-cream">
+                      <input
+                        type="checkbox"
+                        checked={form.campusIds.includes(c.id)}
+                        onChange={() => toggleCampus(c.id)}
+                        className="accent-terracotta"
+                      />
+                      <span>{c.name}{c.city ? ` (${c.city})` : ''}</span>
+                    </label>
+                  ))}
+                </div>
+              </details>
+              {errors.campusIds && <p className="m-0 mt-1 text-[0.7rem] text-rose-600 font-medium">{errors.campusIds}</p>}
             </div>
 
             <div>

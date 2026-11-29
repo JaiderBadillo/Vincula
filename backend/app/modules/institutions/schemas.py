@@ -91,7 +91,8 @@ class FacultadResponse(BaseModel):
 
 class ProgramaCreateRequest(BaseModel):
     id_facultad: str = Field(..., description="UUID de la facultad a la que pertenece")
-    id_sede: str = Field(..., description="UUID de la sede donde se imparte")
+    id_sede: Optional[str] = Field(None, description="UUID de la sede (si no llega sedes_ids)")
+    sedes_ids: Optional[List[str]] = Field(None, description="UUIDs de las sedes donde se imparte")
     codigo_interno: str = Field(..., min_length=1, max_length=50, description="Código interno institucional (ej: 'PR-SIS-01')")
     codigo_snies: str = Field(..., min_length=3, max_length=30, description="Código oficial del SNIES ante el Ministerio de Educación (ej: '103241')")
     nombre: str = Field(..., min_length=2, max_length=255, description="Nombre oficial del programa (ej: 'Ingeniería de Sistemas')")
@@ -107,6 +108,7 @@ class ProgramaCreateRequest(BaseModel):
 class ProgramaUpdateRequest(BaseModel):
     id_facultad: Optional[str] = None
     id_sede: Optional[str] = None
+    sedes_ids: Optional[List[str]] = None
     nombre: Optional[str] = Field(None, min_length=2, max_length=255)
     codigo_interno: Optional[str] = Field(None, max_length=50)
     codigo_snies: Optional[str] = Field(None, min_length=3, max_length=30)
@@ -130,6 +132,7 @@ class ProgramaItemResponse(BaseModel):
     id_facultad: str
     nombre_facultad: Optional[str] = None
     id_sede: str
+    sedes_ids: List[str] = []
     nombre_sede: Optional[str] = None
     codigo_interno: str
     codigo_snies: str

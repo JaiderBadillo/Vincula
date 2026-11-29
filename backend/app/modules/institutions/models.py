@@ -9,7 +9,7 @@ Incluye:
 """
 
 import uuid
-from sqlalchemy import Column, String, DateTime, Text, Integer, Boolean, ForeignKey, func, PrimaryKeyConstraint
+from sqlalchemy import Column, String, DateTime, Text, Integer, Boolean, ForeignKey, func, PrimaryKeyConstraint, Table
 from sqlalchemy.dialects.postgresql import UUID, ENUM as PG_ENUM
 from sqlalchemy.orm import relationship
 from app.core.database import Base
@@ -96,6 +96,15 @@ class Facultad(Base):
     programas = relationship("ProgramaAcademico", back_populates="facultad")
 
 
+# Sedes donde se ofrece un programa; programas_academicos.id_sede queda como la primera de ellas.
+programa_sedes = Table(
+    "programa_sedes",
+    Base.metadata,
+    Column("id_programa", UUID(as_uuid=True), ForeignKey("programas_academicos.id", ondelete="CASCADE"), primary_key=True),
+    Column("id_sede", UUID(as_uuid=True), ForeignKey("sedes_institucion.id", ondelete="RESTRICT"), primary_key=True),
+)
+
+
 class ProgramaAcademico(Base):
     __tablename__ = "programas_academicos"
 
@@ -119,6 +128,7 @@ class ProgramaAcademico(Base):
     institucion = relationship("Institucion", back_populates="programas")
     facultad = relationship("Facultad", back_populates="programas")
     sede = relationship("SedeInstitucion", back_populates="programas")
+    sedes = relationship("SedeInstitucion", secondary=programa_sedes, lazy="selectin")
     asesores_asignados = relationship("AsignacionAsesorPrograma", back_populates="programa", cascade="all, delete-orphan")
 
 
