@@ -36,7 +36,6 @@ export default function VacancyDetailDrawer({
   onEdit,
   onCycleStatus,
   onCloseVacancy,
-  onDelete,
   onReassign,
 }) {
   const open = Boolean(vacancy);
@@ -341,24 +340,15 @@ export default function VacancyDetailDrawer({
                   {primaryLabel}
                 </button>
               )}
-              {(vacancy.status === 'open' || vacancy.status === 'paused') && (
+              {['open', 'paused', 'draft'].includes(vacancy.status) && (
                 <button
                   type="button"
                   onClick={() => onCloseVacancy(vacancy)}
                   className="rounded-xl border border-sand-line bg-white px-3.5 py-2 text-xs font-semibold text-secondary transition-colors hover:bg-sand hover:text-ink cursor-pointer"
                 >
-                  Cerrar convocatoria
+                  {vacancy.status === 'draft' ? 'Descartar borrador' : 'Cerrar convocatoria'}
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() => onDelete(vacancy)}
-                className="ml-auto grid size-8 place-items-center rounded-xl border border-sand-line bg-white text-secondary transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                title="Eliminar vacante"
-                aria-label={`Eliminar ${vacancy.title}`}
-              >
-                <i className="bx bx-trash text-sm" aria-hidden="true" />
-              </button>
             </footer>
           </>
         )}

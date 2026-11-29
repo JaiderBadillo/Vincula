@@ -28,7 +28,7 @@ export default function CompanyPageHero({ photo, title, subtitle, stats = [], ac
 
         <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:justify-end">
           {stats.length > 0 && (
-            <dl className="m-0 flex items-stretch divide-x divide-white/20 rounded-xl border border-white/20 bg-cocoa/55 backdrop-blur-sm">
+            <dl className="m-0 flex max-w-full flex-wrap items-stretch divide-x divide-white/20 rounded-xl border border-white/20 bg-cocoa/55 backdrop-blur-sm">
               {stats.map((stat) => (
                 <div key={stat.label} className="px-4 py-2.5">
                   <dd className="m-0 font-display text-lg font-bold leading-none text-white">{stat.value}</dd>

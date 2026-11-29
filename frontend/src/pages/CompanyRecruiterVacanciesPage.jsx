@@ -51,7 +51,7 @@ export default function CompanyRecruiterVacanciesPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { vacancies, loading: vacanciesLoading, error: vacanciesError, updateVacancy, duplicateVacancy, deleteVacancy } = useCompanyVacancies();
+  const { vacancies, loading: vacanciesLoading, error: vacanciesError, updateVacancy, duplicateVacancy } = useCompanyVacancies();
   const { sites } = useCompanySites();
   const { recruiters, loading: recruitersLoading, error: recruitersError } = useCompanyRecruiters();
 
@@ -146,6 +146,7 @@ export default function CompanyRecruiterVacanciesPage() {
 
   async function handleTogglePause(vacancy) {
     const nextStatus = vacancy.status === 'open' ? 'paused' : 'open';
+    if (nextStatus === 'paused' && !window.confirm(`¿Pausar «${vacancy.title}»? Dejará de recibir postulaciones hasta que la reanudes.`)) return;
     try {
       await updateVacancy(vacancy.id, { status: nextStatus });
       setToast(nextStatus === 'paused' ? `Vacante «${vacancy.title}» pausada.` : `Vacante «${vacancy.title}» reactivada.`);
@@ -161,6 +162,7 @@ export default function CompanyRecruiterVacanciesPage() {
   }
 
   async function handleClose(vacancy) {
+    if (!window.confirm(`¿Cerrar «${vacancy.title}»? Dejará de recibir postulaciones y quedará en el historial.`)) return;
     try { await updateVacancy(vacancy.id, { status: 'closed' }); setToast(`Vacante «${vacancy.title}» cerrada.`); }
     catch (error) { setToast(`No se cerró la vacante: ${error.message}`); }
   }
@@ -579,11 +581,6 @@ export default function CompanyRecruiterVacanciesPage() {
           }}
           onCloseVacancy={(vac) => {
             handleClose(vac);
-            setSelectedDrawerId(null);
-          }}
-          onDelete={(vac) => {
-            deleteVacancy(vac.id);
-            setToast(`Vacante «${vac.title}» eliminada.`);
             setSelectedDrawerId(null);
           }}
         />

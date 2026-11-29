@@ -66,7 +66,6 @@ export function mapVacancyDetail(v) {
     benefits: (v.beneficios && v.beneficios.length > 0)
       ? v.beneficios.map((b) => ({ title: b, desc: '', icon: 'bx-check', color: 'bg-green/10 text-green' }))
       : [],
-    hiringProcess: [],
     openPositions: v.cupos_disponibles || 1,
     closingDate: v.fecha_cierre || '',
     applicantsCount: v.total_postulantes || 0,

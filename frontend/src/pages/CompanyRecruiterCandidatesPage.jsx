@@ -173,6 +173,7 @@ export default function CompanyRecruiterCandidatesPage() {
   async function handleMoveStage(candidateId, newStage, notes = null) {
     const candidate = candidates.find((c) => c.id === candidateId);
     const stageObj = ATS_STAGES.find((s) => s.id === newStage);
+    if (newStage === 'offer' && !window.confirm(`¿Pasar a ${candidate?.candidateName || 'este candidato'} a la etapa de oferta? Se le avisará del cambio.`)) return;
     try {
       await moveCandidateStage(candidateId, newStage, notes);
       setToast(`${candidate ? candidate.candidateName : 'Candidato'} movido a etapa «${stageObj?.label || newStage}».`);

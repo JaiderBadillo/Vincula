@@ -1,5 +1,6 @@
 import { graduatePhotos } from '../data/graduateImages.js';
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import GraduatePortalLayout from '../components/dashboard/GraduatePortalLayout.jsx';
 import GridVacancyDetailModal from '../components/dashboard/GridVacancyDetailModal.jsx';
 import { formatClosingLabel } from '../utils/formatters.js';
@@ -48,7 +49,7 @@ export default function VacanciesPage() {
   const [selectedId, setSelectedId] = useState(null);
   const [loadingJobs, setLoadingJobs] = useState(true);
   const [jobsError, setJobsError] = useState('');
-  const [activeDetailTab, setActiveDetailTab] = useState('cargo'); // 'cargo' | 'match' | 'empresa' | 'proceso'
+  const [activeDetailTab, setActiveDetailTab] = useState('cargo'); // 'cargo' | 'match' | 'empresa'
   const [viewMode, setViewMode] = useState('grid'); // Default is 'grid' (cuadrícula)
   const [gridDetailJob, setGridDetailJob] = useState(null);
 
@@ -123,6 +124,20 @@ export default function VacanciesPage() {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3500);
   }
+
+  // Enlace compartido (?vacante=id): abre esa ficha cuando el catálogo termina de cargar.
+  const [searchParams] = useSearchParams();
+  const sharedId = searchParams.get('vacante');
+  useEffect(() => {
+    if (!sharedId || loadingJobs) return;
+    const shared = jobs.find((job) => job.id === sharedId);
+    if (shared) {
+      setSelectedId(shared.id);
+      setGridDetailJob(shared);
+    } else {
+      notify('Esa vacante ya no está disponible.');
+    }
+  }, [sharedId, loadingJobs]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const activeFiltersCount =
     (keyword.trim() ? 1 : 0) +
@@ -984,7 +999,6 @@ export default function VacanciesPage() {
                           { id: 'cargo', label: 'Detalles del Cargo', icon: 'bx-briefcase-alt-2' },
                           { id: 'match', label: selectedJob.utsMatch == null ? 'Afinidad curricular' : `Afinidad Curricular (${selectedJob.utsMatch}%)`, icon: 'bx-target-lock' },
                           { id: 'empresa', label: 'Empresa & Cultura', icon: 'bx-buildings' },
-                          { id: 'proceso', label: 'Proceso de Selección', icon: 'bx-git-repo-forked' },
                         ].map((t) => (
                           <button
                             key={t.id}
@@ -1286,43 +1300,6 @@ export default function VacanciesPage() {
                                 </div>
                               ))}
                             </div>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* TAB 4: PROCESO DE SELECCIÓN */}
-                      {activeDetailTab === 'proceso' && (
-                        <div className="space-y-5">
-                          <div>
-                            <h4 className="m-0 font-display text-sm font-bold text-ink">
-                              Etapas del Proceso de Selección
-                            </h4>
-                            <p className="m-0 text-xs text-body-muted mt-1">
-                              Proceso de selección gestionado directamente por el equipo de la empresa en Víncula.
-                            </p>
-                          </div>
-
-                          <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-line">
-                            {selectedJob.hiringProcess.map((step) => (
-                              <div key={step.step} className="relative">
-                                <span className="absolute -left-6 top-0 grid size-5 place-items-center rounded-full bg-ink text-lime text-[0.65rem] font-bold">
-                                  {step.step}
-                                </span>
-                                <div className="rounded-xl border border-line bg-white p-4 shadow-2xs">
-                                  <div className="flex items-center justify-between gap-2">
-                                    <h5 className="m-0 font-display text-xs sm:text-sm font-bold text-ink">
-                                      {step.title}
-                                    </h5>
-                                    <span className="rounded-full bg-panel px-2.5 py-0.5 text-[0.62rem] font-bold text-secondary">
-                                      {step.duration}
-                                    </span>
-                                  </div>
-                                  <p className="m-0 mt-1 text-xs text-body-muted leading-relaxed">
-                                    {step.desc}
-                                  </p>
-                                </div>
-                              </div>
-                            ))}
                           </div>
                         </div>
                       )}
