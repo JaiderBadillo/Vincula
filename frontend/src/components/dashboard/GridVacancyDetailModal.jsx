@@ -2,6 +2,14 @@ import { useEffect, useState } from 'react';
 import { formatClosingLabel } from '../../utils/formatters.js';
 import ReportVacancyModal from './ReportVacancyModal.jsx';
 
+// Niveles que devuelve el motor de afinidad.
+const MATCH_TITLES = {
+  alta: 'Compatibilidad alta con tu perfil',
+  media_alta: 'Compatibilidad buena con tu perfil',
+  moderada: 'Compatibilidad media con tu perfil',
+  baja: 'Compatibilidad baja con tu perfil',
+};
+
 export default function GridVacancyDetailModal({
   job,
   isOpen,
@@ -300,8 +308,8 @@ export default function GridVacancyDetailModal({
                   </div>
                 </div>
 
-                {/* Condiciones y Convalidación UTS */}
-                <div className="rounded-2xl border border-line-soft bg-page/40 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                {/* Condiciones */}
+                <div className="rounded-2xl border border-line-soft bg-page/40 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
                     <span className="text-[0.68rem] text-secondary font-bold uppercase block">Jornada y Horario</span>
                     <span className="font-semibold text-ink mt-0.5 block">{job.workSchedule}</span>
@@ -309,10 +317,6 @@ export default function GridVacancyDetailModal({
                   <div>
                     <span className="text-[0.68rem] text-secondary font-bold uppercase block">Experiencia previa</span>
                     <span className="font-semibold text-ink mt-0.5 block">{job.experienceYears}</span>
-                  </div>
-                  <div>
-                    <span className="text-[0.68rem] text-secondary font-bold uppercase block">Convalidación Académica</span>
-                    <span className="font-semibold text-ink mt-0.5 block">{job.experienceEquivalence}</span>
                   </div>
                 </div>
               </div>
@@ -327,10 +331,10 @@ export default function GridVacancyDetailModal({
                   </div>
                   <div className="space-y-2 text-center sm:text-left">
                     <h4 className="m-0 font-display text-lg font-bold text-ink">
-                      Compatibilidad Alta con tu Perfil Académico
+                      {job.utsMatch == null ? 'Afinidad aún sin calcular' : MATCH_TITLES[job.matchLevel] || 'Tu afinidad con esta vacante'}
                     </h4>
                     <p className="m-0 text-xs sm:text-sm text-body-muted leading-relaxed max-w-xl">
-                      Este cargo fue validado con el plan de estudios y competencias técnicas institucionales. Tu perfil cumple con los criterios solicitados por {job.company}.
+                      Se calcula con tu programa, tus competencias y las que pide la vacante.
                     </p>
                   </div>
                 </div>
@@ -363,7 +367,7 @@ export default function GridVacancyDetailModal({
                   <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 space-y-3">
                     <h5 className="m-0 text-xs font-bold text-emerald-900 uppercase tracking-wider flex items-center gap-2">
                       <i className="bx bx-check-circle text-emerald-700 text-base" />
-                      Competencias Validadas en tu Perfil ({job.skillsMatch.length})
+                      Competencias que coinciden con tu perfil ({job.skillsMatch.length})
                     </h5>
                     <div className="flex flex-wrap gap-2">
                       {job.skillsMatch.map((skill) => (
@@ -461,8 +465,8 @@ export default function GridVacancyDetailModal({
                       </span>
                     </div>
                     <div className="col-span-2 sm:col-span-1 rounded-xl border border-line-soft bg-page/40 p-3.5">
-                      <span className="text-[0.68rem] text-secondary font-bold uppercase block">Vacantes Abiertas</span>
-                      <span className="font-semibold text-ink mt-0.5 block">{job.openSpots} plazas disponibles</span>
+                      <span className="text-[0.68rem] text-secondary font-bold uppercase block">Plazas de esta vacante</span>
+                      <span className="font-semibold text-ink mt-0.5 block">{job.openPositions ?? 'Sin indicar'}</span>
                     </div>
                   </div>
                 </div>
@@ -509,9 +513,7 @@ export default function GridVacancyDetailModal({
                             <h5 className="m-0 text-xs sm:text-sm font-bold text-ink">
                               {b.title}
                             </h5>
-                            <p className="m-0 mt-1 text-xs text-secondary leading-relaxed">
-                              {b.desc}
-                            </p>
+                            {b.desc && <p className="m-0 mt-1 text-xs text-secondary leading-relaxed">{b.desc}</p>}
                           </div>
                         </div>
                       ))}

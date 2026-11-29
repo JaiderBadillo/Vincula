@@ -127,7 +127,7 @@ async def contrapartes(session: AsyncSession, lado: str, q: Optional[str], ciuda
         rows = (await session.execute(text(f"""
             SELECT x.id, x.nombre_oficial, x.ciudad,
                    (SELECT COUNT(*) FROM programas_academicos p WHERE p.id_institucion = x.id) AS programas,
-                   (SELECT COUNT(*) FROM academicos_egresado a WHERE a.id_institucion = x.id AND a.estado_verificacion = 'aprobado') AS egresados,
+                   (SELECT COUNT(DISTINCT a.id_egresado) FROM academicos_egresado a WHERE a.id_institucion = x.id AND a.estado_verificacion = 'aprobado') AS egresados,
                    {_relacion_sql(lado)} AS relacion
             FROM instituciones x
             WHERE x.estado = 'aprobado' AND (x.nombre_oficial ILIKE :q OR x.nombre_corto ILIKE :q)

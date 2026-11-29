@@ -29,7 +29,7 @@ export const initialProfile = {
     modes: [],
     cities: [],
     relocate: false,
-    availability: 'Inmediata',
+    availability: '',
     contracts: [],
     areas: [],
   },

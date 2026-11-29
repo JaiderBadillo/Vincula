@@ -129,11 +129,6 @@ export default function InstitutionVerificationDrawer({
                       <span>Solicitud Rechazada</span>
                     </span>
                   )}
-
-                  <span className="inline-flex items-center gap-1 text-[0.68rem] text-emerald-800 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                    <i className="bx bx-check-shield text-xs" />
-                    <span>Verificado con Base de Datos MEN</span>
-                  </span>
                 </div>
               </div>
             </div>

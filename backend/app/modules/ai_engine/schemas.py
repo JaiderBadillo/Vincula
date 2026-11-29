@@ -138,7 +138,8 @@ class CurriculumPertinenceReport(BaseModel):
     pensum_actualizado_en: Optional[str] = None
     total_semestres: int = 0
     total_asignaturas: int = 0
-    total_vacantes_abiertas: int = 0
+    total_vacantes_abiertas: int = 0  # todas las de la plataforma
+    vacantes_dirigidas: int = 0  # las que marcan este programa como afín
     total_vacantes_analizadas: int = 0
     vacantes_alta_cobertura: int = 0
     indice_pertinencia: Optional[float] = None  # None = sin datos para medir

@@ -2,8 +2,7 @@ import { graduatePhotos } from '../data/graduateImages.js';
 import { useEffect, useMemo, useState } from 'react';
 import GraduatePortalLayout from '../components/dashboard/GraduatePortalLayout.jsx';
 import GridVacancyDetailModal from '../components/dashboard/GridVacancyDetailModal.jsx';
-import { experienceLabel } from '../data/companyVacanciesData.js';
-import { daysUntil, formatClosingLabel } from '../utils/formatters.js';
+import { formatClosingLabel } from '../utils/formatters.js';
 import { COLOMBIAN_LOCATIONS } from '../data/profile.js';
 import { useProfile } from '../hooks/useProfile.js';
 import { useSavedJobs } from '../hooks/useSavedJobs.js';
@@ -11,88 +10,7 @@ import { vacancyService } from '../services/vacancyService.js';
 import { applicationService } from '../services/applicationService.js';
 import { aiService } from '../services/aiService.js';
 import { authService } from '../services/authService.js';
-
-function mapApiToProposalJob(v) {
-  const stack = Array.isArray(v.competencias) && v.competencias.length > 0
-    ? v.competencias.map((c) => c.nombre)
-    : (Array.isArray(v.habilidades_requeridas) ? v.habilidades_requeridas : []);
-  const matchScore = v.porcentaje_afinidad ?? v.match_score ?? null;
-  const matchReasons = [];
-
-  if (v.motivo_recomendacion) {
-    matchReasons.push(v.motivo_recomendacion);
-  }
-  if (Array.isArray(v.skills_match) && v.skills_match.length > 0) {
-    matchReasons.push(`Coincides en competencias técnicas clave: ${v.skills_match.join(', ')}.`);
-  }
-  if (Array.isArray(v.missing_skills) && v.missing_skills.length > 0) {
-    matchReasons.push(`Oportunidades de fortalecimiento sugeridas: ${v.missing_skills.join(', ')}.`);
-  }
-
-  return {
-    id: v.id,
-    vacancyCode: v.codigo_vacante || '',
-    title: v.titulo,
-    company: v.empresa_nombre || v.empresa?.nombre_comercial || '',
-    companyShort: v.empresa_nombre || v.empresa?.nombre_comercial || '',
-    companySlug: '',
-    companyVerified: v.empresa_verificada === true,
-    partnershipType: v.id_convenio ? 'Exclusiva de tu institución' : (v.etiqueta_badge || ''),
-    sector: 'private',
-    sectorLabel: v.empresa_verificada ? 'Empresa verificada' : '',
-    category: v.categoria || '',
-    companySector: v.empresa?.sector_economico || '',
-    companySize: '',
-    companyFounded: '',
-    companyWebsite: v.empresa?.sitio_web || '',
-    companyCover: v.empresa_logo || '',
-    companyLogoBg: 'bg-ink',
-    workplacePhotos: [],
-    companyAbout: v.empresa?.descripcion || '',
-    location: v.ubicacion || (v.sede ? [v.sede.ciudad, v.sede.departamento].filter(Boolean).join(', ') : [v.ciudad, v.departamento].filter(Boolean).join(', ')),
-    city: v.ciudad || v.sede?.ciudad || '',
-    mode: v.modalidad || '',
-    workModeDetail: [v.modalidad, v.jornada_laboral].filter(Boolean).join(' · '),
-    salaryMin: v.salario_minimo || v.rango_salarial_min || 0,
-    salaryMax: v.salario_maximo || v.rango_salarial_max || 0,
-    salaryFormatted: v.salario_formateado || (v.salario_es_confidencial ? 'Salario Confidencial' : v.salario_minimo ? `$${Number(v.salario_minimo).toLocaleString('es-CO')} COP` : 'A convenir'),
-    salaryPeriod: v.periodo_salario || 'Mensual',
-    salaryNotes: '',
-    contractType: v.tipo_contrato || '',
-    workSchedule: v.jornada_laboral || '',
-    seniority: experienceLabel(v.nivel_experiencia) === 'Sin definir' ? '' : experienceLabel(v.nivel_experiencia),
-    experienceYears: experienceLabel(v.nivel_experiencia),
-    experienceEquivalence:
-      experienceLabel(v.nivel_experiencia) === 'Practicante / En formación'
-        ? 'Aplica para etapa productiva / prácticas'
-        : 'Según experiencia indicada por la empresa',
-    summary: v.descripcion ? v.descripcion.slice(0, 160) : '',
-    mission: v.descripcion || '',
-    whatYouWillDo: v.responsabilidades || [],
-    description: v.descripcion || '',
-    stack,
-    responsibilities: v.responsabilidades || [],
-    requirements: { mandatory: v.requisitos || [], desirable: [] },
-    benefits: (v.beneficios && v.beneficios.length > 0)
-      ? v.beneficios.map((b) => ({ title: b, desc: 'Beneficio corporativo', icon: 'bx-check', color: 'bg-green/10 text-green' }))
-      : [],
-    hiringProcess: [],
-    openPositions: v.cupos_disponibles || 1,
-    closingDate: v.fecha_cierre || '',
-    applicantsCount: v.total_postulantes || 0,
-    daysRemaining: v.fecha_cierre ? daysUntil(v.fecha_cierre) : null,
-    postedTime: v.publicado_en ? new Date(v.publicado_en).toLocaleDateString('es-CO') : '',
-    publishedDate: v.publicado_en ? v.publicado_en.slice(0, 10) : (v.fecha_publicacion || ''),
-    publishedAt: v.publicado_en ? v.publicado_en.slice(0, 10) : (v.fecha_publicacion || ''),
-    utsMatch: matchScore === null ? null : Math.round(matchScore),
-    utsMatchReasons: matchReasons,
-    skillsMatch: v.skills_match || [],
-    missingSkills: v.missing_skills || [],
-    matchBadge: v.etiqueta_badge || (matchScore === null ? 'Afinidad no calculada' : `${Math.round(matchScore)}% Match`),
-    matchScore: matchScore === null ? null : Math.round(matchScore),
-    source: 'api',
-  };
-}
+import { mapVacancyDetail } from '../utils/vacancyDetail.js';
 
 const MODE_OPTIONS = [
   { value: '', label: 'Todas las modalidades' },
@@ -143,7 +61,7 @@ export default function VacanciesPage() {
         try {
           const aiRes = await aiService.getRecommendedVacancies(50);
           if (isMounted && aiRes && Array.isArray(aiRes.vacantes) && aiRes.vacantes.length > 0) {
-            const aiJobs = aiRes.vacantes.map(mapApiToProposalJob);
+            const aiJobs = aiRes.vacantes.map(mapVacancyDetail);
             setJobs(aiJobs);
             setSelectedId(aiJobs[0].id);
             setLoadingJobs(false);
@@ -165,7 +83,7 @@ export default function VacanciesPage() {
           all.push(...next.items);
         }
         if (isMounted) {
-          const apiJobs = all.map(mapApiToProposalJob);
+          const apiJobs = all.map(mapVacancyDetail);
           setJobs(apiJobs);
           setSelectedId(apiJobs[0]?.id ?? null);
           setJobsError('');
@@ -392,7 +310,7 @@ export default function VacanciesPage() {
                 Explorar Vacantes y Oportunidades Laborales
               </h1>
               <p className="m-0 mt-2 text-sm sm:text-base text-white/70 leading-relaxed max-w-2xl">
-                Accede a convocatorias transparentes con empresas aliadas verificadas. Descubre tu porcentaje de afinidad según tu titulación y competencias curriculares.
+                Convocatorias de empresas verificadas por Vincula. Descubre tu porcentaje de afinidad según tu programa y competencias.
               </p>
             </div>
 
@@ -874,7 +792,7 @@ export default function VacanciesPage() {
                                 <span className="font-display text-sm font-bold text-ink">
                                   {job.company}
                                 </span>
-                                <i className="bx bxs-badge-check text-green text-sm" title="Empresa Verificada Institucional" />
+                                {job.companyVerified && <i className="bx bxs-badge-check text-green text-sm" title="Empresa verificada por Vincula" />}
                               </div>
                               <span className="text-[0.68rem] text-secondary">
                                 {job.companySector}
@@ -987,7 +905,7 @@ export default function VacanciesPage() {
                               <h2 className="m-0 font-display text-lg sm:text-xl font-bold leading-tight">
                                 {selectedJob.company}
                               </h2>
-                              <i className="bx bxs-badge-check text-lime text-base" title="Convenio Oficial Verificado" />
+                              {selectedJob.companyVerified && <i className="bx bxs-badge-check text-lime text-base" title="Empresa verificada por Vincula" />}
                             </div>
                             <p className="m-0 text-xs text-white/75 mt-0.5">
                               {selectedJob.companySector} · {selectedJob.companySize}
@@ -1161,9 +1079,6 @@ export default function VacanciesPage() {
                                     {selectedJob.experienceYears}
                                   </p>
                                 </div>
-                                <p className="m-0 text-xs text-body-muted leading-relaxed">
-                                  {selectedJob.experienceEquivalence}
-                                </p>
                               </div>
                             </div>
                           </div>
@@ -1258,13 +1173,13 @@ export default function VacanciesPage() {
                             <div className="flex items-center justify-between gap-4">
                               <div>
                                 <span className="text-[0.68rem] font-bold uppercase tracking-wider text-green-dark">
-                                  Algoritmo de Compatibilidad IA
+                                  Afinidad con tu perfil
                                 </span>
                                 <h4 className="m-0 font-display text-xl font-bold text-ink mt-0.5">
                                   {selectedJob.utsMatch == null ? 'Afinidad aún sin calcular' : `Tu afinidad es del ${selectedJob.utsMatch}%`}
                                 </h4>
                                 <p className="m-0 text-xs text-body-muted mt-1">
-                                  Calculado a partir de tu titulación, competencias curriculares y aspiraciones laborales.
+                                  Se calcula con tu programa, tus competencias y las que pide la vacante.
                                 </p>
                               </div>
                               <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-ink text-lime font-display font-black text-2xl shadow-sm">
@@ -1275,7 +1190,7 @@ export default function VacanciesPage() {
                             <div className="mt-4 pt-4 border-t border-line-soft space-y-2">
                               {selectedJob.utsMatchReasons.map((reason, idx) => (
                                 <div key={idx} className="flex items-start gap-2 text-xs font-medium text-ink/90">
-                                  <i className="bx bxs-badge-check text-green text-base shrink-0 mt-0.5" />
+                                  <i className="bx bx-right-arrow-alt text-green text-base shrink-0 mt-0.5" />
                                   <span>{reason}</span>
                                 </div>
                               ))}
@@ -1287,7 +1202,7 @@ export default function VacanciesPage() {
                             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4">
                               <h5 className="m-0 text-xs font-bold text-emerald-900 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
                                 <i className="bx bx-check-circle text-emerald-700 text-sm" />
-                                Competencias Validadas en tu Perfil ({selectedJob.skillsMatch.length})
+                                Competencias que coinciden con tu perfil ({selectedJob.skillsMatch.length})
                               </h5>
                               <div className="flex flex-wrap gap-1.5">
                                 {selectedJob.skillsMatch.map((skill) => (
@@ -1331,7 +1246,7 @@ export default function VacanciesPage() {
                               Consejo para destacar tu postulación en {selectedJob.company}:
                             </strong>
                             Asegúrate de que en la sección de <strong>Habilidades</strong> de tu perfil tengas agregadas herramientas como{' '}
-                            {selectedJob.stack.slice(0, 3).join(', ')}. Las empresas aliadas filtran primero los perfiles que cuentan con certificación curricular avalada.
+                            {selectedJob.stack.slice(0, 3).join(', ')}.
                           </div>
                         </div>
                       )}
@@ -1339,33 +1254,16 @@ export default function VacanciesPage() {
                       {/* TAB 3: SOBRE LA EMPRESA & BENEFICIOS */}
                       {activeDetailTab === 'empresa' && (
                         <div className="space-y-6">
-                          <div>
-                            <h4 className="m-0 font-display text-sm font-bold text-ink mb-2">
-                              Acerca de {selectedJob.company}
-                            </h4>
-                            <p className="m-0 text-xs sm:text-sm text-body-muted leading-relaxed">
-                              {selectedJob.companyAbout}
-                            </p>
-                          </div>
-
-                          {/* Workplace Photo Gallery */}
-                          <div>
-                            <h4 className="m-0 font-display text-xs font-bold uppercase tracking-wider text-secondary mb-3">
-                              Espacios de trabajo e instalaciones reales
-                            </h4>
-                            <div className="grid grid-cols-3 gap-2.5">
-                              {selectedJob.workplacePhotos.map((photo, idx) => (
-                                <div key={idx} className="relative h-24 overflow-hidden rounded-xl border border-line bg-ink">
-                                  <img
-                                    src={photo}
-                                    alt={`Instalaciones ${selectedJob.company}`}
-                                    className="size-full object-cover transition-transform hover:scale-110"
-                                    loading="lazy"
-                                  />
-                                </div>
-                              ))}
+                          {selectedJob.companyAbout && (
+                            <div>
+                              <h4 className="m-0 font-display text-sm font-bold text-ink mb-2">
+                                Acerca de {selectedJob.company}
+                              </h4>
+                              <p className="m-0 text-xs sm:text-sm text-body-muted leading-relaxed">
+                                {selectedJob.companyAbout}
+                              </p>
                             </div>
-                          </div>
+                          )}
 
                           {/* Benefits Grid */}
                           <div>

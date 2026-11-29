@@ -47,7 +47,7 @@ class RecruiterTests(unittest.IsolatedAsyncioTestCase):
         class CaptureDB:
             async def execute(self, statement):
                 self.statement = statement
-                return SimpleNamespace(scalars=lambda: SimpleNamespace(all=lambda: []))
+                return SimpleNamespace(all=lambda: [])
         db = CaptureDB()
         self.assertEqual(await companies.CompanyService.list_reclutadores(db, str(uuid.uuid4())), [])
         self.assertIn('reclutador_empresa', str(db.statement.compile(compile_kwargs={'literal_binds': True})))

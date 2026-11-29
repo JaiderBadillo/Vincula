@@ -670,16 +670,17 @@ class CompanyService:
     async def list_reclutadores(cls, session: AsyncSession, company_id: str) -> List[ReclutadorItemResponse]:
         val_comp = uuid.UUID(str(company_id))
 
+        # El último acceso lo registra el inicio de sesión en la cuenta de usuario.
         stmt = (
-            select(ReclutadorEmpresa)
+            select(ReclutadorEmpresa, Usuario.ultimo_acceso_en)
             .join(Usuario, Usuario.id == ReclutadorEmpresa.id_usuario)
             .where(ReclutadorEmpresa.id_empresa == val_comp, Usuario.rol == 'reclutador_empresa')
             .order_by(ReclutadorEmpresa.nombre_completo)
         )
-        reclutadores = (await session.execute(stmt)).scalars().all()
+        reclutadores = (await session.execute(stmt)).all()
 
         resp = []
-        for r in reclutadores:
+        for r, ultimo_acceso in reclutadores:
             # Obtener sedes asignadas
             sedes_stmt = (
                 select(SedeEmpresa)
@@ -707,7 +708,7 @@ class CompanyService:
                     cargo=r.cargo,
                     url_avatar=r.url_avatar,
                     estado=r.estado,
-                    ultimo_acceso_en=r.ultimo_acceso_en.isoformat() if r.ultimo_acceso_en else None,
+                    ultimo_acceso_en=ultimo_acceso.isoformat() if ultimo_acceso else None,
                     sedes_asignadas=sedes_items,
                     creado_en=r.creado_en.isoformat() if r.creado_en else ""
                 )

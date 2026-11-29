@@ -149,7 +149,7 @@ export default function StudentValidationDrawer({
                 <h2 id="student-drawer-title" className="m-0 font-display text-lg font-bold text-ink truncate">
                   {student.studentName || student.nombre_completo}
                 </h2>
-                {isApproved && (
+                {isApproved && (student.sello_digital || student.selloDigital) && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 text-[0.68rem] font-bold">
                     <i className="bx bxs-badge-check text-xs text-emerald-600" />
                     <span>Sello Activo</span>

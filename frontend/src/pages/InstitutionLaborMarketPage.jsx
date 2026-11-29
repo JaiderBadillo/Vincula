@@ -63,7 +63,13 @@ export default function InstitutionLaborMarketPage() {
                       {rows.map(({ program, report }) => {
                         const v = report?.indice_pertinencia;
                         const tone = coverageTone(v);
-                        const missing = (report?.demanda || []).filter((d) => d.cobertura === 'brecha' && d.categoria === 'tecnica').length;
+                        const technical = (report?.demanda || []).filter((d) => d.categoria === 'tecnica');
+                        const missing = technical.filter((d) => d.cobertura === 'brecha').length;
+                        const related = technical.filter((d) => d.cobertura === 'afin').length;
+                        const summary = [
+                          missing && `${missing} sin cubrir`,
+                          related && `${related} solo por área`,
+                        ].filter(Boolean).join(' · ') || 'Todas en el pensum';
                         return (
                           <li key={program.id}>
                             <Link to={`/institucion/programas/${program.id}`} className="-mx-2 flex flex-col gap-2 rounded-lg px-2 py-4 text-ink no-underline hover:bg-page/70 sm:flex-row sm:items-center sm:gap-5">
@@ -76,7 +82,7 @@ export default function InstitutionLaborMarketPage() {
                                     <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-panel"><span className={`block h-full rounded-full ${tone.bar}`} style={{ width: `${v}%` }} /></span>
                                     <span className={`w-12 text-right text-sm font-bold ${tone.text}`}>{v}%</span>
                                   </span>
-                                  <span className="text-xs text-secondary sm:w-44">{missing === 0 ? 'Sin brechas' : `${missing} ${missing === 1 ? 'competencia sin cubrir' : 'competencias sin cubrir'}`}</span>
+                                  <span className="text-xs text-secondary sm:w-44">{summary}</span>
                                 </>
                               )}
                               <i className="bx bx-chevron-right hidden text-xl text-secondary sm:block" />

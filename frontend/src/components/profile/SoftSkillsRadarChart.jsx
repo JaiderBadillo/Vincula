@@ -55,7 +55,7 @@ export default function SoftSkillsRadarChart({
       return softSkills.map((s) => ({
         id: s.id,
         name: s.name,
-        level: s.level || 2,
+        level: s.level || 0,
         isCustom: true,
       }));
     }
@@ -65,7 +65,7 @@ export default function SoftSkillsRadarChart({
     const items = softSkills.map((s) => ({
       id: s.id,
       name: s.name,
-      level: s.level || 2,
+      level: s.level || 0,
       isCustom: true,
     }));
 
@@ -227,12 +227,12 @@ export default function SoftSkillsRadarChart({
       </div>
 
       {/* Resumen calculado del perfil */}
-      {softSkills.length > 0 &&
+      {softSkills.some((s) => s.level) &&
         (() => {
-          const levels = softSkills.map((s) => s.level || 2);
-          const avg = levels.reduce((a, b) => a + b, 0) / levels.length;
-          const top = softSkills.reduce((b, s) => ((s.level || 2) > (b.level || 2) ? s : b), softSkills[0]);
-          const low = softSkills.reduce((b, s) => ((s.level || 2) < (b.level || 2) ? s : b), softSkills[0]);
+          const rated = softSkills.filter((s) => s.level); // sin nivel declarado no cuenta
+          const avg = rated.reduce((total, s) => total + s.level, 0) / rated.length;
+          const top = rated.reduce((b, s) => (s.level > b.level ? s : b), rated[0]);
+          const low = rated.reduce((b, s) => (s.level < b.level ? s : b), rated[0]);
           return (
             <div className="mt-4 grid grid-cols-1 gap-2 text-xs sm:grid-cols-3">
               <div className="rounded-xl border border-line-soft bg-white px-3 py-2">
@@ -248,7 +248,7 @@ export default function SoftSkillsRadarChart({
               <div className="rounded-xl border border-line-soft bg-white px-3 py-2">
                 <p className="m-0 text-[0.65rem] font-bold uppercase tracking-wider text-secondary">A fortalecer</p>
                 <p className="m-0 mt-0.5 truncate font-bold text-[#051F26]">
-                  {softSkills.length > 1 && low.id !== top.id ? low.name : '—'}
+                  {rated.length > 1 && low.id !== top.id ? low.name : '—'}
                 </p>
               </div>
             </div>
@@ -301,9 +301,11 @@ export default function SoftSkillsRadarChart({
               <span className="text-xs font-bold text-[#051F26] uppercase tracking-wider">
                 Desglose y Ajuste de Nivel
               </span>
-              <span className="text-[0.7rem] text-secondary">
-                Haz clic en los números para graduar el nivel
-              </span>
+              {!readOnly && (
+                <span className="text-[0.7rem] text-secondary">
+                  Haz clic en los números para graduar el nivel
+                </span>
+              )}
             </div>
 
             {softSkills.length === 0 ? (
@@ -318,7 +320,7 @@ export default function SoftSkillsRadarChart({
               </div>
             ) : (
               softSkills.map((s) => {
-                const currentLevel = s.level || 2;
+                const currentLevel = s.level || 0;
                 const pct = (currentLevel / 4) * 100;
                 const levelName = skillLevels[currentLevel - 1];
 
@@ -335,7 +337,7 @@ export default function SoftSkillsRadarChart({
 
                       <div className="flex items-center gap-2">
                         <span className="text-[0.7rem] font-bold text-[#051F26] bg-[#051F26]/10 px-2.5 py-0.5 rounded-md">
-                          {levelName} ({currentLevel}/4)
+                          {currentLevel ? `${levelName} (${currentLevel}/4)` : 'Sin nivel'}
                         </span>
 
                         {!readOnly && onRemoveSkill && (

@@ -25,6 +25,27 @@ function writeStoredData(key, data) {
   }
 }
 
+const AUDIT_ACTIONS = {
+  subsanacion_solicitada: 'Se pidió corregir documentos',
+  subsanacion_radicada: 'Se enviaron las correcciones',
+  aprobacion_oficial: 'Aprobación oficial',
+  rechazo: 'Solicitud rechazada',
+};
+
+/** Bitácora del expediente: el radicado y lo que el servidor tiene registrado. */
+function toReviewLog(item, filedAction) {
+  const when = (value) => (value ? new Date(value).toLocaleString('es-CO') : 'Sin fecha');
+  return [
+    { date: when(item.registrado_en), author: 'Sistema Vincula', action: filedAction },
+    ...(item.historial || []).map((entry) => ({
+      date: when(entry.fecha),
+      author: entry.accion === 'subsanacion_radicada' ? 'Solicitante' : 'Administrador de Vincula',
+      action: AUDIT_ACTIONS[entry.accion] || entry.accion,
+      notes: entry.observaciones || undefined,
+    })),
+  ];
+}
+
 /**
  * Normaliza una empresa proveniente de PostgreSQL / FastAPI a la estructura del Frontend
  */
@@ -100,14 +121,7 @@ function mapBackendCompanyToUi(item) {
       uploadedAt: d.subido_en,
       verified: d.estado === 'aprobado',
     })),
-    reviewLog: [
-      {
-        date: item.registrado_en ? new Date(item.registrado_en).toLocaleString('es-CO') : 'Reciente',
-        author: 'Sistema Vincula',
-        action: `Expediente radicado: ${item.radicado || item.nit}`,
-        notes: item.motivo_subsanacion || undefined,
-      },
-    ],
+    reviewLog: toReviewLog(item, `Expediente radicado: ${item.radicado || item.nit}`),
   };
 }
 
@@ -164,14 +178,7 @@ function mapBackendInstitutionToUi(item) {
       uploadedAt: d.subido_en,
       verified: d.estado === 'aprobado',
     })),
-    reviewLog: [
-      {
-        date: item.registrado_en ? new Date(item.registrado_en).toLocaleString('es-CO') : 'Reciente',
-        author: 'Sistema Vincula',
-        action: `Expediente IES radicado: ${item.radicado || item.codigo_snies}`,
-        notes: item.motivo_subsanacion || undefined,
-      },
-    ],
+    reviewLog: toReviewLog(item, `Expediente IES radicado: ${item.radicado || item.codigo_snies}`),
   };
 }
 

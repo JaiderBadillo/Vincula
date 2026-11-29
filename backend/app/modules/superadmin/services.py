@@ -24,6 +24,7 @@ from app.modules.superadmin.schemas import (
     CompanyAuditItem,
     InstitutionAuditItem,
     DocumentAuditItem,
+    AuditLogItem,
     SecureUrlResponse,
     PaginatedCompanyAuditResponse,
     PaginatedInstitutionAuditResponse,
@@ -58,6 +59,17 @@ class SuperAdminService:
         elapsed = (now - reg).total_seconds() / 3600.0
         remaining = max(0, int(72 - elapsed))
         return remaining, f"{remaining} horas restantes"
+
+    @staticmethod
+    async def _historial(session: AsyncSession, tipo_entidad: str, id_entidad) -> List[AuditLogItem]:
+        """Lo que de verdad pasó con el expediente, en orden."""
+        filas = (await session.execute(
+            select(AuditoriaSuperadmin)
+            .where(AuditoriaSuperadmin.id_entidad == id_entidad, AuditoriaSuperadmin.tipo_entidad == tipo_entidad)
+            .order_by(AuditoriaSuperadmin.registrado_en)
+        )).scalars().all()
+        return [AuditLogItem(accion=a.accion_realizada, observaciones=a.observaciones_correccion,
+                             fecha=a.registrado_en.isoformat() if a.registrado_en else None) for a in filas]
 
     @classmethod
     async def get_companies_audit(
@@ -106,22 +118,10 @@ class SuperAdminService:
             ]
 
             # Última observación de subsanación si aplica
+            historial = await cls._historial(session, "empresa", emp.id)
             motivo_sub = None
             if emp.estado == "en_subsanacion":
-                audit_stmt = (
-                    select(AuditoriaSuperadmin)
-                    .where(
-                        AuditoriaSuperadmin.id_entidad == emp.id,
-                        AuditoriaSuperadmin.tipo_entidad == "empresa",
-                        AuditoriaSuperadmin.accion_realizada == "subsanacion_solicitada"
-                    )
-                    .order_by(desc(AuditoriaSuperadmin.registrado_en))
-                    .limit(1)
-                )
-                audit_res = await session.execute(audit_stmt)
-                last_audit = audit_res.scalar_one_or_none()
-                if last_audit:
-                    motivo_sub = last_audit.observaciones_correccion
+                motivo_sub = next((h.observaciones for h in reversed(historial) if h.accion == "subsanacion_solicitada"), None)
 
             sla_horas, sla_txt = cls._compute_sla(emp.registrado_en, emp.estado)
 
@@ -151,7 +151,8 @@ class SuperAdminService:
                     sla_horas_restantes=sla_horas,
                     sla_texto=sla_txt,
                     motivo_subsanacion=motivo_sub,
-                    documentos=doc_items
+                    documentos=doc_items,
+                    historial=historial
                 )
             )
 
@@ -209,22 +210,10 @@ class SuperAdminService:
                 for d in docs if d.archivo_cargado_por_usuario
             ]
 
+            historial = await cls._historial(session, "institucion", ies.id)
             motivo_sub = None
             if ies.estado == "en_subsanacion":
-                audit_stmt = (
-                    select(AuditoriaSuperadmin)
-                    .where(
-                        AuditoriaSuperadmin.id_entidad == ies.id,
-                        AuditoriaSuperadmin.tipo_entidad == "institucion",
-                        AuditoriaSuperadmin.accion_realizada == "subsanacion_solicitada"
-                    )
-                    .order_by(desc(AuditoriaSuperadmin.registrado_en))
-                    .limit(1)
-                )
-                audit_res = await session.execute(audit_stmt)
-                last_audit = audit_res.scalar_one_or_none()
-                if last_audit:
-                    motivo_sub = last_audit.observaciones_correccion
+                motivo_sub = next((h.observaciones for h in reversed(historial) if h.accion == "subsanacion_solicitada"), None)
 
             sla_horas, sla_txt = cls._compute_sla(ies.registrado_en, ies.estado)
 
@@ -252,7 +241,8 @@ class SuperAdminService:
                     sla_horas_restantes=sla_horas,
                     sla_texto=sla_txt,
                     motivo_subsanacion=motivo_sub,
-                    documentos=doc_items
+                    documentos=doc_items,
+                    historial=historial
                 )
             )
 

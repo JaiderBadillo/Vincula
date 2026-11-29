@@ -707,8 +707,9 @@ export default function PlatformPeriodicAnalytics({ metrics }) {
                     {row.totalApplications}
                   </td>
                   <td className="py-3 px-4 text-right">
-                    <span className="inline-flex items-center gap-1 font-bold text-emerald-800">
-                      <i className="bx bx-trending-up text-sm" />
+                    <span className={`inline-flex items-center gap-1 font-bold ${parseInt(row.growthRate, 10) > 0 ? 'text-emerald-800' : parseInt(row.growthRate, 10) < 0 ? 'text-rose-700' : 'text-secondary'}`}>
+                      {parseInt(row.growthRate, 10) > 0 && <i className="bx bx-trending-up text-sm" />}
+                      {parseInt(row.growthRate, 10) < 0 && <i className="bx bx-trending-down text-sm" />}
                       <span>{row.growthRate}</span>
                     </span>
                   </td>
@@ -735,9 +736,7 @@ export default function PlatformPeriodicAnalytics({ metrics }) {
                 <td className="py-3.5 px-4 text-center font-black text-cocoa">
                   {periodTotals.totalApplications}
                 </td>
-                <td className="py-3.5 px-4 text-right text-emerald-800">
-                  Crecimiento sostenido
-                </td>
+                <td className="py-3.5 px-4 text-right text-secondary">—</td>
               </tr>
             </tfoot>
           </table>
