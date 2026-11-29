@@ -369,6 +369,8 @@ export default function CompanyAdminProfilePage() {
                   </Field>
                   <Field id="co-sector" label="Sector económico">
                     <select id="co-sector" className={`${inputClass} cursor-pointer`} value={form.sector} onChange={(e) => update('sector', e.target.value)}>
+                      {/* El sector guardado puede no estar en la lista: se muestra tal cual, sin cambiarlo. */}
+                      {form.sector && !COMPANY_SECTORS.includes(form.sector) && <option value={form.sector}>{form.sector}</option>}
                       {COMPANY_SECTORS.map((sector) => (
                         <option key={sector} value={sector}>{sector}</option>
                       ))}

@@ -160,15 +160,11 @@ export default function CompanyAdminVacanciesPage() {
   }
 
   async function handleCycleStatus(vacancy) {
+    if (vacancy.status === 'open' && !window.confirm(`¿Pausar «${vacancy.title}»? Dejará de recibir postulaciones hasta que la reanudes.`)) return;
     try {
       await updateVacancy(vacancy.id, { status: vacancy.status === 'open' ? 'paused' : 'open' });
       setToast(`Estado de «${vacancy.title}» guardado.`);
     } catch (error) { setToast(`No se guardó el estado: ${error.message}`); }
-  }
-
-  async function handleCloseVacancy(vacancy) {
-    try { await updateVacancy(vacancy.id, { status: 'closed' }); setToast(`Se cerró la convocatoria «${vacancy.title}».`); }
-    catch (error) { setToast(`No se cerró la vacante: ${error.message}`); }
   }
 
   async function handleConfirmDelete() {
@@ -437,8 +433,7 @@ export default function CompanyAdminVacanciesPage() {
           onClose={() => setSelectedId(null)}
           onEdit={goToEditor}
           onCycleStatus={handleCycleStatus}
-          onCloseVacancy={handleCloseVacancy}
-          onDelete={setDeleting}
+          onCloseVacancy={setDeleting}
           onReassign={handleReassignOwner}
         />
 
@@ -459,8 +454,8 @@ export default function CompanyAdminVacanciesPage() {
                 ¿Cerrar «{deleting.title}»?
               </h2>
               <p className="m-0 mt-2 text-sm text-body-muted">
-                La vacante ({deleting.code}) dejará de recibir postulaciones y quedará en el historial. Si solo quieres pausarla,
-                puedes pausarla o cerrar la convocatoria.
+                La vacante ({deleting.code}) dejará de recibir postulaciones y quedará en el historial. Si solo quieres
+                detenerla un tiempo, usa «Pausar».
               </p>
               {deleting.applicantsCount > 0 && (
                 <p className="m-0 mt-3 rounded-lg bg-ochre/15 px-3 py-2 text-xs text-cocoa">

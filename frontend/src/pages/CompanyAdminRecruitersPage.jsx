@@ -108,6 +108,7 @@ export default function CompanyAdminRecruitersPage() {
   }
 
   async function handleToggleSuspend(recruiter) {
+    if (recruiter.status === 'active' && !window.confirm(`¿Suspender a ${recruiter.fullName}? No podrá entrar hasta que reactives su acceso.`)) return;
     try {
       const status = recruiter.status === 'active' ? 'suspended' : 'active';
       await updateRecruiter(recruiter.id, { status });

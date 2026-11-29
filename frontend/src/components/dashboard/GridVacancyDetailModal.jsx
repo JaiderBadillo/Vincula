@@ -21,7 +21,7 @@ export default function GridVacancyDetailModal({
   allJobs = [],
   onSelectJob,
 }) {
-  const [activeTab, setActiveTab] = useState('cargo'); // 'cargo' | 'match' | 'empresa' | 'proceso'
+  const [activeTab, setActiveTab] = useState('cargo'); // 'cargo' | 'match' | 'empresa'
   const [copiedLink, setCopiedLink] = useState(false);
   const [reporting, setReporting] = useState(false);
 
@@ -58,8 +58,14 @@ export default function GridVacancyDetailModal({
   const prevJob = hasPrev ? allJobs[currentIndex - 1] : null;
   const nextJob = hasNext ? allJobs[currentIndex + 1] : null;
 
-  function handleCopyShare() {
-    navigator.clipboard?.writeText(window.location.href);
+  async function handleCopyShare() {
+    const url = `${window.location.origin}/dashboard/vacantes?vacante=${job.id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      window.prompt('Copia el enlace de la vacante:', url); // el navegador no dejó usar el portapapeles
+      return;
+    }
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2200);
   }
@@ -78,6 +84,9 @@ export default function GridVacancyDetailModal({
       >
         {/* ─── Botones Superiores Flotantes Siempre Visibles ─── */}
         <div className="absolute top-3.5 right-4 z-40 flex items-center gap-2">
+          <span role="status" className={copiedLink ? 'rounded-lg bg-ink/80 px-2.5 py-1 text-xs font-semibold text-white' : 'sr-only'}>
+            {copiedLink ? 'Enlace copiado' : ''}
+          </span>
           {/* Botón Guardar / Favorito */}
           <button
             type="button"
@@ -196,7 +205,6 @@ export default function GridVacancyDetailModal({
                 { id: 'cargo', label: 'Cargo & Requisitos', icon: 'bx-briefcase-alt-2' },
                 { id: 'match', label: job.utsMatch == null ? 'Afinidad curricular' : `Afinidad Curricular (${job.utsMatch}%)`, icon: 'bx-target-lock' },
                 { id: 'empresa', label: 'Empresa & Beneficios', icon: 'bx-buildings' },
-                { id: 'proceso', label: 'Fases de Selección', icon: 'bx-git-repo-forked' },
               ].map((t) => (
                 <button
                   key={t.id}
@@ -520,43 +528,6 @@ export default function GridVacancyDetailModal({
                     </div>
                   </div>
                 )}
-              </div>
-            )}
-
-            {/* TAB 4: PROCESO DE SELECCIÓN */}
-            {activeTab === 'proceso' && (
-              <div className="space-y-6 animate-in fade-in duration-150">
-                <div className="rounded-2xl border border-line bg-page/40 p-5 sm:p-6 space-y-2">
-                  <h4 className="m-0 font-display text-sm sm:text-base font-bold text-ink">
-                    Ruta de Selección y Tiempos Estimados
-                  </h4>
-                  <p className="m-0 text-xs sm:text-sm text-body-muted leading-relaxed">
-                    Conoce con total claridad cada fase del proceso de reclutamiento antes de enviar tu hoja de vida.
-                  </p>
-                </div>
-
-                <div className="relative pl-6 space-y-6 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-line">
-                  {job.hiringProcess.map((step) => (
-                    <div key={step.step} className="relative">
-                      <span className="absolute -left-6 top-0 grid size-6 -translate-x-1/2 place-items-center rounded-full bg-green-dark text-[0.7rem] font-bold text-white shadow-xs">
-                        {step.step}
-                      </span>
-                      <div className="rounded-2xl border border-line bg-white p-4 sm:p-5 shadow-2xs space-y-1.5 ml-2">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h5 className="m-0 font-display text-sm font-bold text-ink">
-                            {step.title}
-                          </h5>
-                          <span className="rounded-full bg-page px-2.5 py-0.5 text-[0.68rem] font-bold text-secondary border border-line">
-                            {step.duration}
-                          </span>
-                        </div>
-                        <p className="m-0 text-xs sm:text-sm text-body-muted leading-relaxed">
-                          {step.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </div>
             )}
 

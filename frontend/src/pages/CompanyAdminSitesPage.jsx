@@ -402,7 +402,10 @@ export default function CompanyAdminSitesPage() {
 
                           <button
                             type="button"
-                            onClick={() => handleSiteAction(() => toggleSiteStatus(site.id), `Sede "${site.name}" actualizada.`)}
+                            onClick={() => {
+                              if (site.status === 'active' && !window.confirm(`¿Pausar la sede «${site.name}»? Podrás activarla de nuevo cuando quieras.`)) return;
+                              handleSiteAction(() => toggleSiteStatus(site.id), `Sede "${site.name}" actualizada.`);
+                            }}
                             className="rounded-lg border border-sand-line bg-white px-2.5 py-1.5 text-xs font-semibold text-secondary hover:text-ink hover:bg-cream transition-colors cursor-pointer"
                           >
                             {site.status === 'active' ? 'Pausar' : 'Activar'}

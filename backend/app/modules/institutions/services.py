@@ -1215,6 +1215,8 @@ class InstitutionService:
                     id_institucion=str(acad.id_institucion),
                     id_programa=str(acad.id_programa),
                     nombre_completo=egr.nombre_completo,
+                    correo_personal=egr.correo_personal,
+                    telefono=egr.telefono,
                     tipo_documento=egr.tipo_documento,
                     numero_documento=egr.numero_documento,
                     codigo_estudiantil=egr.codigo_estudiantil,
