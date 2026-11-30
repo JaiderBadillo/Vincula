@@ -66,7 +66,7 @@ export default function CompanyRegistrationPage() {
   const [rutFile, setRutFile] = useState(null);
   const [legalRepIdFile, setLegalRepIdFile] = useState(null);
   const [docErrors, setDocErrors] = useState({});
-  const [juramento, setJuramento] = useState(true);
+  const [juramento, setJuramento] = useState(false);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 

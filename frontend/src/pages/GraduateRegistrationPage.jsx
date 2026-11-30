@@ -141,7 +141,7 @@ export default function GraduateRegistrationPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [diplomaFile, setDiplomaFile] = useState(null);
   const [diplomaError, setDiplomaError] = useState('');
-  const [habeasData, setHabeasData] = useState(true);
+  const [habeasData, setHabeasData] = useState(false);
 
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -365,7 +365,7 @@ export default function GraduateRegistrationPage() {
             <PdfDropzone id="diploma" label="Diploma o acta de grado (PDF)" file={diplomaFile} error={diplomaError || errors.diploma} onFile={processPdfFile} />
             <PasswordPair password={password} setPassword={setPassword} confirmPassword={confirmPassword} setConfirmPassword={setConfirmPassword} errors={errors} />
             <ConsentCheck id="habeasData" checked={habeasData} onChange={(e) => setHabeasData(e.target.checked)} error={errors.habeasData}>
-              Autorizo a <strong className="text-ink">Vincula</strong> y a mi <strong className="text-ink">institución de educación superior</strong> a validar mi título y a compartir mi perfil con empresas aliadas, conforme a la Ley 1581 de 2012.
+              Autorizo a <strong className="text-ink">Vincula</strong> y a mi <strong className="text-ink">institución de educación superior</strong> a validar mi título y a compartir mi perfil con empresas aliadas, conforme a la Ley 1581 de 2012. También autorizo que el texto profesional de mi perfil (titular, programa, habilidades, biografía y experiencia) se envíe a <strong className="text-ink">Google</strong> (API de Gemini) para calcular mi afinidad con las vacantes.
             </ConsentCheck>
             <ApiError message={apiError} />
           </div>

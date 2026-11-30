@@ -338,6 +338,9 @@ class IAMService:
         """
         Registro de egresado con inserción real en las tablas 'usuarios' y 'egresados'.
         """
+        if not data.autoriza_datos:  # Ley 1581: sin autorización expresa no se guarda nada
+            raise ValueError("Debes autorizar el tratamiento de tus datos para registrarte.")
+
         stmt = select(Usuario).where(Usuario.correo_electronico == data.correo.lower())
         existing = (await session.execute(stmt)).scalar_one_or_none()
         if existing:

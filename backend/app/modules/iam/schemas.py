@@ -41,7 +41,7 @@ class RegisterGraduateRequest(BaseModel):
     carrera: str
     nivel_educativo: Optional[str] = None
     ano_graduacion: str
-    autoriza_datos: bool = True
+    autoriza_datos: bool = False
 
 
 class DocumentBase64Item(BaseModel):

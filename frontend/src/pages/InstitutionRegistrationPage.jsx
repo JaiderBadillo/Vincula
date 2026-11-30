@@ -76,7 +76,7 @@ export default function InstitutionRegistrationPage() {
   const [actaPosesionFile, setActaPosesionFile] = useState(null);
   const [rutFile, setRutFile] = useState(null);
   const [docErrors, setDocErrors] = useState({});
-  const [juramento, setJuramento] = useState(true);
+  const [juramento, setJuramento] = useState(false);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
