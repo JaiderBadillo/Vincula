@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { languageLevels, skillLevels, skillSuggestions } from '../../data/profile.js';
+import { MAX_SKILLS } from '../../utils/cvSuggestions.js';
 import { SectionCard, inputClass } from './ui.jsx';
 import SoftSkillsRadarChart from './SoftSkillsRadarChart.jsx';
 
-const MAX_SKILLS = 20;
 const COMMON_LANGUAGES = [
   'Español',
   'Inglés',

@@ -192,9 +192,9 @@ export default function VacanciesPage() {
   const selectedJob = filteredJobs.find((j) => j.id === selectedId) || filteredJobs[0] || null;
 
   function toggleSaveJob(id) {
-    const wasSaved = isSaved(id);
-    toggleSave(id);
-    notify(wasSaved ? 'Vacante eliminada de tus guardados.' : 'Vacante guardada en tus favoritos.');
+    toggleSave(id)
+      .then((saved) => notify(saved ? 'Vacante guardada en tus favoritos.' : 'Vacante eliminada de tus guardados.'))
+      .catch((err) => notify(err.message));
   }
 
   async function handleConfirmApply() {
@@ -675,7 +675,7 @@ export default function VacanciesPage() {
                   return (
                     <article
                       key={job.id}
-                      onClick={() => setSelectedId(job.id)}
+                      onClick={() => { vacancyService.recordView(job.id); setSelectedId(job.id); }}
                       className={`group relative overflow-hidden rounded-2xl border transition-all duration-200 cursor-pointer ${isSelected
                           ? 'border-green bg-gradient-to-r from-emerald-50/50 via-white to-white shadow-card ring-2 ring-green/20'
                           : 'border-line bg-white shadow-card hover:border-green/40 hover:shadow-md'

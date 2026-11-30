@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { primaryButton } from '../utils/classes.js';
 import { COLOMBIAN_LOCATIONS } from '../data/profile.js';
-import { useProfile } from '../hooks/useProfile.js';
 import { authService } from '../services/authService.js';
 import RegistrationShell, { ApiError, StepActions, SuccessModal, useRegistrationSteps } from '../components/registration/RegistrationShell.jsx';
 import { ConsentCheck, Field, PasswordPair, PdfDropzone, SelectInput, TextInput, inputClass, pdfProblem } from '../components/registration/fields.jsx';
@@ -111,7 +110,6 @@ function UniversitySelect({ value, onChange, error, universities }) {
 export default function GraduateRegistrationPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { updateProfile } = useProfile();
 
   // Datos que llegan desde el hero o desde Google OAuth en la URL
   const searchParams = new URLSearchParams(location.search);
@@ -144,6 +142,7 @@ export default function GraduateRegistrationPage() {
   const [habeasData, setHabeasData] = useState(false);
 
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [emailSent, setEmailSent] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [apiError, setApiError] = useState(null);
 
@@ -210,35 +209,7 @@ export default function GraduateRegistrationPage() {
         diplomaFile
       );
 
-      updateProfile((current) => ({
-        ...current,
-        id: result.id_egresado || current.id,
-        fullName: fullName.trim(),
-        name: fullName.trim(),
-        documentType: docType,
-        documentNumber: docNumber.trim(),
-        email: email.trim(),
-        phone: phone.trim(),
-        location: `${city}, ${dept}`,
-        program: career.trim(),
-        headline: `${career.trim()} · Graduado`,
-        institution: selectedUni?.name || 'Institución Universitaria',
-        institutionId: selectedUni?.id || 'otra',
-        graduationYear,
-        educationLevel,
-        diplomaFileName: diplomaFile.name,
-        diplomaVerified: false,
-        verificationStatus: 'pending',
-        registrationCompleted: true,
-      }));
-
-      // Inicia sesión automáticamente para dejar el token en el cliente
-      try {
-        await authService.login(email.trim().toLowerCase(), password);
-      } catch (loginErr) {
-        console.warn('Auto-login post-registro no completado (el usuario podrá ingresar manualmente):', loginErr);
-      }
-
+      setEmailSent(result.correo_activacion_enviado !== false);
       setIsSubmitting(false);
       setShowSuccessModal(true);
     } catch (err) {
@@ -385,13 +356,15 @@ export default function GraduateRegistrationPage() {
 
       {showSuccessModal && (
         <SuccessModal
-          icon="bx-check-double"
-          title="¡Registro completado!"
+          icon={emailSent ? 'bx-envelope' : 'bx-error-circle'}
+          title={emailSent ? 'Revisa tu correo' : 'Registro recibido'}
           intro={<>Hola <strong className="text-ink">{fullName}</strong>, tu expediente fue radicado ante <strong className="text-ink">{selectedUni?.name || 'tu universidad'}</strong> con tu diploma adjunto.</>}
-          rows={[['Programa', career], ['Cuenta de acceso', email], ['Verificación', 'En revisión por tu IES']]}
-          note="Tu sesión ya está iniciada. Podrás volver a entrar con tu correo y contraseña o con tu cuenta de Google."
-          buttonLabel="Ir a mi panel de empleo"
-          onContinue={() => navigate('/dashboard')}
+          rows={[['Programa', career], ['Cuenta de acceso', email], ['Estado', 'Pendiente de activación'], ['Diploma', 'En revisión por tu IES']]}
+          note={emailSent
+            ? 'Abre el enlace que enviamos para activar tu cuenta; vence en 24 horas. Si no llega, inicia sesión con tu correo y contraseña y te lo enviamos de nuevo.'
+            : 'No pudimos enviar el correo de activación. Inicia sesión más tarde con tu correo y contraseña para recibirlo.'}
+          buttonLabel="Ir a iniciar sesión"
+          onContinue={() => navigate('/login')}
           primaryButton={primaryButton}
         />
       )}

@@ -6,6 +6,7 @@ habilita a la empresa a publicar vacantes exclusivas para los egresados de esa I
 valida desde la cuenta de quien llama: nadie ve ni responde propuestas de otra pareja.
 """
 
+import asyncio
 import logging
 import re
 import uuid
@@ -17,6 +18,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import database
 from app.integrations.transactional_notifications import send_vincula_email
 from app.modules.notifications import services as avisos
 
@@ -30,6 +32,16 @@ MODALIDADES = ("presencial", "hibrido", "remoto")
 REMUNERACIONES = ("a_convenir", "remunerada", "con_auxilio", "sin_remuneracion")
 COMPROMISOS = ("prioridad_egresados", "charlas_empleabilidad", "ferias_visitas", "seguimiento_conjunto")
 _ID = re.compile(r"[0-9a-fA-F-]{36}")
+DIAS_AVISO = 30
+REVISION_CADA_SEGUNDOS = 6 * 3600
+
+
+def aviso_de_vencimiento(vence: date, hoy: date) -> Optional[str]:
+    """Qué alerta corresponde hoy. Los vencidos hace más de DIAS_AVISO ya no se anuncian."""
+    dias = (vence - hoy).days
+    if 0 <= dias <= DIAS_AVISO:
+        return "convenio_por_vencer"
+    return "convenio_vencido" if -DIAS_AVISO <= dias < 0 else None
 
 
 def side_of(user: Dict[str, Any]) -> Tuple[str, str]:
@@ -99,6 +111,7 @@ async def listar(session: AsyncSession, lado: str, entidad: str) -> Dict[str, An
             "id": str(r["id"]), "codigo": r["codigo_convenio"], "tipo": r["tipo"], "inicio": r["fecha_inicio"], "vence": r["fecha_vencimiento"],
             # vigente solo si está activo y no venció, la misma regla que usan las vacantes exclusivas
             "vigente": r["estado"] == "activo" and r["fecha_vencimiento"] >= hoy, "vacantes": r["vacantes"],
+            "por_vencer": r["estado"] == "activo" and aviso_de_vencimiento(r["fecha_vencimiento"], hoy) == "convenio_por_vencer",
             "contraparte": _contraparte(lado, r),
         } for r in convs],
     }
@@ -190,6 +203,60 @@ async def _avisar(session: AsyncSession, receptor: str, id_receptor: uuid.UUID, 
             await send_vincula_email(kind, correo, nombre=nombre, **data)
     except Exception as exc:  # noqa: BLE001  el aviso no debe deshacer la propuesta ya guardada
         logger.warning("Aviso de convenio no enviado: tipo=%s", type(exc).__name__)
+
+
+_RUTA = {"empresa": "/empresa/admin/convenios", "ies": "/institucion/empresas/solicitudes"}
+
+
+async def avisar_vencimientos(session: AsyncSession, hoy: Optional[date] = None) -> int:
+    """
+    RF-022: avisa a las dos partes cuando un convenio está por vencer o venció. Se puede repetir sin duplicar:
+    cada aviso queda identificado por tipo y convenio en las notificaciones. Devuelve las partes avisadas.
+    """
+    hoy = hoy or date.today()
+    if not (await session.execute(text("SELECT pg_try_advisory_xact_lock(hashtext('convenios_vencimiento'))"))).scalar():
+        return 0  # otra instancia ya está revisando
+    rows = (await session.execute(text("""
+        SELECT id, codigo_convenio, fecha_vencimiento, id_empresa, id_institucion FROM convenios_interinstitucionales
+        WHERE estado = 'activo' AND fecha_vencimiento BETWEEN :desde AND :hasta"""),
+        {"desde": hoy - timedelta(days=DIAS_AVISO), "hasta": hoy + timedelta(days=DIAS_AVISO)})).fetchall()
+    correos = []
+    for cid, codigo, vence, id_empresa, id_ies in rows:
+        kind = aviso_de_vencimiento(vence, hoy)
+        for lado, mia, lado_otro, otra in (("empresa", id_empresa, "ies", id_ies), ("ies", id_ies, "empresa", id_empresa)):
+            usuarios = await (avisos.de_empresa(session, mia) if lado == "empresa" else avisos.de_institucion(session, mia))
+            enlace = f"{_RUTA[lado]}?convenio={cid}"
+            if not usuarios or (await session.execute(text(
+                    "SELECT 1 FROM notificaciones WHERE tipo = :t AND enlace = :l AND id_usuario = ANY(:u) LIMIT 1"),
+                    {"t": kind, "l": enlace, "u": usuarios})).first():
+                continue
+            contraparte = (await _correo_y_nombre(session, lado_otro, otra))[2]
+            fecha = vence.strftime("%d/%m/%Y")
+            titulo, mensaje = (("Un convenio está por vencer", f"El convenio {codigo} con {contraparte} vence el {fecha}.")
+                               if kind == "convenio_por_vencer"
+                               else ("Un convenio venció", f"El convenio {codigo} con {contraparte} venció el {fecha}."))
+            await avisos.notificar(session, usuarios, kind, titulo, mensaje, enlace)
+            correo, nombre, _ = await _correo_y_nombre(session, lado, mia)
+            correos.append((kind, correo, {"nombre": nombre, "contraparte": contraparte, "codigo": codigo, "fecha": vence.isoformat()}))
+    await session.commit()
+    for kind, correo, datos in correos:
+        try:
+            if correo:
+                await send_vincula_email(kind, correo, **datos)
+        except Exception as exc:  # noqa: BLE001  el aviso en la plataforma ya quedó guardado
+            logger.warning("Correo de vencimiento no enviado: tipo=%s", type(exc).__name__)
+    return len(correos)
+
+
+async def vigilar_vencimientos() -> None:
+    """Revisión periódica mientras la API esté encendida; también corre al arrancar."""
+    while True:
+        try:
+            async with database.AsyncSessionLocal() as session:
+                await avisar_vencimientos(session)
+        except Exception as exc:  # noqa: BLE001  se reintenta en la siguiente vuelta
+            logger.warning("Revisión de vencimientos fallida: tipo=%s", type(exc).__name__)
+        await asyncio.sleep(REVISION_CADA_SEGUNDOS)
 
 
 async def proponer(session: AsyncSession, lado: str, entidad: str, id_contraparte: str, tipo: str, vacantes: int,

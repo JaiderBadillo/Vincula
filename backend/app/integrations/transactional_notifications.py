@@ -40,6 +40,13 @@ def _response_url(data):
     return url if ok else None
 
 
+def _activation_url(data):
+    """Solo el enlace de activación de nuestra propia página."""
+    url = str(data.get("activar_url") or "")
+    ok = url.startswith(f"{FRONTEND_URL}/activar-cuenta#token=") and re.fullmatch(r"[A-Za-z0-9._:/#=-]+", url)
+    return url if ok else None
+
+
 def _interview_content(data, company, vacancy):
     """Texto y filas de la cita: enlace si es virtual, lugar si es presencial."""
     virtual = str(data.get("modalidad", "")).strip().lower() == "virtual"
@@ -74,13 +81,14 @@ def build_message(kind, data):
     vacancy = _clean(data.get("vacante"), "la convocatoria")
     stage = get_stage_display_info(data.get("fase_nueva"))
     code = _clean(data.get("codigo"))
-    minutes = _clean(data.get("minutos_validez"), "10")
+    minutes = _clean(data.get("minutos_validez"), "15")
 
     content = {
-        "registro_egresado": ("Bienvenido a Vincula", "Cuenta registrada", "REGISTRO DE EGRESADOS",
-            "Tu registro en Vincula se ha completado",
-            "Tu cuenta está activa. Los documentos académicos que aportaste están pendientes de revisión por tu IES.",
-            [("Programa", _clean(data.get("carrera"), "Pendiente de completar")), ("Estado documental", "En revisión")]),
+        "registro_egresado": ("Activa tu cuenta · Vincula", "Activación pendiente", "REGISTRO DE EGRESADOS",
+            "Activa tu cuenta",
+            "Recibimos tu registro. Activa tu cuenta con el enlace de este correo; vence en 24 horas. "
+            "Si no te registraste en Vincula, ignora este mensaje.",
+            [("Vigencia del enlace", "24 horas"), ("Estado documental", "En revisión por tu IES")]),
         "registro_empresa": ("Registro de empresa recibido · Vincula", "Documentos en revisión", "REGISTRO DE EMPRESA",
             "Recibimos el registro de tu empresa",
             "La documentación de tu empresa está siendo revisada por el equipo de Vincula. Te informaremos cuando termine la verificación.",
@@ -148,6 +156,16 @@ def build_message(kind, data):
             ("El convenio quedó vigente: ya pueden publicar vacantes exclusivas para sus egresados." if data.get("accion") == "aceptar"
              else "La propuesta no fue aceptada.") + (f" Mensaje: {_clean(data.get('mensaje'))}." if data.get("mensaje") else ""),
             [("Entidad", _clean(data.get("contraparte"))), ("Respuesta", "Aceptada" if data.get("accion") == "aceptar" else "Rechazada")]),
+        "convenio_por_vencer": ("Un convenio está por vencer · Vincula", "Por vencer", "CONVENIOS",
+            "Un convenio está por vencer",
+            f"El convenio {code} con {_clean(data.get('contraparte'), 'la otra parte')} vence el {_long_date(data.get('fecha'))}. "
+            "Cuando venza podrán proponer uno nuevo desde Vincula.",
+            [("Convenio", code), ("Con", _clean(data.get("contraparte"))), ("Vence", _long_date(data.get("fecha")))]),
+        "convenio_vencido": ("Un convenio venció · Vincula", "Vencido", "CONVENIOS",
+            "Un convenio venció",
+            f"El convenio {code} con {_clean(data.get('contraparte'), 'la otra parte')} venció el {_long_date(data.get('fecha'))}. "
+            "Pueden proponer uno nuevo desde Vincula.",
+            [("Convenio", code), ("Con", _clean(data.get("contraparte"))), ("Venció", _long_date(data.get("fecha")))]),
         "nueva_postulacion_empresa": ("Nueva postulación recibida · Vincula", "Nuevo candidato", "SEGUIMIENTO DE VACANTE",
             "Recibiste una nueva postulación",
             f"{_clean(data.get('candidato'), 'Un egresado')} se postuló a {vacancy}.",
@@ -166,6 +184,8 @@ def build_message(kind, data):
                else ("Unirme a la reunión", escape(link, quote=True)) if link else (None, None))
     elif seguridad:
         cta = (None, None)
+    elif kind == "registro_egresado" and _activation_url(data):
+        cta = ("Activar mi cuenta", escape(_activation_url(data), quote=True))
     else:
         cta = ("Ingresar a Vincula", "https://vincula-henna.vercel.app/login")
     html = _generate_vincula_email_html(
@@ -174,6 +194,8 @@ def build_message(kind, data):
         pipeline_stage=pipeline_stage,
         cta_text=cta[0], cta_url=cta[1],
     )
+    if kind == "registro_egresado" and _activation_url(data):
+        paragraph = f"{paragraph} {_activation_url(data)}"  # versión de solo texto: incluye el enlace
     return subject, paragraph, html
 
 

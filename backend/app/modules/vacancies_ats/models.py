@@ -21,6 +21,8 @@ from sqlalchemy import (
     Date as SQLDate,
     UniqueConstraint,
     func,
+    column,
+    table,
 )
 from sqlalchemy.dialects.postgresql import UUID, ARRAY as PG_ARRAY, ENUM as PG_ENUM
 from sqlalchemy.orm import relationship
@@ -218,3 +220,9 @@ class EntrevistaPostulacion(Base):
     postulacion = relationship("Postulacion", back_populates="entrevistas")
     reclutador = relationship("app.modules.companies.models.ReclutadorEmpresa", lazy="selectin")
 
+
+# RF-031: favoritas privadas del egresado (database/migrations/20261129_vacantes_favoritas.sql).
+favorites = table("vacantes_favoritas", column("id_egresado"), column("id_vacante"), column("creado_en"))
+
+# RF-019: visitas por egresado (database/migrations/20261129_visitas_vacante.sql). La empresa solo recibe totales.
+views = table("visitas_vacante", column("id_vacante"), column("id_egresado"), column("veces"), column("ultima_en"))

@@ -18,7 +18,9 @@ ROOT = Path(__file__).resolve().parents[2] / "database"
 SCRIPTS = ("notificaciones notificaciones_historial convenios convenios_detalle hiring_phase moderation "
            "password_reset document_upload_provenance advisor_profile_notifications_access advisor_google_link "
            "pensum_subject_tools program_previous_cycle programa_sedes "
-           "migrations/20261116_graduate_profile_additional migrations/20261129_auditoria_sesiones_titular").split()
+           "migrations/20261116_graduate_profile_additional migrations/20261129_auditoria_sesiones_titular "
+           "migrations/20261129_vacantes_favoritas "
+           "migrations/20261129_visitas_vacante").split()
 
 assert HOST in ("127.0.0.1", "localhost"), "Las pruebas integradas solo corren contra una base local."
 

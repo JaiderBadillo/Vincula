@@ -29,7 +29,7 @@ CONSULTAS = {
         LEFT JOIN instituciones i ON i.id = c.id_institucion
         WHERE v.id_empresa = :e""",
     "postulaciones": """
-        SELECT p.id, p.id_vacante, p.fase_actual, p.postulado_en, p.actualizado_en,
+        SELECT p.id, p.id_vacante, p.id_egresado, p.fase_actual, p.postulado_en, p.actualizado_en,
                g.nombre_completo AS egresado
         FROM postulaciones p
         JOIN vacantes v ON v.id = p.id_vacante
@@ -75,6 +75,39 @@ def _promedio(valores: List[int]):
     return round(sum(valores) / len(valores)) if valores else None
 
 
+def avance_alcanzado(postulaciones, historial, entrevistas) -> Dict[Any, int]:
+    """Fase más alta a la que llegó cada postulación, aunque después se haya descartado."""
+    avance = {p["id"]: RANGO.get(p["fase_actual"], 0) for p in postulaciones}
+    for h in historial:
+        pid = h["id_postulacion"]
+        avance[pid] = max(avance.get(pid, 0), RANGO.get(h["fase_nueva"], 0))
+    for t in entrevistas:
+        if t["estado"] != "cancelada":
+            avance[t["id_postulacion"]] = max(avance.get(t["id_postulacion"], 0), RANGO["entrevista"])
+    return avance
+
+
+def embudo_por_vacante(vacantes, postulaciones, historial, entrevistas, visitas) -> List[Dict[str, Any]]:
+    """RF-019: alcance (egresados distintos), visitas y conversión de cada vacante publicada. Solo totales."""
+    avance = avance_alcanzado(postulaciones, historial, entrevistas)
+    filas = []
+    for v in sorted((v for v in vacantes if v["estado"] != "borrador"),
+                    key=lambda v: v["publicado_en"] or datetime.min.replace(tzinfo=timezone.utc), reverse=True):
+        suyas = [p for p in postulaciones if p["id_vacante"] == v["id"]]
+        vistas = [x for x in visitas if x["id_vacante"] == v["id"]]
+        quienes = {x["id_egresado"] for x in vistas}
+        llegaron = lambda fase: sum(avance[p["id"]] >= RANGO[fase] for p in suyas)
+        filas.append({
+            "id": str(v["id"]), "titulo": v["titulo"], "estado": v["estado"],
+            "alcance": len(quienes), "visitas": sum(x["veces"] for x in vistas),
+            "postulaciones": len(suyas), "preseleccionadas": llegaron("preseleccionados"),
+            "entrevistas": llegaron("entrevista"), "contratadas": sum(p["fase_actual"] == "contratado" for p in suyas),
+            # solo sobre quienes la vieron: las postulaciones anteriores al conteo no la inflan por encima de 100 %
+            "conversion": _pct(len(quienes & {p["id_egresado"] for p in suyas}), len(quienes)),
+        })
+    return filas
+
+
 def calcular(vacantes, postulaciones, historial, entrevistas, reclutadores, ahora: datetime) -> Dict[str, Any]:
     hoy = ahora.astimezone(BOGOTA)
     local = lambda fecha: fecha.astimezone(BOGOTA) if fecha else None
@@ -82,15 +115,9 @@ def calcular(vacantes, postulaciones, historial, entrevistas, reclutadores, ahor
     vacante = {v["id"]: v for v in vacantes}
     postulacion = {p["id"]: p for p in postulaciones}
 
-    contratado_en, avance = {}, {p["id"]: RANGO.get(p["fase_actual"], 0) for p in postulaciones}
-    for h in sorted(historial, key=lambda h: h["registrado_en"]):
-        pid = h["id_postulacion"]
-        avance[pid] = max(avance.get(pid, 0), RANGO.get(h["fase_nueva"], 0))
-        if h["fase_nueva"] == "contratado":
-            contratado_en[pid] = h["registrado_en"]
-    for t in entrevistas:
-        if t["estado"] != "cancelada":
-            avance[t["id_postulacion"]] = max(avance.get(t["id_postulacion"], 0), RANGO["entrevista"])
+    avance = avance_alcanzado(postulaciones, historial, entrevistas)
+    contratado_en = {h["id_postulacion"]: h["registrado_en"]
+                     for h in sorted(historial, key=lambda h: h["registrado_en"]) if h["fase_nueva"] == "contratado"}
 
     contratadas = [p for p in postulaciones if p["fase_actual"] == "contratado"]
     # Sin evento en el historial, la última actualización de la postulación es la fecha de contratación.
@@ -196,3 +223,13 @@ async def actividad(session: AsyncSession, id_empresa) -> Dict[str, Any]:
     datos = {nombre: (await session.execute(text(sql), {"e": id_empresa})).mappings().all()
              for nombre, sql in CONSULTAS.items()}
     return calcular(**datos, ahora=datetime.now(timezone.utc))
+
+
+VISITAS = """SELECT s.id_vacante, s.id_egresado, s.veces FROM visitas_vacante s
+    JOIN vacantes v ON v.id = s.id_vacante WHERE v.id_empresa = :e"""
+
+
+async def embudo(session: AsyncSession, id_empresa) -> List[Dict[str, Any]]:
+    consultas = {**{n: CONSULTAS[n] for n in ("vacantes", "postulaciones", "historial", "entrevistas")}, "visitas": VISITAS}
+    datos = {nombre: (await session.execute(text(sql), {"e": id_empresa})).mappings().all() for nombre, sql in consultas.items()}
+    return embudo_por_vacante(**datos)

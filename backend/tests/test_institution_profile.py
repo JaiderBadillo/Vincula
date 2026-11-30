@@ -24,6 +24,7 @@ class InstitutionProfileTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         self.ies = SimpleNamespace(
             id=uuid.uuid4(), nombre_oficial='Institución Real', nombre_corto='IR',
+            codigo_snies='1234',
             nit='900123456-7', caracter_academico='Universidad', ciudad='Bucaramanga',
             departamento='Santander', direccion='Calle 2', telefono='1234567',
             correo_institucional='ies@example.com', sitio_web=None, nombre_rector='Rector Real',
@@ -40,6 +41,7 @@ class InstitutionProfileTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_real_institution_and_persistent_update(self):
         self.assertEqual((await ies_router.get_institution_profile(self.user, self.db))['name'], 'Institución Real')
+        self.assertEqual((await ies_router.get_institution_profile(self.user, self.db))['sniesCode'], '1234')  # membrete del Excel
         result = await ies_router.update_institution_profile(self.payload, self.user, self.db)
         self.assertEqual(result['website'], 'https://example.com')
         self.assertEqual(self.db.commits, 1)

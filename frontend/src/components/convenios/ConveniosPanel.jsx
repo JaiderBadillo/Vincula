@@ -321,7 +321,7 @@ export default function ConveniosPanel({ lado, accent = 'bg-green-dark hover:bg-
               <div key={c.id} className="rounded-2xl border border-line bg-white p-5 shadow-2xs">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="m-0 font-display text-sm font-bold text-ink">{c.contraparte.nombre}</h3>
-                  <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[0.65rem] font-bold ${c.vigente ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-line bg-page text-secondary'}`}>{c.vigente ? 'Vigente' : 'Vencido'}</span>
+                  <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[0.65rem] font-bold ${c.por_vencer ? 'border-amber-300 bg-amber-50 text-amber-900' : c.vigente ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-line bg-page text-secondary'}`}>{c.por_vencer ? 'Por vencer' : c.vigente ? 'Vigente' : 'Vencido'}</span>
                 </div>
                 <p className="m-0 mt-0.5 text-xs text-secondary">{c.tipo} · {c.codigo}</p>
                 <p className="m-0 mt-3 text-xs text-secondary">Vence el <strong className="text-ink">{date(c.vence)}</strong> · <strong className="text-ink">{c.vacantes}</strong> {c.vacantes === 1 ? 'vacante exclusiva' : 'vacantes exclusivas'}</p>

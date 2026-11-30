@@ -18,10 +18,12 @@ import logging
 
 from app.integrations.email_service import EmailService
 from app.integrations.transactional_notifications import send_vincula_email
+from app.modules.iam.activation import PENDING
 from app.modules.iam.models import Usuario, PasswordResetCode
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/recuperar-contrasena", tags=["IAM - Recuperación"])
+CODE_MINUTES = 15  # RF-029: vigencia del código
 GENERIC_MESSAGE = "Si el correo está registrado, recibirás un código para restablecer tu contraseña."
 
 
@@ -42,9 +44,9 @@ def _email_configured() -> bool:
 async def _deliver_code(recipient: str, code: str) -> bool:
     """Brevo (HTTPS) en producción; SMTP solo cuando no hay Brevo configurado (desarrollo local)."""
     if settings.BREVO_API_KEY:
-        return await send_vincula_email("recuperacion_contrasena", recipient, codigo=code, minutos_validez=10)
+        return await send_vincula_email("recuperacion_contrasena", recipient, codigo=code, minutos_validez=CODE_MINUTES)
     body = (f"Tu código de recuperación de Víncula es: {code}\n\n"
-            "Vence en 10 minutos. Si no solicitaste este cambio, ignora este mensaje. "
+            f"Vence en {CODE_MINUTES} minutos. Si no solicitaste este cambio, ignora este mensaje. "
             "No compartas este código con nadie.")
     result = await EmailService.send_email(recipient, "Código para restablecer tu contraseña de Víncula",
                                            f"<p>{body.replace(chr(10), '<br>')}</p>", body)
@@ -62,7 +64,7 @@ async def request_code(payload: RequestCode, db: AsyncSession = Depends(get_db))
     if not _email_configured():
         raise HTTPException(503, "El servicio de recuperación por correo no está configurado.")
     user = (await db.execute(select(Usuario).where(func.lower(Usuario.correo_electronico) == email))).scalar_one_or_none()
-    if not user or user.estado != "activo":
+    if not user or user.estado not in ("activo", PENDING):
         return {"mensaje": GENERIC_MESSAGE}
     now = datetime.now(timezone.utc)
     record = (await db.execute(select(PasswordResetCode).where(PasswordResetCode.id_usuario == user.id).with_for_update())).scalar_one_or_none()
@@ -71,12 +73,12 @@ async def request_code(payload: RequestCode, db: AsyncSession = Depends(get_db))
     code = f"{secrets.randbelow(1000000):06d}"
     if record:
         record.codigo_hash = code_digest(user.id, code)
-        record.expira_en = now + timedelta(minutes=10)
+        record.expira_en = now + timedelta(minutes=CODE_MINUTES)
         record.solicitado_en = now
         record.intentos = 0
     else:
         record = PasswordResetCode(id_usuario=user.id, codigo_hash=code_digest(user.id, code),
-                                   expira_en=now + timedelta(minutes=10), solicitado_en=now, intentos=0)
+                                   expira_en=now + timedelta(minutes=CODE_MINUTES), solicitado_en=now, intentos=0)
         db.add(record)
     # El proveedor debe confirmar la recepción antes de comprometer el código.
     if not await _deliver_code(user.correo_electronico, code):
@@ -92,7 +94,7 @@ async def confirm_reset(payload: ResetPassword, db: AsyncSession = Depends(get_d
     # Nunca revelar si el correo existe al validar un código.
     invalid = HTTPException(400, "Código inválido o vencido. Solicita uno nuevo.")
     user = (await db.execute(select(Usuario).where(func.lower(Usuario.correo_electronico) == email))).scalar_one_or_none()
-    if not user or user.estado != "activo":
+    if not user or user.estado not in ("activo", PENDING):
         raise invalid
     record = (await db.execute(select(PasswordResetCode).where(PasswordResetCode.id_usuario == user.id).with_for_update())).scalar_one_or_none()
     now = datetime.now(timezone.utc)
@@ -103,6 +105,8 @@ async def confirm_reset(payload: ResetPassword, db: AsyncSession = Depends(get_d
         await db.commit()
         raise invalid
     user.contrasena_hash = get_password_hash(payload.nueva_contrasena)
+    if user.estado == PENDING:  # el código llegó a su correo: queda verificado y con la contraseña del titular
+        user.estado = "activo"
     await db.delete(record)
     await revoke_user_sessions(db, user.id)
     await audit.record(db, "contrasena_restablecida", user.id)

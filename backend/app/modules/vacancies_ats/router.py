@@ -7,6 +7,7 @@ Endpoints oficiales bajo /api/v1/vacantes y /api/v1/reclutador:
 - Tablero ATS Kanban y transición de fases.
 """
 
+import uuid
 from typing import List, Dict, Any, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -418,3 +419,28 @@ async def withdraw_application_candidate(
         id_postulacion=application_id
     )
 
+
+# RF-031: favoritas privadas; el egresado sale siempre del token, nunca de la petición.
+@router.get("/egresados/favoritas", response_model=List[VacanteResponse])
+async def list_my_favorites(current_user: Dict[str, Any] = Depends(require_role(["egresado"])),
+                            db: AsyncSession = Depends(get_db)):
+    return await VacancyATSService.list_favorite_vacancies(db, current_user)
+
+
+@router.put("/egresados/favoritas/{vacancy_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def add_my_favorite(vacancy_id: uuid.UUID, current_user: Dict[str, Any] = Depends(require_role(["egresado"])),
+                          db: AsyncSession = Depends(get_db)):
+    await VacancyATSService.set_favorite(db, vacancy_id, True, current_user)
+
+
+@router.delete("/egresados/favoritas/{vacancy_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def remove_my_favorite(vacancy_id: uuid.UUID, current_user: Dict[str, Any] = Depends(require_role(["egresado"])),
+                             db: AsyncSession = Depends(get_db)):
+    await VacancyATSService.set_favorite(db, vacancy_id, False, current_user)
+
+
+# RF-019: apertura de la ficha por un egresado.
+@router.post("/vacantes/{vacancy_id}/visita", status_code=status.HTTP_204_NO_CONTENT)
+async def record_vacancy_view(vacancy_id: uuid.UUID, current_user: Dict[str, Any] = Depends(require_role(["egresado"])),
+                              db: AsyncSession = Depends(get_db)):
+    await VacancyATSService.record_view(db, vacancy_id, current_user)

@@ -31,6 +31,7 @@ import InstitutionProgramDetailPage from './pages/InstitutionProgramDetailPage.j
 import InstitutionStudentTrackingPage from './pages/InstitutionStudentTrackingPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import PasswordRecoveryPage from './pages/PasswordRecoveryPage.jsx';
+import ActivateAccountPage from './pages/ActivateAccountPage.jsx';
 import MyApplicationsPage from './pages/MyApplicationsPage.jsx';
 import MyApplicationsProposalPage from './pages/MyApplicationsProposalPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
@@ -52,6 +53,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/recuperar-contrasena" element={<PasswordRecoveryPage />} />
+        <Route path="/activar-cuenta" element={<ActivateAccountPage />} />
         <Route path="/entrevista/responder" element={<InterviewResponsePage />} />
         <Route path="/registro-egresado" element={<GraduateRegistrationPage />} />
         <Route path="/registro-empresa" element={<CompanyRegistrationPage />} />

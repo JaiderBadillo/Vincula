@@ -25,7 +25,7 @@ from app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
-TEXT_VERSION = "t1"  # subir si cambia profile_text o vacancy_text
+TEXT_VERSION = "t2"  # subir si cambia profile_text o vacancy_text (t2: incluye la experiencia del perfil)
 BATCH = 100
 PROVIDER_TIMEOUT = 8.0
 breaker = CircuitBreaker()
@@ -50,7 +50,7 @@ def profile_text(graduate, skills: list) -> str:
     """Solo datos profesionales: sin nombre, documento, correo, teléfono ni dirección."""
     extra = graduate.perfil_adicional or {}
     experience = [_join(e.get("role") or e.get("cargo"), e.get("description") or e.get("descripcion"))
-                  for e in extra.get("experiences", []) if isinstance(e, dict)]
+                  for e in extra.get("experience") or [] if isinstance(e, dict)]  # misma clave que guarda el perfil
     programs = [a.programa.nombre for a in graduate.academicos or [] if a.programa]
     return _join(graduate.titular_profesional, programs, skills, graduate.biografia, experience)
 

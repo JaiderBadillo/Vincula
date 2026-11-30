@@ -74,7 +74,7 @@ class InstitutionProfileUpdate(BaseModel):
 def _profile(ies: Institucion) -> Dict[str, Any]:
     return {
         'id': str(ies.id), 'name': ies.nombre_oficial, 'legalName': ies.nombre_oficial,
-        'acronym': ies.nombre_corto, 'nit': ies.nit, 'institutionType': ies.caracter_academico,
+        'acronym': ies.nombre_corto, 'nit': ies.nit, 'sniesCode': ies.codigo_snies, 'institutionType': ies.caracter_academico,
         'city': ies.ciudad, 'department': ies.departamento, 'address': ies.direccion,
         'phone': ies.telefono, 'contactEmail': ies.correo_institucional,
         'website': ies.sitio_web or '', 'legalRepresentative': ies.nombre_rector,

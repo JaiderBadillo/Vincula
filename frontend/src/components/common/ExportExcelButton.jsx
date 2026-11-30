@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { downloadWorkbook } from '../../utils/excelExport.js';
+import { downloadWorkbook } from '../../utils/downloadWorkbook.js';
 
 const VARIANTS = {
   light: 'border border-line bg-white text-ink hover:border-ink hover:bg-page',
@@ -9,7 +9,7 @@ const VARIANTS = {
 
 /**
  * Botón "Exportar a Excel". `buildSpec` arma la especificación del libro (utils/exportReports.js)
- * con los datos reales que la pantalla ya tiene cargados; ExcelJS se carga solo al hacer clic.
+ * con los datos reales que la pantalla ya tiene cargados (puede ser asíncrona). ExcelJS se carga solo al hacer clic.
  */
 export default function ExportExcelButton({ buildSpec, label = 'Exportar Excel', variant = 'light', disabled = false, title }) {
   const [busy, setBusy] = useState(false);
@@ -19,7 +19,7 @@ export default function ExportExcelButton({ buildSpec, label = 'Exportar Excel',
     setBusy(true);
     setFailed(false);
     try {
-      await downloadWorkbook(buildSpec());
+      await downloadWorkbook(await buildSpec());
     } catch (error) {
       console.warn('[ExportExcelButton] no se pudo generar el Excel:', error);
       setFailed(true);

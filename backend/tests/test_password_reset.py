@@ -1,6 +1,6 @@
 import importlib
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
@@ -40,6 +40,8 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(requested['mensaje'], reset.GENERIC_MESSAGE)
             self.assertNotIn('000042', db.record.codigo_hash)
             self.assertIn('000042', mail.call_args.args[3])
+            self.assertIn('15 minutos', mail.call_args.args[3])  # RF-029
+            self.assertEqual(db.record.expira_en - db.record.solicitado_en, timedelta(minutes=15))
             with patch.object(reset, 'get_password_hash', return_value='new-hash'):
                 changed = await reset.confirm_reset(reset.ResetPassword(correo='egresado@example.com', codigo='000042', nueva_contrasena='new-password-1'), db)
             self.assertIn('actualizada', changed['mensaje'])
@@ -80,6 +82,7 @@ class BrevoDeliveryTests(unittest.IsolatedAsyncioTestCase):
             await reset.request_code(reset.RequestCode(correo='egresado@example.com'), db)
             self.assertEqual(mail.call_args.args[:2], ('recuperacion_contrasena', 'egresado@example.com'))
             self.assertEqual(mail.call_args.kwargs['codigo'], '000007')
+            self.assertEqual(mail.call_args.kwargs['minutos_validez'], 15)
             with patch.object(reset, 'get_password_hash', return_value='new-hash'):
                 await reset.confirm_reset(reset.ResetPassword(correo='egresado@example.com', codigo='000007', nueva_contrasena='new-password-1'), db)
             # el titular recibe un aviso de que su contraseña cambió
@@ -106,7 +109,7 @@ class BrevoDeliveryTests(unittest.IsolatedAsyncioTestCase):
 
     def test_plantillas_de_seguridad(self):
         from app.integrations.transactional_notifications import build_message
-        subject, plain, html = build_message('recuperacion_contrasena', {'codigo': '048213', 'minutos_validez': 10})
+        subject, plain, html = build_message('recuperacion_contrasena', {'codigo': '048213', 'minutos_validez': reset.CODE_MINUTES})
         self.assertIn('048213', plain)          # Brevo envía `plain` como texto plano
         self.assertIn('048213', html)
         _, _, aviso = build_message('contrasena_actualizada', {})

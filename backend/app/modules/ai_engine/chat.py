@@ -16,6 +16,7 @@ from app.core import database
 from app.core.circuit import CircuitBreaker
 from app.core.config import settings
 from app.core.dependencies import get_current_user, require_role
+from app.core.skill_extraction import extract_cv_data
 from app.modules.ai_engine.career_retrieval import retrieve, retrieve_vacancies
 
 logger = logging.getLogger(__name__)
@@ -175,7 +176,7 @@ def extract_cv_text(data: bytes) -> str:
         if len(text) > MAX_CV_TEXT:
             raise HTTPException(400, "El PDF contiene demasiado texto. Adjunta una versión más corta.")
         if len(text) < 40:
-            raise HTTPException(422, "No se encontró suficiente texto. Si el PDF es escaneado, pega su contenido en el chat o usa un PDF con texto seleccionable.")
+            raise HTTPException(422, "No se encontró suficiente texto. Si el PDF es escaneado, usa uno con texto seleccionable.")
         return text
     except HTTPException:
         raise
@@ -183,18 +184,27 @@ def extract_cv_text(data: bytes) -> str:
         raise HTTPException(400, "No se pudo leer el PDF. Comprueba que no esté dañado.") from None
 
 
-@router.post("/documento")
-async def read_cv(file: UploadFile = File(...)):
+async def _uploaded_cv_text(file: UploadFile) -> str:
     try:
         if not (file.filename or "").lower().endswith(".pdf"):
             raise HTTPException(400, "Adjunta una hoja de vida en formato PDF.")
         data = await file.read(MAX_PDF_BYTES + 1)
         if len(data) > MAX_PDF_BYTES:
             raise HTTPException(413, "El PDF supera el límite de 5 MB.")
-        text = await run_in_threadpool(extract_cv_text, data)
-        return {"text": text}
+        return await run_in_threadpool(extract_cv_text, data)
     finally:
         await file.close()
+
+
+@router.post("/documento")
+async def read_cv(file: UploadFile = File(...)):
+    return {"text": await _uploaded_cv_text(file)}
+
+
+@router.post("/documento/analisis")
+async def analyze_cv(file: UploadFile = File(...)):
+    """RF-005: lo que se reconoce en la hoja de vida. No guarda nada; el egresado decide qué agregar a su perfil."""
+    return await run_in_threadpool(extract_cv_data, await _uploaded_cv_text(file))
 
 
 async def generate_reply(payload: ChatRequest, sources: list[dict] | None = None) -> str:

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { vacancyService } from '../../services/vacancyService.js';
 import { formatClosingLabel } from '../../utils/formatters.js';
 import ReportVacancyModal from './ReportVacancyModal.jsx';
 
@@ -48,6 +49,10 @@ export default function GridVacancyDetailModal({
       document.body.style.overflow = originalOverflow;
     };
   }, [isOpen, job, allJobs]);
+
+  useEffect(() => {
+    if (isOpen && job?.id) vacancyService.recordView(job.id);
+  }, [isOpen, job?.id]);
 
   if (!isOpen || !job) return null;
 

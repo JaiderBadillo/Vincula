@@ -26,7 +26,7 @@ export default function SavedVacanciesSection({ onOpenJob, onApplyJob, appliedJo
             </span>
           </div>
           <p className="m-0 mt-1 text-xs sm:text-sm text-body-muted">
-            Oportunidades que has guardado para revisar y preparar tu postulación. Se guardan solo en este navegador.
+            Oportunidades que has guardado para revisar y preparar tu postulación. Se guardan en tu cuenta.
           </p>
         </div>
 
