@@ -208,59 +208,78 @@ export default function ProfileForm() {
   return (
     <div className="relative rounded-card border border-line bg-page p-5 text-ink shadow-hero sm:p-7">
       {/* ─── Pestañas de Rol (Egresado / Empresa / IES) ─── */}
-      <div className="mb-5 grid grid-cols-3 gap-1 rounded-xl bg-panel p-1 border border-line-soft">
+      <div
+        className="mb-6 grid grid-cols-3 gap-x-1 rounded-xl border border-[#0b161b]/[0.08] bg-[#eff2ee] p-1"
+        role="tablist"
+        aria-label="Tipo de cuenta para registro"
+      >
         <button
           type="button"
+          role="tab"
+          aria-selected={activeTab === 'egresado'}
           onClick={() => {
             setActiveTab('egresado');
             setFeedback('');
             setSubmitted(false);
           }}
-          className={`flex items-center justify-center gap-1.5 rounded-lg py-2 px-1 text-xs font-bold transition-all cursor-pointer ${
+          className={`flex h-9 items-center justify-center gap-x-2 rounded-lg px-2 text-xs font-medium transition-colors duration-150 cursor-pointer ${
             activeTab === 'egresado'
-              ? 'bg-[#051F26] text-white shadow-xs'
-              : 'text-secondary hover:text-ink hover:bg-white/60'
+              ? 'bg-[#0b161b] text-[#f3f6f7]'
+              : 'text-[#56666d] hover:text-[#0b161b]'
           }`}
           aria-label="Registrarse como Egresado"
         >
-          <i className="bx bx-user text-sm" />
+          <i
+            className={`bx bx-user text-base ${activeTab === 'egresado' ? 'text-[#b1cc74]' : 'text-[#6c7c83]'}`}
+            aria-hidden="true"
+          />
           <span className="truncate">Egresado</span>
         </button>
 
         <button
           type="button"
+          role="tab"
+          aria-selected={activeTab === 'empresa'}
           onClick={() => {
             setActiveTab('empresa');
             setFeedback('');
             setSubmitted(false);
           }}
-          className={`flex items-center justify-center gap-1.5 rounded-lg py-2 px-1 text-xs font-bold transition-all cursor-pointer ${
+          className={`flex h-9 items-center justify-center gap-x-2 rounded-lg px-2 text-xs font-medium transition-colors duration-150 cursor-pointer ${
             activeTab === 'empresa'
-              ? 'bg-[#051F26] text-white shadow-xs'
-              : 'text-secondary hover:text-ink hover:bg-white/60'
+              ? 'bg-[#0b161b] text-[#f3f6f7]'
+              : 'text-[#56666d] hover:text-[#0b161b]'
           }`}
           aria-label="Registrarse como Empresa"
         >
-          <i className="bx bx-buildings text-sm" />
+          <i
+            className={`bx bx-buildings text-base ${activeTab === 'empresa' ? 'text-[#b1cc74]' : 'text-[#6c7c83]'}`}
+            aria-hidden="true"
+          />
           <span className="truncate">Empresa</span>
         </button>
 
         <button
           type="button"
+          role="tab"
+          aria-selected={activeTab === 'ies'}
           onClick={() => {
             setActiveTab('ies');
             setFeedback('');
             setSubmitted(false);
           }}
-          className={`flex items-center justify-center gap-1.5 rounded-lg py-2 px-1 text-xs font-bold transition-all cursor-pointer ${
+          className={`flex h-9 items-center justify-center gap-x-2 rounded-lg px-2 text-xs font-medium transition-colors duration-150 cursor-pointer ${
             activeTab === 'ies'
-              ? 'bg-[#051F26] text-white shadow-xs'
-              : 'text-secondary hover:text-ink hover:bg-white/60'
+              ? 'bg-[#0b161b] text-[#f3f6f7]'
+              : 'text-[#56666d] hover:text-[#0b161b]'
           }`}
           aria-label="Acceder como IES Universitaria"
         >
-          <i className="bx bx-library text-sm" />
-          <span className="truncate">IES / U.</span>
+          <i
+            className={`bx bx-library text-base ${activeTab === 'ies' ? 'text-[#b1cc74]' : 'text-[#6c7c83]'}`}
+            aria-hidden="true"
+          />
+          <span className="truncate">IES</span>
         </button>
       </div>
 
