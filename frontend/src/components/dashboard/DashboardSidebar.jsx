@@ -136,27 +136,6 @@ function NavigationItems({ activePage, onNavigate, collapsed = false }) {
             </li>
           );
         })}
-
-        {/* Copiloto RAG — disabled */}
-        <li>
-          <span
-            className={`flex min-h-10 items-center rounded-lg text-[0.8rem] font-medium text-secondary/40 ${
-              collapsed ? 'justify-center px-0' : 'gap-3 px-3'
-            }`}
-            aria-disabled="true"
-            title={collapsed ? 'Copiloto RAG — próximamente' : undefined}
-          >
-            <i className="bx bx-bot shrink-0 text-lg text-secondary/30" aria-hidden="true" />
-            <span className={collapsed ? 'sr-only' : 'flex flex-1 items-center justify-between'}>
-              <span>Copiloto RAG</span>
-              {!collapsed && (
-                <span className="rounded border border-line px-1.5 py-px text-[0.5rem] font-bold uppercase tracking-wider text-secondary/50">
-                  Pronto
-                </span>
-              )}
-            </span>
-          </span>
-        </li>
       </ul>
     </nav>
   );
@@ -167,17 +146,6 @@ function NavigationItems({ activePage, onNavigate, collapsed = false }) {
 function SidebarFooter({ onNavigate, collapsed = false }) {
   return (
     <div className={`mt-auto space-y-1 border-t border-line pt-4 ${collapsed ? 'w-full' : ''}`}>
-      <a
-        className={`flex min-h-9 items-center rounded-lg text-[0.75rem] font-medium text-secondary hover:bg-page hover:text-ink no-underline transition-colors ${
-          collapsed ? 'justify-center px-0' : 'gap-3 px-3'
-        }`}
-        href="#"
-        title={collapsed ? 'Ayuda' : undefined}
-      >
-        <i className="bx bx-help-circle shrink-0 text-base" aria-hidden="true" />
-        <span className={collapsed ? 'sr-only' : ''}>Ayuda</span>
-      </a>
-
       <Link
         className={`flex min-h-9 items-center rounded-lg text-[0.75rem] font-medium text-secondary hover:bg-page hover:text-red-600 no-underline transition-colors ${
           collapsed ? 'justify-center px-0' : 'gap-3 px-3'

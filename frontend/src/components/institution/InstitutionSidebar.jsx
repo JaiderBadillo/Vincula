@@ -6,6 +6,7 @@ import { authService } from '../../services/authService.js';
 import { institutionService } from '../../services/institutionService.js';
 import { useVerificationStatus } from '../../hooks/useVerificationStatus.js';
 import BrandMark from '../common/BrandMark.jsx';
+import { getInitials } from '../../utils/formatters.js';
 
 function Brand({ collapsed = false, role = 'advisor' }) {
   const isAdmin = role === 'admin';
@@ -40,15 +41,7 @@ function AdvisorProfileCard({ collapsed = false }) {
   const [imgError, setImgError] = useState(false);
   const currentUser = authService.getCurrentUser();
   const advisorName = currentUser?.nombre || advisorProfile.fullName || 'Coordinación IES';
-  const initials = advisorName
-    .replace('Dra. ', '')
-    .replace('Dr. ', '')
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-    .toUpperCase() || 'IES';
+  const initials = getInitials(advisorName, 'IES');
 
   const avatar = (
     <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-page font-display text-xs font-bold text-green-dark shadow-xs">

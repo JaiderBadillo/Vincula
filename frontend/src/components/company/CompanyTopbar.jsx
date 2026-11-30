@@ -3,6 +3,7 @@ import { useCompanyRecruiters } from '../../hooks/useCompanyRecruiters.js';
 import { authService } from '../../services/authService.js';
 import UserAccountDropdown from '../common/UserAccountDropdown.jsx';
 import NotificationBell from '../common/NotificationBell.jsx';
+import { getInitials } from '../../utils/formatters.js';
 
 function formatDashboardDate(date) {
   const formattedDate = new Intl.DateTimeFormat('es-CO', {
@@ -28,22 +29,10 @@ export default function CompanyTopbar({
   const activeRecruiter = recruiters.find((item) => item.userId === currentUser?.id);
 
   const recruiterName = activeRecruiter?.fullName || currentUser?.nombre || 'Reclutador';
-  const recruiterInitials = recruiterName
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-    .toUpperCase() || 'RC';
+  const recruiterInitials = getInitials(recruiterName, 'RC');
 
   const companyAdminName = companyProfile.name || companyProfile.commercialName || companyProfile.legalName || 'Empresa';
-  const companyInitials = companyAdminName
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-    .toUpperCase() || 'EM';
+  const companyInitials = getInitials(companyAdminName, 'EM');
 
   return (
     <header className="sticky top-0 z-20 border-b border-sand-line bg-cream/95 backdrop-blur-sm">

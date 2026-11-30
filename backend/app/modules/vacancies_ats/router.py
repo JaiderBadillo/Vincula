@@ -86,6 +86,8 @@ async def list_public_vacancies(
     q: Optional[str] = Query(None, description="Búsqueda por texto en título, descripción o empresa"),
     salario_min: Optional[float] = Query(None, description="Salario mínimo pretendido"),
     nivel_experiencia: Optional[str] = Query(None, description="Nivel de experiencia requerido"),
+    salario_max: Optional[float] = Query(None, description="Salario máximo del rango buscado"),
+    contrato: Optional[str] = Query(None, description="Tipo de contrato"),
     viewer: Optional[Dict[str, Any]] = Depends(get_optional_user),
     db: AsyncSession = Depends(get_db)
 ):
@@ -104,6 +106,8 @@ async def list_public_vacancies(
         ciudad=ciudad,
         q=q,
         salario_min=salario_min,
+        salario_max=salario_max,
+        contrato=contrato,
         nivel_experiencia=nivel_experiencia,
         viewer=viewer,
     )

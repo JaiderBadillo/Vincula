@@ -7,18 +7,10 @@ import { countActiveVacancies, useCompanyVacancies } from '../hooks/useCompanyVa
 import { useCompanySites } from '../hooks/useCompanySites.js';
 import { companyPhotos } from '../data/companyImages.js';
 import { RECRUITER_STATUS } from '../data/companyRecruitersData.js';
+import { plural, getInitials } from '../utils/formatters.js';
 
 const selectClass =
   'w-full appearance-none rounded-xl border border-sand-line bg-white py-2.5 pl-3.5 pr-9 text-xs font-semibold text-ink outline-none transition-colors focus:border-terracotta cursor-pointer';
-
-function initialsOf(name) {
-  return name
-    .split(' ')
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase();
-}
 
 function Avatar({ recruiter }) {
   const [failed, setFailed] = useState(false);
@@ -34,7 +26,7 @@ function Avatar({ recruiter }) {
   }
   return (
     <span className="grid size-14 shrink-0 place-items-center rounded-full border-2 border-white bg-sand font-display text-base font-bold text-terracotta-dark shadow-card">
-      {initialsOf(recruiter.fullName)}
+      {getInitials(recruiter.fullName)}
     </span>
   );
 }
@@ -189,7 +181,7 @@ export default function CompanyAdminRecruitersPage() {
           </div>
 
           <p className="m-0 mt-4 text-xs text-secondary">
-            Mostrando <strong className="font-bold text-ink">{filtered.length}</strong> de {recruiters.length} reclutadores
+            Mostrando <strong className="font-bold text-ink">{filtered.length}</strong> de {plural(recruiters.length, 'reclutador', 'reclutadores')}
           </p>
 
           {error && <p role="alert" className="mt-4 text-sm text-rose-600">{error}</p>}
@@ -254,7 +246,7 @@ export default function CompanyAdminRecruitersPage() {
                               className="bx bx-briefcase-alt-2 text-sm text-terracotta"
                               aria-hidden="true"
                             />
-                            {activeVacancies} vacante(s) activa(s)
+                            {plural(activeVacancies, 'vacante activa', 'vacantes activas')}
                           </span>
                           <span className="flex items-center gap-1.5 text-secondary">
                             <i className="bx bx-time-five text-sm" aria-hidden="true" />

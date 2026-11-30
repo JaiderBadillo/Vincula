@@ -12,7 +12,18 @@ export function formatApplicationDate(date) {
   return `${values.day} ${values.month.replace('.', '')} ${values.year}`;
 }
 
-const todayInColombia = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });
+/** "1 vacante" / "3 vacantes": el sustantivo concuerda con la cantidad. */
+export function plural(n, one, many = `${one}s`) {
+  return `${n} ${Number(n) === 1 ? one : many}`;
+}
+
+/** Iniciales de un nombre, sin contar el tratamiento: "Ing. Juan David Paredes" -> "JD". */
+export function getInitials(name = '', fallback = 'U') {
+  const words = String(name || '').split(/\s+/).filter((w) => w && !/^(ing|dr|dra|lic|mg|msc|esp|phd|prof|sr|sra|abg|arq|psic)\.?$/i.test(w));
+  return words.slice(0, 2).map((w) => w[0]).join('').toUpperCase() || fallback;
+}
+
+const todayInColombia = () =>new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });
 
 /** Días de calendario hasta una fecha `YYYY-MM-DD`: 0 es hoy, negativo si ya pasó, null si no hay fecha. */
 export function daysUntil(date, today = todayInColombia()) {

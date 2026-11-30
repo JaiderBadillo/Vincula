@@ -6,6 +6,7 @@ import { Bar, Card, Empty, Kpi, LoadState, pct, shortDate, useLoad } from '../co
 import { advisorPhotos } from '../data/institutionImages.js';
 import { authService } from '../services/authService.js';
 import { institutionService } from '../services/institutionService.js';
+import { plural } from '../utils/formatters.js';
 
 const loadPanel = () => institutionService.getPanel();
 
@@ -24,7 +25,7 @@ export default function InstitutionDashboardPage() {
   }, []);
 
   const modules = [
-    { to: '/institucion/estudiantes/solicitudes', icon: 'bx-user-check', title: 'Validar egresados', text: 'Aprobar o rechazar cuentas y diplomas.', badge: `${pending.total} pendientes` },
+    { to: '/institucion/estudiantes/solicitudes', icon: 'bx-user-check', title: 'Validar egresados', text: 'Aprobar o rechazar cuentas y diplomas.', badge: plural(pending.total, 'pendiente') },
     { to: '/institucion/estudiantes/seguimiento', icon: 'bx-history', title: 'Seguimiento de egresados', text: 'Estado laboral y postulaciones de cada egresado.', badge: p ? `${p.resumen.egresados} egresados` : '' },
     { to: '/institucion/empresas/solicitudes', icon: 'bx-buildings', title: 'Convenios con empresas', text: 'Revisar solicitudes de convenio.', badge: p ? `${p.convenios_pendientes} en espera` : '' },
     { to: '/institucion/empresas/seguimiento', icon: 'bx-line-chart', title: 'Seguimiento a empresas', text: 'Vacantes para tus programas y su embudo.', badge: p ? `${p.vacantes_abiertas} vacantes abiertas` : '' },
@@ -123,7 +124,7 @@ export default function InstitutionDashboardPage() {
                       <span className="font-display text-base font-bold text-green-dark">{pct(f.tasa)}</span>
                     </div>
                     <Bar value={f.tasa} />
-                    <p className="m-0 text-[0.68rem] text-secondary">{f.colocados} contratados de {f.egresados} egresados</p>
+                    <p className="m-0 text-[0.68rem] text-secondary">{plural(f.colocados, 'contratado')} de {plural(f.egresados, 'egresado')}</p>
                   </div>
                 ))}
               </div>

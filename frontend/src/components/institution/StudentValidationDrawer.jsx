@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { institutionService } from '../../services/institutionService.js';
 import DocumentViewerModal from '../common/DocumentViewerModal.jsx';
+import { getInitials } from '../../utils/formatters.js';
 
 export default function StudentValidationDrawer({
   isOpen,
@@ -136,12 +137,7 @@ export default function StudentValidationDrawer({
               <img src={student.avatar} alt="" className="size-14 shrink-0 rounded-full object-cover border border-line" />
             ) : (
               <span className="grid size-14 shrink-0 place-items-center rounded-full bg-panel text-base font-bold text-ink">
-                {(student.studentName || student.nombre_completo || 'EG')
-                  .split(' ')
-                  .slice(0, 2)
-                  .map((part) => part[0])
-                  .join('')
-                  .toUpperCase()}
+                {getInitials(student.studentName || student.nombre_completo, 'EG')}
               </span>
             )}
             <div className="min-w-0">
@@ -217,7 +213,7 @@ export default function StudentValidationDrawer({
                     <span>Archivo adjuntado por el egresado</span>
                   </h3>
                   <p className="m-0 text-[0.7rem] text-secondary">
-                    URL firmada temporal con expiración criptográfica de 3600 segundos (1 hora).
+                    El enlace de consulta vence en una hora.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -237,7 +233,7 @@ export default function StudentValidationDrawer({
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 rounded-lg border border-line bg-page hover:bg-panel text-ink px-2.5 py-1.5 text-xs font-semibold transition-colors no-underline cursor-pointer"
-                      title="Abrir URL firmada en nueva pestaña"
+                      title="Abrir en una pestaña nueva"
                     >
                       <i className="bx bx-link-external text-secondary" />
                       <span className="hidden sm:inline">Pestaña</span>
@@ -249,7 +245,7 @@ export default function StudentValidationDrawer({
               {loadingPdf ? (
                 <div className="h-80 flex flex-col items-center justify-center rounded-xl border border-line bg-page text-secondary text-sm">
                   <i className="bx bx-loader-alt bx-spin text-3xl text-ink mb-2" />
-                  <span>Obteniendo enlace firmado desde Supabase Storage...</span>
+                  <span>Abriendo el documento…</span>
                 </div>
               ) : securePdfUrl ? (
                 <iframe
@@ -264,7 +260,8 @@ export default function StudentValidationDrawer({
                     <span>{pdfError || 'Documento no adjunto por el egresado'}</span>
                   </p>
                   <p className="m-0 text-amber-800">
-                    El egresado no ha cargado el archivo digital del diploma o acta de grado a la plataforma. Puedes usar el botón <strong>Pedir Corrección</strong> para solicitarle que adjunte su documento de certificación oficial.
+                    El egresado no ha cargado el archivo digital del diploma o acta de grado a la plataforma.
+                    {isPending && <> Puedes usar el botón <strong>Pedir Corrección</strong> para solicitarle que lo adjunte.</>}
                   </p>
                 </div>
               )}
@@ -368,14 +365,16 @@ export default function StudentValidationDrawer({
                   <h3 className="m-0 text-xs font-bold uppercase tracking-wider text-secondary">
                     Documentos adjuntados
                   </h3>
-                  <button
-                    type="button"
-                    onClick={() => handleLoadSecurePdf()}
-                    className="text-xs font-bold text-emerald-800 hover:underline flex items-center gap-1 cursor-pointer"
-                  >
-                    <i className="bx bx-show" />
-                    <span>Ver Diploma en Storage</span>
-                  </button>
+                  {docs.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => handleLoadSecurePdf()}
+                      className="text-xs font-bold text-emerald-800 hover:underline flex items-center gap-1 cursor-pointer"
+                    >
+                      <i className="bx bx-show" />
+                      <span>Ver diploma</span>
+                    </button>
+                  )}
                 </div>
                 <ul className="m-0 list-none divide-y divide-line rounded-xl border border-line bg-white p-0">
                   {docs.length === 0 && <li className="px-4 py-3 text-xs text-amber-800">No hay diploma adjunto.</li>}

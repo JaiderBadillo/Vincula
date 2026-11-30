@@ -21,6 +21,10 @@ class CandidateMatchResult(BaseModel):
     skills_equivalent: List[str] = Field(default_factory=list, description="Habilidades cubiertas por equivalencia tecnológica")
     afinidad_academica: bool = Field(False, description="Si su carrera o pensum es afín a la vacante")
     motivo_recomendacion: str = Field(..., description="Explicación en lenguaje natural del resultado")
+    metodo_afinidad: str = Field("reglas", description="'semantico+reglas' o 'reglas' (sin vectores)")
+    puntaje_reglas: Optional[float] = None
+    similitud_semantica: Optional[float] = Field(None, description="Coseno perfil-vacante, -1 a 1")
+    modelo_embeddings: Optional[str] = None
 
 
 class EvaluateMatchRequest(BaseModel):
@@ -65,12 +69,18 @@ class RecommendedVacancyItem(BaseModel):
     skills_match: List[str] = []
     missing_skills: List[str] = []
     motivo_recomendacion: str
+    metodo_afinidad: str = "reglas"
+    puntaje_reglas: Optional[float] = None
+    similitud_semantica: Optional[float] = None
+    modelo_embeddings: Optional[str] = None
 
 
 class RecommendedVacanciesResponse(BaseModel):
     """Respuesta del catálogo de vacantes recomendadas por afinidad."""
     total_evaluadas: int
     total_recomendadas: int
+    total_coincidencias: int = 0
+    tiempos_ms: Dict[str, Optional[float]] = {}
     egresado_nombre: str
     carrera_principal: str
     vacantes: List[RecommendedVacancyItem]
@@ -96,6 +106,7 @@ class CurriculumDemandItem(BaseModel):
     obligatoria_en: int
     porcentaje_vacantes: float
     cobertura: str  # 'directa', 'afin' o 'brecha'
+    egresados_la_declaran: int = 0  # egresados del programa que la escribieron en su perfil
     area: Optional[str] = None
     asignaturas: List[CurriculumSubjectRef] = []
     criticidad: Optional[str] = None  # solo brechas: 'alta', 'media', 'baja'
@@ -149,6 +160,13 @@ class CurriculumPertinenceReport(BaseModel):
     areas_formacion: List[CurriculumAreaItem] = []
     recomendaciones_decanatura: List[str] = []
     semestres: List[CurriculumSemesterResponse] = []
+    # Procedencia de lo que muestra el tablero (RF-014, RF-041)
+    periodo_desde: Optional[str] = None  # publicación más antigua y más reciente de las vacantes analizadas
+    periodo_hasta: Optional[str] = None
+    egresados_del_programa: int = 0
+    egresados_con_habilidades: int = 0
+    muestra_minima: int = 5
+    muestra_suficiente: bool = False
 
 
 class PensumSubjectIn(BaseModel):

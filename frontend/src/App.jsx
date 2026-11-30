@@ -4,7 +4,6 @@ import CompanyAdminActivityPage from './pages/CompanyAdminActivityPage.jsx';
 import CompanyAdminAgreementsPage from './pages/CompanyAdminAgreementsPage.jsx';
 import CompanyRecruiterDashboardPage from './pages/CompanyRecruiterDashboardPage.jsx';
 import CompanyRecruiterCandidatesPage from './pages/CompanyRecruiterCandidatesPage.jsx';
-import CompanyRecruiterTalentPoolPage from './pages/CompanyRecruiterTalentPoolPage.jsx';
 import CompanyRecruiterVacanciesPage from './pages/CompanyRecruiterVacanciesPage.jsx';
 import CompanyAdminProfilePage from './pages/CompanyAdminProfilePage.jsx';
 import CompanyAdminRecruitersPage from './pages/CompanyAdminRecruitersPage.jsx';
@@ -134,7 +133,6 @@ export default function App() {
           <Route path="/empresa/reclutador" element={<Navigate to="/empresa/reclutador/dashboard" replace />} />
           <Route path="/empresa/reclutador/dashboard" element={<CompanyRecruiterDashboardPage />} />
           <Route path="/empresa/reclutador/candidatos" element={<CompanyRecruiterCandidatesPage />} />
-          <Route path="/empresa/reclutador/talento" element={<CompanyRecruiterTalentPoolPage />} />
           <Route path="/empresa/reclutador/vacantes" element={<CompanyRecruiterVacanciesPage />} />
           <Route
             path="/empresa/reclutador/vacantes/nueva"

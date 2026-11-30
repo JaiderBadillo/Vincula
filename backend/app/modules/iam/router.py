@@ -6,11 +6,13 @@ Soporta registro JSON (con base64) y multipart/form-data (con UploadFile) para P
 
 from typing import Dict, Any, Optional
 import uuid
-from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, Form, status, Request, BackgroundTasks
+from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, Form, status, Request, Response, BackgroundTasks
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
+from app.core import audit
 from app.core.database import get_db
+from app.modules.iam import sessions
 from app.core.dependencies import get_current_user
 from app.modules.iam.schemas import (
     LoginRequest,
@@ -35,6 +37,7 @@ from app.modules.iam.account_settings import router as account_settings_router
 router.include_router(password_reset_router)
 router.include_router(advisor_settings_router)
 router.include_router(account_settings_router)
+router.include_router(sessions.router)
 
 
 @router.get("/estado-documental")
@@ -97,7 +100,8 @@ async def catalogo_academico(db: AsyncSession = Depends(get_db)):
 
 
 @router.post("/login", response_model=TokenResponse)
-async def login(credentials: LoginRequest, request: Request, tasks: BackgroundTasks, db: AsyncSession = Depends(get_db)):
+async def login(credentials: LoginRequest, request: Request, response: Response, tasks: BackgroundTasks,
+                db: AsyncSession = Depends(get_db)):
     """
     Inicio de sesión multi-rol contra PostgreSQL (Supabase).
     Retorna JWT firmado que incluye rol, estado_validacion ('pendiente', 'aprobado', etc.) e id_entidad.
@@ -105,20 +109,25 @@ async def login(credentials: LoginRequest, request: Request, tasks: BackgroundTa
     """
     user = await IAMService.authenticate_user(db, credentials)
     if not user:
+        await audit.record(db, "inicio_sesion_fallido", metodo="contrasena")
+        await db.commit()
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Correo o contraseña incorrectos, o la cuenta está inactiva.",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    token = IAMService.create_token_for_user(user)
+    sid = await sessions.start_session(db, response, user["id"])
+    token = IAMService.create_token_for_user({**user, "sid": sid})
+    await audit.record(db, "inicio_sesion", user["id"], rol=user["rol"], metodo="contrasena")
     if user["rol"] == "asesor_ies":
         await record_advisor_access(db, uuid.UUID(user["id"]), "contraseña", request, tasks)
     return token
 
 
 @router.post("/google", response_model=TokenResponse)
-async def login_google(payload: GoogleAuthRequest, request: Request, tasks: BackgroundTasks, db: AsyncSession = Depends(get_db)):
+async def login_google(payload: GoogleAuthRequest, request: Request, response: Response, tasks: BackgroundTasks,
+                       db: AsyncSession = Depends(get_db)):
     """
     Inicio de sesión con Google Identity Services (OAuth 2.0).
     Verifica el token de Google. Si el correo existe en la base de datos, emite el JWT de sesión.
@@ -130,6 +139,12 @@ async def login_google(payload: GoogleAuthRequest, request: Request, tasks: Back
             credential=payload.credential,
             access_token=payload.access_token
         )
+        sid = await sessions.start_session(db, response, token.user_id)
+        if sid:
+            token = IAMService.create_token_for_user({
+                "id": token.user_id, "nombre": token.nombre, "correo": token.correo, "rol": token.rol,
+                "estado_validacion": token.estado_validacion, "id_entidad": token.id_entidad, "sid": sid})
+        await audit.record(db, "inicio_sesion", token.user_id, rol=token.rol, metodo="google")
         if token.rol == "asesor_ies":
             await record_advisor_access(db, uuid.UUID(token.user_id), "google", request, tasks)
         return token

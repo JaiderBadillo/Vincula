@@ -222,9 +222,7 @@ export function resizeImage(file, maxSize = 360, quality = 0.85) {
   });
 }
 
-export function getInitials(name = '') {
-  return name.split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'U';
-}
+export { getInitials } from '../utils/formatters.js';
 
 export function computeProfileStrength(profile) {
   const checks = [

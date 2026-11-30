@@ -104,7 +104,7 @@ const TOUR_STEPS_BY_ROLE = {
       title: 'Monitoreo de Indicadores y Empleabilidad',
       description:
         '¡Mira este panel! Como asesor, aquí monitoreas la tasa de inserción laboral de los graduados de tu institución y las vacantes formales vigentes en tiempo real.',
-      actionHint: 'Filtra por semestres para auditar el histórico de vinculación.',
+      actionHint: 'Desde aquí entras a las solicitudes, el seguimiento y las estadísticas.',
     },
     {
       id: 'ies-asesor-atender',
@@ -176,7 +176,7 @@ const TOUR_STEPS_BY_ROLE = {
       id: 'company-recruiter-dashboard',
       route: '/empresa/reclutador/dashboard',
       targetSelector: '[data-tour="company-recruiter-dashboard"]',
-      badge: 'Paso 1 de 3 · Operativa de Selección',
+      badge: 'Paso 1 de 2 · Operativa de Selección',
       title: 'Panel del Reclutador',
       description:
         '¡Bienvenido a tu panel de reclutamiento! Monitorea tus vacantes asignadas, solicitudes por calificar y las entrevistas agendadas para hoy.',
@@ -186,21 +186,11 @@ const TOUR_STEPS_BY_ROLE = {
       id: 'company-kanban',
       route: '/empresa/reclutador/candidatos',
       targetSelector: '[data-tour="company-kanban"]',
-      badge: 'Paso 2 de 3 · Embudo ATS',
+      badge: 'Paso 2 de 2 · Embudo ATS',
       title: 'Tablero Kanban ATS de Candidatos',
       description:
         '¡Mira este tablero! Administra tus postulantes en tiempo real por cada fase de selección: Revisión, Preseleccionado, Entrevista, Pruebas y Contratado.',
-      actionHint: 'Arrastra candidatos para cambiar su estado y enviar feedback.',
-    },
-    {
-      id: 'company-buscar-talento',
-      route: '/empresa/reclutador/talento',
-      targetSelector: '[data-tour="company-buscar-talento"]',
-      badge: 'Paso 3 de 3 · Banco de Talento',
-      title: 'Búsqueda Directa de Talento Certificado',
-      description:
-        'Filtra talento universitario por programa académico, universidad aliada y competencias para invitarlos a tus procesos con un solo clic.',
-      actionHint: 'Acceso a egresados con título verificado ante las instituciones.',
+      actionHint: 'Abre la ficha de cada candidato para cambiar su etapa y dejarle retroalimentación.',
     },
   ],
 

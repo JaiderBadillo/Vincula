@@ -20,6 +20,15 @@ const ACCION = {
   empresa_reactivada: 'Empresa reactivada',
 };
 
+const ROL = {
+  egresado: 'Egresado',
+  asesor_ies: 'Asesor de la institución',
+  admin_ies: 'Administrador de la institución',
+  admin_empresa: 'Administrador de empresa',
+  reclutador_empresa: 'Reclutador',
+  superadmin_vincula: 'Superadministrador',
+};
+
 const ESTADO_VACANTE = { abierta: 'Abierta', pausada: 'Pausada', cerrada: 'Cerrada', borrador: 'Borrador', inhabilitada: 'Inhabilitada' };
 const btn = 'rounded-xl px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50';
 const btnDanger = `${btn} bg-rose-700 text-white hover:bg-rose-800`;
@@ -265,7 +274,7 @@ export default function VinculaAdminModerationPage() {
                         <div className="min-w-0">
                           <p className="m-0 text-sm font-bold text-ink">{a.correo}</p>
                           <p className="m-0 mt-0.5 text-xs text-secondary">
-                            {a.rol}{a.empresa ? ` · ${a.empresa}` : ''} ·{' '}
+                            {ROL[a.rol] || a.rol}{a.empresa ? ` · ${a.empresa}` : ''} ·{' '}
                             <span className={a.estado === 'suspendido' ? 'font-bold text-rose-700' : ''}>{a.estado}</span>
                           </p>
                         </div>

@@ -4,6 +4,7 @@ import { useInstitutionProfile } from '../../hooks/useInstitutionProfile.js';
 import { authService } from '../../services/authService.js';
 import UserAccountDropdown from '../common/UserAccountDropdown.jsx';
 import NotificationBell from '../common/NotificationBell.jsx';
+import { getInitials } from '../../utils/formatters.js';
 
 function formatDashboardDate(date) {
   const formattedDate = new Intl.DateTimeFormat('es-CO', {
@@ -35,15 +36,7 @@ export default function InstitutionTopbar({
   const currentUser = authService.getCurrentUser();
 
   const rawAdvisorName = currentUser?.nombre || advisorProfile.fullName || 'Coordinación IES';
-  const advisorInitials = rawAdvisorName
-    .replace('Dra. ', '')
-    .replace('Dr. ', '')
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-    .toUpperCase() || 'IES';
+  const advisorInitials = getInitials(rawAdvisorName, 'IES');
 
   const currentDisplayName = role === 'admin' ? (institutionProfile.name || 'Institución') : rawAdvisorName;
 

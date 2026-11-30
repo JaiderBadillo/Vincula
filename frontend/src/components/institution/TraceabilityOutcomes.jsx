@@ -8,7 +8,7 @@ function Kpi({ label, value, detail }) {
   );
 }
 
-const dias = (valor) => (valor == null ? 'Sin datos' : `${String(valor).replace('.', ',')} días`);
+const dias = (valor) => (valor == null ? 'Sin datos' : `${String(valor).replace('.', ',')} ${Number(valor) === 1 ? 'día' : 'días'}`);
 
 /**
  * Resultados reales de los egresados del programa en los procesos de selección.

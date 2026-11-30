@@ -3,6 +3,7 @@ Router de Egresados - Perfil y Mis Postulaciones.
 Endpoints oficiales bajo prefijo /api/v1/egresados
 """
 
+import logging
 from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
 from typing import Dict, Any, List
 import json
@@ -10,6 +11,7 @@ import uuid
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.modules.iam.suppression import storage_object
 from app.core.database import get_db
 from app.core.config import settings
 from app.integrations.supabase_storage import SupabaseStorageService
@@ -25,6 +27,7 @@ from app.modules.graduates.services import GraduateService
 
 router = APIRouter(prefix="/egresados", tags=["Egresados - Perfil y Postulaciones"])
 PRIVATE_CV_BUCKET = "vincula-hojas-de-vida"
+logger = logging.getLogger(__name__)
 
 
 def _get_user_id(current_user: Dict[str, Any]) -> str:
@@ -135,12 +138,15 @@ async def delete_my_cv(
     if not current:
         raise HTTPException(status_code=404, detail="Hoja de vida no encontrada.")
     was_primary = current.es_predeterminado
+    stored = storage_object(current.url_archivo)
     await db.delete(current)
     if was_primary:
         remaining = (await db.execute(select(ArchivoHojaVida).where(ArchivoHojaVida.id_egresado == graduate.id, ArchivoHojaVida.id != cv_id))).scalars().first()
         if remaining:
             remaining.es_predeterminado = True
     await db.commit()
+    if stored and not await SupabaseStorageService.delete_document(*stored):
+        logger.warning("Hoja de vida borrada del perfil pero no de Storage: %s", stored[1])
     return await GraduateService.get_profile_async(db, _get_user_id(current_user))
 
 

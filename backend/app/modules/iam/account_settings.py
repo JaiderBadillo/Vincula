@@ -1,5 +1,6 @@
 """Configuración de credenciales reales, exportación de datos personales y supresión de cuenta."""
 import asyncio
+import logging
 from datetime import datetime, timezone
 from typing import Optional
 import uuid
@@ -8,20 +9,25 @@ from fastapi import APIRouter, Depends, HTTPException
 from google.oauth2 import id_token
 from google.auth.transport import requests as google_requests
 from pydantic import BaseModel, Field
-from sqlalchemy import select, delete, func, text
+from sqlalchemy import select, func, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import audit
 from app.core.config import settings
 from app.core.database import get_db
-from app.core.dependencies import get_current_user
+from app.core.dependencies import get_current_user, revoke_sessions
 from app.core.security import get_password_hash, verify_password
+from app.modules.ai_engine import embeddings
+from app.modules.iam import suppression
 from app.modules.iam.models import Usuario, AccesoAsesorIES
+from app.modules.iam.sessions import revoke_user_sessions
 from app.modules.iam.advisor_settings import EmailChange, PasswordChange, GoogleLink, GoogleUnlink
 from app.modules.graduates.models import Egresado, AcademicoEgresado, ArchivoHojaVida
 from app.modules.companies.models import Empresa, ReclutadorEmpresa, DocumentoEmpresa
 from app.modules.institutions.models import Institucion, AsesorIES, DocumentoInstitucion
-from app.modules.vacancies_ats.models import Postulacion, Vacante, HistorialFasePostulacion
+from app.modules.vacancies_ats.models import Postulacion, Vacante
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/cuenta/configuracion", tags=["Configuración de cuenta"])
 
 
@@ -67,6 +73,7 @@ async def change_email(payload: EmailChange, claims=Depends(get_current_user), d
     if existing:
         raise HTTPException(409, "Este correo ya pertenece a otra cuenta.")
     user.correo_electronico = email
+    await audit.record(db, "correo_cambiado", user.id)
     await db.commit()
     return {"correo": email, "mensaje": "Correo actualizado. Úsalo en tu próximo inicio de sesión."}
 
@@ -78,6 +85,8 @@ async def change_password(payload: PasswordChange, claims=Depends(get_current_us
     if verify_password(payload.nueva_contrasena, user.contrasena_hash):
         raise HTTPException(400, "La nueva contraseña debe ser diferente de la actual.")
     user.contrasena_hash = get_password_hash(payload.nueva_contrasena)
+    await revoke_user_sessions(db, user.id, except_family=claims.get("sid"))
+    await audit.record(db, "contrasena_cambiada", user.id)
     await db.commit()
     return {"mensaje": "Contraseña actualizada correctamente."}
 
@@ -99,6 +108,7 @@ async def link_google(payload: GoogleLink, claims=Depends(get_current_user), db:
     if owner:
         raise HTTPException(409, "Esta cuenta de Google ya está vinculada a otro usuario.")
     user.google_sub = info["sub"]
+    await audit.record(db, "google_vinculado", user.id)
     await db.commit()
     return {"google_vinculado": True, "mensaje": "Google vinculado a tu cuenta."}
 
@@ -108,8 +118,30 @@ async def unlink_google(payload: GoogleUnlink, claims=Depends(get_current_user),
     user = await current_account(claims, db)
     check_password(user, payload.contrasena_actual)
     user.google_sub = None
+    await audit.record(db, "google_desvinculado", user.id)
     await db.commit()
     return {"google_vinculado": False, "mensaje": "Google desvinculado. Puedes seguir entrando con contraseña."}
+
+
+_GRADUATE = "(SELECT id FROM egresados WHERE id_usuario = :u)"
+_GRADUATE_EXTRAS = (
+    ("Experiencia laboral", f"""SELECT empresa, cargo, fecha_inicio, fecha_fin, descripcion_funciones
+        FROM experiencias_laborales_egresado WHERE id_egresado = {_GRADUATE}"""),
+    ("Idioma", f"SELECT nombre_idioma, nivel_marco_europeo FROM idiomas_egresado WHERE id_egresado = {_GRADUATE}"),
+    ("Competencia declarada", f"""SELECT t.nombre, c.nivel_dominio FROM competencias_egresado c
+        JOIN taxonomia_competencias t ON t.id = c.id_competencia WHERE c.id_egresado = {_GRADUATE}"""),
+    ("Enlaces", f"SELECT url_linkedin, url_github, url_portafolio FROM enlaces_egresado WHERE id_egresado = {_GRADUATE}"),
+    ("Entrevista", f"""SELECT v.titulo AS vacante, e.fecha_entrevista, e.franja_horaria, e.modalidad, e.estado
+        FROM entrevistas_postulacion e JOIN postulaciones p ON p.id = e.id_postulacion
+        JOIN vacantes v ON v.id = p.id_vacante WHERE p.id_egresado = {_GRADUATE}"""),
+)
+
+
+async def _own_rows(db, label, query, **params):
+    """Filas propias del titular, listas para JSON."""
+    rows = (await db.execute(text(query), params)).mappings().all()
+    return [{"tipo": label, **{k: v if v is None or isinstance(v, (bool, int, float, str)) else str(v)
+                               for k, v in row.items()}} for row in rows]
 
 
 @router.get("/mis-datos")
@@ -281,6 +313,23 @@ async def get_my_personal_data(claims=Depends(get_current_user), db: AsyncSessio
             "alcance": "Auditoría y administración general de la plataforma Vincula",
         }
 
+    actividad_datos += await _own_rows(db, "Notificación", """SELECT titulo, mensaje, creada_en, leida_en
+        FROM notificaciones WHERE id_usuario = :u ORDER BY creada_en DESC""", u=user.id)
+    if rol == "egresado":
+        for label, query in _GRADUATE_EXTRAS:
+            actividad_datos += await _own_rows(db, label, query, u=user.id)
+    actividad_datos += await _own_rows(db, "Trámite sobre tus datos", """SELECT tipo AS tramite, solicitado_en,
+        decision, ejecutado_en, cerrado_en FROM solicitudes_titular WHERE id_usuario = :u
+        ORDER BY solicitado_en""", u=user.id)
+    try:
+        async with db.begin_nested():
+            request_id = await suppression.open_request(db, user, "exportacion", "aprobada",
+                                                        "Consulta y descarga de datos propios.")
+            await suppression.close_request(db, request_id, {}, complete=True)
+        await audit.record(db, "exportacion_datos", user.id)
+    except Exception as exc:  # noqa: BLE001
+        logger.error("Exportación sin constancia: tipo=%s", type(exc).__name__)
+
     return {
         "generado_en": datetime.now(timezone.utc).isoformat(),
         "titular": {
@@ -300,7 +349,10 @@ async def get_my_personal_data(claims=Depends(get_current_user), db: AsyncSessio
                 "id": "perfil",
                 "titulo": "Perfil e información de rol",
                 "que_tenemos": "Tus datos de identificación, contacto, ubicación, biografía, preferencias de empleabilidad o vínculo con tu institución/empresa.",
-                "que_hacemos": "Conectar tu perfil con las funciones de tu rol (postulación a vacantes, gestión curricular IES o reclutamiento corporativo) sin comercializar ni ceder tus datos a terceros ajenos al ecosistema.",
+                "que_hacemos": "Conectar tu perfil con las funciones de tu rol (postulación a vacantes, gestión curricular IES o reclutamiento corporativo) sin comercializar tus datos."
+                + (" Para calcular la afinidad con vacantes, el texto profesional de tu perfil (titular, programa, habilidades, "
+                   "biografía y experiencia, sin tu nombre ni tu contacto como campos) se envía a Google (API de Gemini)."
+                   if rol == "egresado" and embeddings.enabled() else ""),
                 "datos": perfil_datos,
             },
             {
@@ -329,8 +381,8 @@ async def delete_my_account(
     db: AsyncSession = Depends(get_db),
 ):
     """
-    Ejecuta la solicitud de supresión de datos personales y eliminación definitiva de la cuenta
-    del usuario autenticado tras verificar su contraseña actual y palabra de confirmación.
+    Solicitud autenticada de supresión: deja constancia, decide, disocia en una sola transacción y
+    borra después los archivos del titular en Storage (RF-035, RNF-013).
     """
     user = await current_account(claims, db)
     check_password(user, payload.contrasena_actual)
@@ -338,42 +390,36 @@ async def delete_my_account(
     if payload.confirmacion.strip().upper() != "ELIMINAR":
         raise HTTPException(400, "Escribe la palabra ELIMINAR para confirmar la supresión definitiva de tu cuenta.")
 
+    detail = {"motivo_titular": audit.sanitize(payload.motivo)} if payload.motivo else {}
     if str(user.rol) == "superadmin_vincula":
-        raise HTTPException(400, "La cuenta de Superadministrador principal de la plataforma no puede eliminarse.")
+        reason = "La cuenta de Superadministrador principal de la plataforma no puede eliminarse."
+        await suppression.open_request(db, user, "supresion", "rechazada", reason, detail)
+        await audit.record(db, "supresion_rechazada", user.id)
+        await db.commit()
+        raise HTTPException(400, reason)
 
-    # Limpiar referencias con ON DELETE RESTRICT antes de eliminar el usuario en cascada
-    await db.execute(
-        delete(HistorialFasePostulacion).where(HistorialFasePostulacion.cambiado_por_usuario == user.id)
-    )
+    user_id = user.id
     try:
-        await db.execute(
-            text("DELETE FROM auditorias_superadmin WHERE id_auditor = :uid"),
-            {"uid": user.id},
-        )
-        await db.execute(
-            text("DELETE FROM bitacora_actividad_empresa WHERE id_usuario = :uid"),
-            {"uid": user.id},
-        )
-    except Exception:
-        pass
+        request_id = await suppression.open_request(db, user, "supresion", "aprobada", suppression.JUSTIFICATION, detail)
+        summary, files, prefixes = await suppression.suppress_account(db, user)
+        await audit.record(db, "supresion_ejecutada", user_id, solicitud=str(request_id))
+        await db.commit()
+    except Exception as exc:
+        await db.rollback()
+        logger.error("Supresión no ejecutada: tipo=%s", type(exc).__name__)
+        raise HTTPException(503, "No fue posible completar la supresión; tu cuenta no cambió. Intenta más tarde.") from exc
+    revoke_sessions(user_id)
 
-    # Si es reclutador/admin_empresa y tiene vacantes con ON DELETE RESTRICT sobre reclutadores_empresa
-    rec = (await db.execute(select(ReclutadorEmpresa).where(ReclutadorEmpresa.id_usuario == user.id))).scalar_one_or_none()
-    if rec:
-        await db.execute(delete(Vacante).where(Vacante.id_reclutador_responsable == rec.id))
-
-    # Si es egresado, decrementar contadores de vacantes donde tenía postulaciones activas
-    egr = (await db.execute(select(Egresado).where(Egresado.id_usuario == user.id))).scalar_one_or_none()
-    if egr:
-        posts = (await db.execute(select(Postulacion).where(Postulacion.id_egresado == egr.id))).scalars().all()
-        for p in posts:
-            if getattr(p, "vacante", None):
-                p.vacante.total_postulantes = max(0, (p.vacante.total_postulantes or 1) - 1)
-
-    await db.delete(user)
+    deleted, pending = await suppression.delete_files(files, prefixes)
+    await suppression.close_request(db, request_id,
+                                    {**summary, "archivos_borrados": deleted, "archivos_pendientes": pending},
+                                    complete=not pending)
     await db.commit()
 
     return {
         "eliminado": True,
-        "mensaje": "Tu cuenta y tus datos personales han sido suprimidos exitosamente de Vincula.",
+        "solicitud": str(request_id),
+        "archivos_pendientes": len(pending),
+        "mensaje": "Tu cuenta quedó suprimida y tus datos personales eliminados o disociados."
+        + (" Quedan archivos por borrar; el equipo de Vincula completará el trámite." if pending else ""),
     }

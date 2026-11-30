@@ -9,6 +9,8 @@ from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import select, delete, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import audit
+from app.modules.iam.sessions import revoke_user_sessions
 from app.core.config import settings
 from app.core.database import get_db
 from app.core.security import get_password_hash
@@ -102,6 +104,8 @@ async def confirm_reset(payload: ResetPassword, db: AsyncSession = Depends(get_d
         raise invalid
     user.contrasena_hash = get_password_hash(payload.nueva_contrasena)
     await db.delete(record)
+    await revoke_user_sessions(db, user.id)
+    await audit.record(db, "contrasena_restablecida", user.id)
     await db.commit()
     # Aviso de seguridad al titular: si no fue él, se entera. No bloquea el cambio si falla.
     try:

@@ -25,7 +25,7 @@ const byRole = {
   institution_advisor: {
     title: 'Asesores IES',
     questions: [
-      { question: '¿Dónde reviso las solicitudes de egresados?', answer: 'En Solicitudes de estudiantes puedes consultar los expedientes pendientes y revisar los documentos que enviaron.', link: { href: '/institucion/estudiantes/solicitudes', label: 'Ver solicitudes' } },
+      { question: '¿Dónde reviso las solicitudes de egresados?', answer: 'En Validar Egresados puedes consultar los expedientes pendientes y revisar los documentos que enviaron.', link: { href: '/institucion/estudiantes/solicitudes', label: 'Ver solicitudes' } },
       { question: '¿Cómo consulto el seguimiento de egresados?', answer: 'El apartado de seguimiento reúne la información de estudiantes y egresados vinculados a tu institución.', link: { href: '/institucion/estudiantes/seguimiento', label: 'Abrir seguimiento' } },
       { question: '¿Dónde ajusto mis avisos por correo?', answer: 'En Configuración, abre Notificaciones y elige los avisos de acceso y cambios de cuenta que deseas recibir.' },
     ],
@@ -51,9 +51,7 @@ const byRole = {
     title: 'Reclutadores',
     questions: [
       { question: '¿Dónde encuentro las vacantes de mi empresa?', answer: 'En Mis vacantes puedes consultar y trabajar con las convocatorias disponibles para tu cuenta.', link: { href: '/empresa/reclutador/vacantes', label: 'Ver mis vacantes' } },
-      { question: '¿Cómo reviso candidatos y procesos?', answer: 'Abre Candidatos y Embudo para consultar los postulantes y su avance en los procesos.', link: { href: '/empresa/reclutador/candidatos', label: 'Ver candidatos' } },
-      { question: '¿Dónde busco talento de las IES?', answer: 'El Banco de Talento IES está disponible desde el menú de selección y talento.', link: { href: '/empresa/reclutador/talento', label: 'Abrir banco de talento' } },
-    ],
+      { question: '¿Cómo reviso candidatos y procesos?', answer: 'Abre Candidatos y Embudo para consultar los postulantes y su avance en los procesos.', link: { href: '/empresa/reclutador/candidatos', label: 'Ver candidatos' } },    ],
   },
   vincula_admin: {
     title: 'Superadministradores',

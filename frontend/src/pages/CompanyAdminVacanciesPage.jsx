@@ -11,7 +11,7 @@ import { useCompanyVacancies } from '../hooks/useCompanyVacancies.js';
 import { useCompanySites } from '../hooks/useCompanySites.js';
 import { companyPhotos } from '../data/companyImages.js';
 import { VACANCY_STATUS, VACANCY_TABS, experienceLabel } from '../data/companyVacanciesData.js';
-import { daysUntil, formatApplicationDate } from '../utils/formatters.js';
+import { daysUntil, formatApplicationDate, plural } from '../utils/formatters.js';
 
 const selectClass =
   'w-full appearance-none rounded-xl border border-sand-line bg-white py-2.5 pl-3.5 pr-9 text-xs font-semibold text-ink outline-none transition-colors focus:border-terracotta cursor-pointer';
@@ -381,7 +381,7 @@ export default function CompanyAdminVacanciesPage() {
                             {v.openSpots > 1 && (
                               <>
                                 <span className="mx-1.5 text-secondary/50">•</span>
-                                <span className="font-semibold text-cocoa">{v.openSpots} plazas</span>
+                                <span className="font-semibold text-cocoa">{plural(v.openSpots, 'plaza')}</span>
                               </>
                             )}
                           </span>
@@ -459,7 +459,7 @@ export default function CompanyAdminVacanciesPage() {
               </p>
               {deleting.applicantsCount > 0 && (
                 <p className="m-0 mt-3 rounded-lg bg-ochre/15 px-3 py-2 text-xs text-cocoa">
-                  Tiene <strong>{deleting.applicantsCount}</strong> postulante(s) registrado(s).
+                  Tiene <strong>{deleting.applicantsCount}</strong> {deleting.applicantsCount === 1 ? 'postulante registrado' : 'postulantes registrados'}.
                 </p>
               )}
               <div className="mt-6 flex justify-end gap-2">

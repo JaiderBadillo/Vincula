@@ -367,7 +367,7 @@ export default function LoginPage() {
               type="submit"
               disabled={isLoading}
             >
-              <span>{isLoading ? 'Conectando con Supabase...' : 'Iniciar sesión'}</span>
+              <span>{isLoading ? 'Entrando…' : 'Iniciar sesión'}</span>
               {isLoading ? (
                 <i className="bx bx-loader-alt animate-spin text-xl" aria-hidden="true" />
               ) : (
@@ -425,7 +425,7 @@ export default function LoginPage() {
           {/* Cuentas activas en la plataforma */}
           <div className="mt-6 rounded-2xl border border-sand-line bg-sand/30 p-3.5">
             <p className="m-0 mb-2.5 text-center text-[0.68rem] font-bold uppercase tracking-wider text-secondary">
-              Cuentas oficiales activas (Supabase PostgreSQL)
+              Accesos rápidos
             </p>
             <div className="flex flex-wrap justify-center gap-2">
               <button

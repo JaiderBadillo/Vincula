@@ -6,7 +6,10 @@ Basado en estándares abiertos de clasificación académica y laboral (CNO Colom
 
 import re
 import unicodedata
+from functools import lru_cache
 
+
+@lru_cache(maxsize=20000)  # era el 50 % del tiempo de las recomendaciones: se repite por cada vacante
 def normalize_text(text: str) -> str:
     """
     Elimina tildes, diacríticos y convierte a minúsculas para comparaciones robustas.
@@ -210,6 +213,13 @@ SUBJECT_KEYWORD_RULES = [
     (["topografia", "fotogrametria", "geomática", "sig", "sistemas de informacion geografica"], "cad_civil"),
     (["dibujo asistido", "dibujo tecnico", "dibujo industrial", "cad", "autocad", "modelado bim", "estructuras"], "cad_civil"),
 ]
+
+
+def declared_skills(profile_data) -> list:
+    """Nombres de las habilidades que el egresado escribió en su perfil (perfil_adicional.skills)."""
+    items = (profile_data or {}).get("skills") or []
+    names = (item.get("name") if isinstance(item, dict) else item for item in items)
+    return list(dict.fromkeys(str(n).strip() for n in names if n and str(n).strip()))
 
 
 def contains_term(term: str, text: str) -> bool:

@@ -16,7 +16,7 @@ import {
   VACANCY_MODALITIES,
   experienceLabel,
 } from '../data/companyVacanciesData.js';
-import { daysUntil, formatApplicationDate } from '../utils/formatters.js';
+import { daysUntil, formatApplicationDate, plural } from '../utils/formatters.js';
 
 const selectClass =
   'w-full appearance-none rounded-xl border border-sand-line bg-white py-2.5 pl-3.5 pr-9 text-xs font-semibold text-ink outline-none transition-colors focus:border-terracotta cursor-pointer';
@@ -453,7 +453,7 @@ export default function CompanyRecruiterVacanciesPage() {
                             </>
                           )}
                           <span>•</span>
-                          <span>{vacancy.openSpots || 1} plaza(s)</span>
+                          <span>{plural(vacancy.openSpots || 1, 'plaza')}</span>
                         </div>
 
                         {/* Programas Académicos IES Afines */}

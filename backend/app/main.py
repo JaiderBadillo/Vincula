@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.core import audit
 from app.core.config import settings
 from app.core.database import check_database_connection
 
@@ -58,11 +59,19 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
-    allow_origin_regex=r"^https:\/\/.*\.vercel\.app$",
+    allow_origin_regex=r"^https://vincula(-[a-z0-9-]+)?\.vercel\.app$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.middleware("http")
+async def remember_client_ip(request, call_next):
+    """IP de origen para la auditoría. Detrás de Vercel/Render llega en X-Forwarded-For."""
+    forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    audit.client_ip.set((forwarded or (request.client.host if request.client else ""))[:45] or None)
+    return await call_next(request)
+
 
 # Middleware de Seguridad HTTP para Producción
 @app.middleware("http")

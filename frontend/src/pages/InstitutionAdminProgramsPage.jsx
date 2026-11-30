@@ -9,6 +9,7 @@ import { useInstitutionPrograms } from '../hooks/useInstitutionPrograms.js';
 import { useInstitutionFaculties } from '../hooks/useInstitutionFaculties.js';
 import { useInstitutionCampuses } from '../hooks/useInstitutionCampuses.js';
 import { institutionPhotos } from '../data/institutionImages.js';
+import { plural } from '../utils/formatters.js';
 
 const FACULTY_STATUS_TABS = [
   { id: 'all', label: 'Todas las Facultades' },
@@ -196,7 +197,7 @@ export default function InstitutionAdminProgramsPage() {
     if (!deletingFaculty) return;
     const assigned = programs.filter((p) => p.facultyId === deletingFaculty.id || p.faculty === deletingFaculty.name);
     if (assigned.length > 0) {
-      notify(`No se puede eliminar la facultad porque tiene ${assigned.length} carreras asociadas.`);
+      notify(`No se puede eliminar la facultad porque tiene ${plural(assigned.length, 'carrera asociada', 'carreras asociadas')}.`);
       return;
     }
     try {
@@ -416,7 +417,7 @@ export default function InstitutionAdminProgramsPage() {
             </div>
 
             <p className="m-0 text-xs text-secondary">
-              Mostrando <strong className="font-bold text-ink">{filteredPrograms.length}</strong> de {programs.length} carreras
+              Mostrando <strong className="font-bold text-ink">{filteredPrograms.length}</strong> de {plural(programs.length, 'carrera')}
             </p>
 
             {/* Lista Rectangular de Carreras */}
@@ -495,7 +496,7 @@ export default function InstitutionAdminProgramsPage() {
                           {prog.graduatesCount > 0 && (
                             <span className="flex items-center gap-1.5">
                               <i className="bx bxs-graduation text-sm text-terracotta" />
-                              {prog.graduatesCount} egresados
+                              {plural(prog.graduatesCount, 'egresado')}
                             </span>
                           )}
                           {prog.accreditation && (
@@ -584,7 +585,7 @@ export default function InstitutionAdminProgramsPage() {
             </div>
 
             <p className="m-0 text-xs text-secondary">
-              Mostrando <strong className="font-bold text-ink">{filteredFaculties.length}</strong> de {faculties.length} facultades
+              Mostrando <strong className="font-bold text-ink">{filteredFaculties.length}</strong> de {plural(faculties.length, 'facultad', 'facultades')}
             </p>
 
             {/* Lista Rectangular de Facultades */}
@@ -825,7 +826,7 @@ export default function InstitutionAdminProgramsPage() {
 
                   <p className="m-0 text-xs text-body-muted pt-2 leading-relaxed">
                     La facultad cuenta con{' '}
-                    <strong className="text-ink">{deletingFacultyAssignedPrograms.length} carreras académicas asociadas</strong>:
+                    <strong className="text-ink">{plural(deletingFacultyAssignedPrograms.length, 'carrera académica asociada', 'carreras académicas asociadas')}</strong>:
                   </p>
 
                   <div className="max-h-32 overflow-y-auto rounded-xl border border-sand-line bg-cream/30 p-3 space-y-1.5 text-xs">

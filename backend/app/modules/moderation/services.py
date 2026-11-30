@@ -11,6 +11,7 @@ from fastapi import HTTPException, status
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import audit
 from app.core.dependencies import restore_sessions, revoke_sessions
 from app.integrations.transactional_notifications import send_vincula_email
 from app.modules.notifications import services as avisos
@@ -38,6 +39,8 @@ async def _registrar(session: AsyncSession, tipo: str, id_entidad, accion: str, 
         INSERT INTO acciones_moderacion (id, tipo_entidad, id_entidad, accion, motivo, id_admin)
         VALUES (:id, :tipo, :ent, :acc, :mot, :adm)"""),
         {"id": uuid.uuid4(), "tipo": tipo, "ent": id_entidad, "acc": accion, "mot": motivo, "adm": _uuid(id_admin)})
+    # Moderación cambia estados con SQL directo, que el registro automático del ORM no ve.
+    await audit.record(session, accion, id_admin, entidad=tipo, id_entidad=str(id_entidad))
 
 
 # ----------------------------------------------------------------------------- reportes de usuarios

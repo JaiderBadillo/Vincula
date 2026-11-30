@@ -15,7 +15,7 @@ class RecruiterDataProvenanceTests(unittest.TestCase):
         graduate = SimpleNamespace(
             nombre_completo='Persona real', correo_personal='real@example.com',
             telefono=None, ciudad_residencia=None, url_avatar=None,
-            academicos=[], titular_profesional=None,
+            academicos=[], titular_profesional=None, perfil_adicional={},
         )
         vacancy = SimpleNamespace(
             titulo='Vacante real', codigo_vacante='REAL-1', id_sede=uuid.uuid4(), competencias=[],
@@ -55,7 +55,7 @@ class RecruiterDataProvenanceTests(unittest.TestCase):
         graduate = SimpleNamespace(
             nombre_completo='Angie Camargo', correo_personal='angie@example.com',
             telefono='3001234567', ciudad_residencia='Bucaramanga', url_avatar=None,
-            academicos=[academic], titular_profesional='Ingeniera de Sistemas',
+            academicos=[academic], titular_profesional='Ingeniera de Sistemas', perfil_adicional={},
         )
         vacancy = SimpleNamespace(
             titulo='Desarrolladora Backend', codigo_vacante='VAC-01', id_sede=uuid.uuid4(), competencias=[],
@@ -73,6 +73,11 @@ class RecruiterDataProvenanceTests(unittest.TestCase):
         self.assertEqual(card.bookFolio, 'LIB-4-FOL-12')
         self.assertEqual(card.degreeDate, '2025-11-20')
         self.assertEqual(card.digitalSeal, 'sha256-seal-xyz')
+        self.assertEqual((card.email, card.phone, card.contactHidden), ('angie@example.com', '3001234567', False))
+
+        graduate.perfil_adicional = {'privacy': {'showContact': 'none'}}
+        card = VacancyATSService._build_candidate_card(application)
+        self.assertEqual((card.email, card.phone, card.contactHidden), ('', '', True))
 
 
 class RecruiterNoPhantomRecordsTests(unittest.IsolatedAsyncioTestCase):
@@ -112,7 +117,7 @@ class RecruiterNoPhantomRecordsTests(unittest.IsolatedAsyncioTestCase):
                 patch('app.modules.vacancies_ats.services.PostulacionResponse', MagicMock()):
             await VacancyATSService.postular_egresado(session, str(uuid.uuid4()), str(vacancy.id))
 
-        engine.assert_called_once_with(graduate, vacancy)
+        engine.assert_called_once_with(graduate, vacancy, None)  # sin vectores: solo reglas
         self.assertEqual(session.add.call_args_list[0].args[0].porcentaje_afinidad, 72)
 
     async def test_unknown_vacancy_cannot_create_fake_application(self):

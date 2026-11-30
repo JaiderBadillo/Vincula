@@ -5,6 +5,7 @@ import { Card, Empty, LoadState, coverageTone, useLoad } from '../components/ins
 import { advisorPhotos } from '../data/institutionImages.js';
 import { aiService } from '../services/aiService.js';
 import { institutionService } from '../services/institutionService.js';
+import { plural } from '../utils/formatters.js';
 
 /** Cobertura de cada programa frente a las vacantes reales dirigidas a él (informe de pertinencia). */
 async function loadPrograms() {
@@ -102,7 +103,7 @@ export default function InstitutionLaborMarketPage() {
                       {gaps.map((g) => (
                         <li key={g.skill} className="flex items-center justify-between gap-3 py-3 text-sm">
                           <span className="min-w-0"><span className="block truncate font-medium text-ink">{g.skill}</span><span className="block truncate text-xs text-secondary">{g.programas.length === 1 ? g.programas[0] : `${g.programas.length} programas`}</span></span>
-                          <span className="shrink-0 text-xs font-semibold text-ink">{g.vacantes} vacantes</span>
+                          <span className="shrink-0 text-xs font-semibold text-ink">{plural(g.vacantes, 'vacante')}</span>
                         </li>
                       ))}
                     </ul>

@@ -27,7 +27,6 @@ class Settings(BaseSettings):
         "http://127.0.0.1:5173",
         "http://localhost:3000",
         "https://vincula.vercel.app",
-        "*"
     ]
 
     @field_validator("CORS_ORIGINS", mode="before")
@@ -46,7 +45,18 @@ class Settings(BaseSettings):
     # Seguridad JWT
     JWT_SECRET_KEY: str = "vincula_secret_key_development_token_2026_super_secure_hash"
     JWT_ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
+    REFRESH_TOKEN_DAYS: int = 7
+    # Afinidad semántica (RF-011). Apagada por defecto: encenderla envía texto profesional del perfil al proveedor.
+    EMBEDDINGS_ENABLED: bool = False
+    EMBEDDINGS_MODEL: str = "gemini-embedding-001"
+    EMBEDDINGS_DIM: int = 768
+    # Coseno que equivale a 0 % y a 100 %: calibrado con tests_integration/calibrar_afinidad.py
+    # (gemini-embedding-001: pares ajenos 0,76-0,84; afines 0,87-0,94). Repetir si cambia el modelo.
+    EMBEDDINGS_SIM_FLOOR: float = 0.78
+    EMBEDDINGS_SIM_CEIL: float = 0.92
+    COPILOT_BUDGET_SECONDS: float = 45.0  # límite total por consulta; nunca más de 45
+    # None => SameSite=Strict exige que web y API sean el mismo sitio (ver docs/SESIONES_Y_DOMINIOS.md)
+    REFRESH_COOKIE_SAMESITE: str = "strict"
 
     # Base de Datos PostgreSQL / Supabase
     DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/postgres"

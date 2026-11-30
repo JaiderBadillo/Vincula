@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import Chart from 'react-apexcharts';
+import { plural } from '../../utils/formatters.js';
 
 /**
  * Utilidad matemática para redondear escalas a números legibles (50, 100, 200, etc.)
@@ -165,7 +166,7 @@ export function MonthlyRecruitmentChart({ data = [] }) {
               const convRate = ((item.hired / item.applicants) * 100).toFixed(1);
               return `${val} contratados (${convRate}% conversión)`;
             }
-            return `${val} candidatos`;
+            return plural(val, 'candidato');
           },
         },
       },
@@ -252,7 +253,7 @@ export function MonthlyRecruitmentChart({ data = [] }) {
       <div className="flex flex-wrap items-center gap-2 pt-0.5">
         <span className="inline-flex items-center gap-1.5 rounded-xl border border-ochre/30 bg-ochre/10 px-3 py-1 text-xs font-bold text-cocoa">
           <i className="bx bx-group text-sm text-ochre" />
-          <span>{totalApplicants.toLocaleString('es-CO')} postulantes totales</span>
+          <span>{totalApplicants.toLocaleString('es-CO')} {totalApplicants === 1 ? 'postulante total' : 'postulantes totales'}</span>
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
           <i className="bx bx-check-double text-sm text-emerald-600" />
@@ -284,7 +285,7 @@ export function MonthlyRecruitmentChart({ data = [] }) {
           </span>
         </div>
         <span className="text-[0.68rem] font-bold text-terracotta">
-          Promedio mensual: ~{Math.round(totalApplicants / data.length)} candidatos
+          Promedio mensual: ~{plural(Math.round(totalApplicants / data.length), 'candidato')}
         </span>
       </div>
     </div>
@@ -491,7 +492,7 @@ export function FunnelConversionCard({ funnel, avgTimeToHireDays }) {
             <p className="m-0 text-[0.68rem] font-bold uppercase tracking-wider text-secondary">
               Velocidad de contratación
             </p>
-            <p className="m-0 mt-0.5 font-bold text-ink text-xs">{avgTimeToHireDays} días promedio</p>
+            <p className="m-0 mt-0.5 font-bold text-ink text-xs">{plural(avgTimeToHireDays, 'día')} promedio</p>
           </div>
         )}
       </div>
@@ -547,8 +548,8 @@ export function TalentSourcesCard({ sources = [] }) {
       {/* Barra segmentada comparativa con diseño pulido */}
       <div className="space-y-1.5">
         <div className="flex justify-between text-[0.68rem] font-bold text-secondary">
-          <span>Convenios IES ({iesCount} candidatos)</span>
-          <span>Otros canales ({total - iesCount} candidatos)</span>
+          <span>Convenios IES ({plural(iesCount, 'candidato')})</span>
+          <span>Otros canales ({plural(total - iesCount, 'candidato')})</span>
         </div>
         <div className="flex h-4 w-full gap-1 overflow-hidden rounded-full bg-sand/50 p-0.5">
           {rows.map((s) => (
@@ -556,7 +557,7 @@ export function TalentSourcesCard({ sources = [] }) {
               key={s.id}
               role="img"
               aria-label={`${s.label}: ${s.pct.toFixed(1)}%`}
-              title={`${s.label}: ${s.pct.toFixed(1)}% (${s.count} postulantes)`}
+              title={`${s.label}: ${s.pct.toFixed(1)}% (${plural(s.count, 'postulante')})`}
               onMouseEnter={() => setHoveredId(s.id)}
               onMouseLeave={() => setHoveredId(null)}
               className={`${s.color} cursor-pointer rounded-full transition-all duration-300 ${
@@ -599,7 +600,7 @@ export function TalentSourcesCard({ sources = [] }) {
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
-                  <span className="text-[0.68rem] text-secondary font-mono">{s.count} postulantes</span>
+                  <span className="text-[0.68rem] text-secondary font-mono">{plural(s.count, 'postulante')}</span>
                   <span className="w-12 text-right font-mono font-bold text-ink">
                     {s.pct.toFixed(1)}%
                   </span>

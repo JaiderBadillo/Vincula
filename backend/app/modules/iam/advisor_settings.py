@@ -11,6 +11,8 @@ from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import audit
+from app.modules.iam.sessions import revoke_user_sessions
 from app.core.config import settings
 from app.core.database import get_db
 from app.core.dependencies import require_role
@@ -201,6 +203,8 @@ async def change_password(payload: PasswordChange, tasks: BackgroundTasks, claim
     advisor = await advisor_profile(user, db)
     notify = advisor.avisar_cambios_email
     user.contrasena_hash = get_password_hash(payload.nueva_contrasena)
+    await revoke_user_sessions(db, user.id, except_family=claims.get("sid"))
+    await audit.record(db, "contrasena_cambiada", user.id)
     await db.commit()
     if notify:
         tasks.add_task(send_notice, user.correo_electronico, "Cambio de contraseña en Víncula",

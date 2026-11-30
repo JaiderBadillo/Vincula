@@ -34,7 +34,7 @@ export default function Hero() {
           <ul className="mt-10 flex list-none flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-5 text-sm text-white/60 max-sm:flex-col" aria-label="Funciones principales">
             <li className="flex items-center gap-2"><i className="bx bx-bulb text-lg text-lime" aria-hidden="true" />Recomendaciones por afinidad</li>
             <li className="flex items-center gap-2"><i className="bx bx-file text-lg text-lime" aria-hidden="true" />Perfil y hoja de vida</li>
-            <li className="flex items-center gap-2"><i className="bx bx-bell text-lg text-lime" aria-hidden="true" />Alertas de vacantes</li>
+            <li className="flex items-center gap-2"><i className="bx bx-list-check text-lg text-lime" aria-hidden="true" />Seguimiento de postulaciones</li>
           </ul>
         </div>
 

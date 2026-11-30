@@ -83,6 +83,26 @@ const SUGGESTIONS = [
 ];
 
 // Solo vive dentro del portal del egresado. Cambiar de cuenta destruye su estado.
+// Lo citado se separa de lo que solo se consultó; cada fragmento se puede abrir para comprobarlo.
+function SourceList({ fragments = [], noEvidence }) {
+  const cited = fragments.filter((f) => f.citado);
+  const consulted = fragments.filter((f) => !f.citado);
+  const row = (f) => (
+    <details key={f.ref}>
+      <summary>[{f.ref}] {f.titulo}</summary>
+      <p>{f.texto}</p>
+      <p>{f.procedencia} · versión {f.version} · {f.permiso}</p>
+    </details>
+  );
+  return (
+    <div className="graduate-chat__sources">
+      {noEvidence && <p><strong>Sin fuentes citadas:</strong> tómalo como orientación general, sin respaldo.</p>}
+      {cited.length > 0 && <><p><strong>Fuentes citadas</strong></p>{cited.map(row)}</>}
+      {consulted.length > 0 && <details><summary>Consultadas y no citadas ({consulted.length})</summary>{consulted.map(row)}</details>}
+    </div>
+  );
+}
+
 export default function GraduateChatbot() {
   const { pathname } = useLocation();
   const user = authService.getCurrentUser();
@@ -143,7 +163,7 @@ function ChatPanel() {
     const controller = new AbortController();
     pending.current = controller;
     const version = ++requestVersion.current;
-    const timeout = setTimeout(() => controller.abort(), 75000);
+    const timeout = setTimeout(() => controller.abort(), 47000); // el servidor corta a los 45 s
     const previous = messages;
     // Mantener pares completos y limitar el contexto enviado al proveedor.
     // Solo role y content: el backend rechaza campos extra (p. ej. las fuentes guardadas para mostrar)
@@ -160,7 +180,8 @@ function ChatPanel() {
       }, controller.signal);
       if (version !== requestVersion.current) return;
       if (!data.reply?.trim()) throw new Error('No recibimos una respuesta. Intenta nuevamente.');
-      setMessages([...previous, { role: 'user', content: message }, { role: 'assistant', content: data.reply, sources: data.sources || [] }]);
+      setMessages([...previous, { role: 'user', content: message },
+        { role: 'assistant', content: data.reply, fragments: data.fragmentos || [], noEvidence: data.sin_evidencia === true }]);
     } catch (err) {
       if (version !== requestVersion.current) return;
       setMessages(previous);
@@ -212,6 +233,9 @@ function ChatPanel() {
     }
   }
 
+  const practicing = messages.some((item) => item.role === 'user' && /entrevista/i.test(item.content))
+    && messages.at(-1)?.role === 'assistant' && !/^Terminemos la práctica/.test(messages.at(-2)?.content || '');
+
   return (
     <div className="graduate-chat">
       {open && (
@@ -242,12 +266,14 @@ function ChatPanel() {
                 <div className={`graduate-chat__message graduate-chat__message--${item.role}`} key={index}>
                   <span className="graduate-chat__speaker">{item.role === 'user' ? 'Tú' : 'Asistente Víncula'}</span>
                   {item.role === 'assistant' ? <><AssistantMessage content={item.content} />
-                    {item.sources?.length > 0 && <small className="graduate-chat__sources">Fuentes recuperadas: {item.sources.join(' · ')}</small>}
+                    <SourceList fragments={item.fragments} noEvidence={item.noEvidence} />
                   </> : <div>{item.content}</div>}
                 </div>
               ))}
             </div>
             {busy && <p className="graduate-chat__status" role="status"><span className="graduate-chat__pulse" />{busy === 'file' ? 'Leyendo tu hoja de vida…' : 'Preparando tu respuesta…'}</p>}
+            {practicing && !busy && <button type="button" className="graduate-chat__finish"
+              onClick={() => send('Terminemos la práctica. Resume cómo respondí y qué mejorar, sin más preguntas.')}>Terminar práctica</button>}
             {error && <div className="graduate-chat__error" role="alert">{error}
               {failedMessage && <button type="button" disabled={!!busy} onClick={() => send(failedMessage)}>Reintentar consulta</button>}
             </div>}

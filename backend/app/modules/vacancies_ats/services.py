@@ -15,6 +15,7 @@ import re
 from datetime import datetime, date, timedelta, timezone
 from typing import List, Dict, Any, Optional, Tuple
 from fastapi import HTTPException, status
+from sqlalchemy.orm import noload
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, update, delete, func, desc, or_, and_, text
 
@@ -27,6 +28,7 @@ from app.integrations.supabase_storage import SupabaseStorageService
 from app.integrations.meetings import generate_meeting_link
 from app.modules.convenios.services import validar_convenio_de_empresa
 from app.modules.convenios.visibility import egresado_id_de, puede_ver, visible_para
+from app.modules.vacancies_ats.candidate_profile import comparte_contacto
 from app.modules.vacancies_ats.interview_response import make_response_url
 from app.integrations.transactional_notifications import send_vincula_email
 from app.integrations.email_service import get_stage_display_info
@@ -62,6 +64,7 @@ from app.modules.vacancies_ats.schemas import (
     ProgramarEntrevistaRequest,
     EntrevistaResponse,
 )
+from app.modules.vacancies_ats.filters import catalog_conditions
 
 
 def _slugify(text: str) -> str:
@@ -201,6 +204,8 @@ class VacancyATSService:
         salario_min: Optional[float] = None,
         nivel_experiencia: Optional[str] = None,
         viewer: Optional[Dict[str, Any]] = None,
+        salario_max: Optional[float] = None,
+        contrato: Optional[str] = None,
     ) -> PaginatedVacanciesResponse:
         """
         Catálogo público oficial para egresados universitarios:
@@ -220,34 +225,9 @@ class VacancyATSService:
             visible_para(Vacante.id_convenio, await egresado_id_de(session, viewer)),  # las exclusivas, solo para su IES
         ]
 
-        if modalidad:
-            conditions.append(Vacante.modalidad == modalidad)
-        if categoria:
-            conditions.append(Vacante.categoria.ilike(f"%{categoria.strip()}%"))
-        if nivel_experiencia:
-            conditions.append(Vacante.nivel_experiencia.ilike(f"%{nivel_experiencia.strip()}%"))
-        if salario_min is not None:
-            conditions.append(
-                or_(
-                    Vacante.salario_maximo >= salario_min,
-                    Vacante.salario_minimo >= salario_min,
-                    Vacante.salario_es_confidencial.is_(True)
-                )
-            )
-        if departamento:
-            conditions.append(SedeEmpresa.departamento.ilike(f"%{departamento.strip()}%"))
-        if ciudad:
-            conditions.append(SedeEmpresa.ciudad.ilike(f"%{ciudad.strip()}%"))
-        if q:
-            term = f"%{q.strip()}%"
-            conditions.append(
-                or_(
-                    Vacante.titulo.ilike(term),
-                    Vacante.descripcion.ilike(term),
-                    Empresa.nombre_comercial.ilike(term),
-                    Empresa.razon_social.ilike(term)
-                )
-            )
+        conditions += catalog_conditions(q=q, modalidad=modalidad, categoria=categoria, departamento=departamento,
+                                         ciudad=ciudad, salario_min=salario_min, salario_max=salario_max,
+                                         nivel_experiencia=nivel_experiencia, contrato=contrato)
 
         # 1. Conteo total optimizado
         count_stmt = (
@@ -264,6 +244,7 @@ class VacancyATSService:
             .join(Empresa, Vacante.id_empresa == Empresa.id)
             .join(SedeEmpresa, Vacante.id_sede == SedeEmpresa.id)
             .where(and_(*conditions))
+            .options(noload(Vacante.postulaciones))
             .order_by(desc(Vacante.publicado_en))
             .offset(offset)
             .limit(limit)
@@ -927,11 +908,14 @@ class VacancyATSService:
         if hasattr(vac, "competencias") and vac.competencias:
             skills_match = [c.competencia.nombre for c in vac.competencias if hasattr(c, "competencia") and c.competencia][:5]
 
+        contacto_visible = comparte_contacto(egr.perfil_adicional)
+
         return KanbanCandidateCardResponse(
             id=str(p.id),
             candidateName=egr.nombre_completo,
-            email=egr.correo_personal,
-            phone=egr.telefono or "",
+            email=egr.correo_personal if contacto_visible else "",
+            phone=(egr.telefono or "") if contacto_visible else "",
+            contactHidden=not contacto_visible,
             city=egr.ciudad_residencia or "",
             avatar=egr.url_avatar,
             program=prog_nombre,
@@ -1067,7 +1051,7 @@ class VacancyATSService:
             id_egresado=egresado.id,
             id_hoja_vida=uuid.UUID(str(id_hoja_vida)) if id_hoja_vida else None,
             fase_actual="en_revision",
-            porcentaje_afinidad=TalentMatcherService.calculate_match(egresado, vacante).porcentaje_afinidad,
+            porcentaje_afinidad=(await TalentMatcherService.score(session, egresado, vacante)).porcentaje_afinidad,
         )
         session.add(nueva_postulacion)
         await session.flush()

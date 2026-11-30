@@ -333,7 +333,7 @@ export default function InstitutionVerificationDrawer({
                     <div className="p-8 text-center bg-white rounded-xl border border-sand-line space-y-2">
                       <i className="bx bx-loader-alt bx-spin text-3xl text-terracotta" />
                       <p className="text-xs font-semibold text-cocoa">
-                        Generando enlace seguro temporal con Supabase Storage (SLA 72h)...
+                        Abriendo el documento…
                       </p>
                     </div>
                   ) : securePdfUrl ? (

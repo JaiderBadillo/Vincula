@@ -202,6 +202,7 @@ class KanbanCandidateCardResponse(BaseModel):
     candidateName: str
     email: str
     phone: str
+    contactHidden: bool = False  # el egresado eligió no mostrar correo ni teléfono
     city: str
     avatar: Optional[str] = None
     program: str

@@ -13,18 +13,10 @@ import { authService } from '../services/authService.js';
 import ExportExcelButton from '../components/common/ExportExcelButton.jsx';
 import ScheduleInterviewModal from '../components/company/ScheduleInterviewModal.jsx';
 import { buildCandidatesReport } from '../utils/exportReports.js';
+import { plural, getInitials } from '../utils/formatters.js';
 
 const selectClass =
   'w-full appearance-none rounded-xl border border-sand-line bg-white py-2.5 pl-3.5 pr-9 text-xs font-semibold text-ink outline-none transition-colors focus:border-terracotta cursor-pointer';
-
-function initialsOf(name) {
-  return name
-    .split(' ')
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase();
-}
 
 export default function CompanyRecruiterCandidatesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -218,7 +210,7 @@ export default function CompanyRecruiterCandidatesPage() {
   return (
     <CompanyPortalLayout activePage="recruiter-candidatos" role="recruiter">
       <main className="w-full pb-20">
-        {(vacanciesLoading || recruitersLoading || candidatesLoading) && <p className="mx-6 mt-6 rounded-xl bg-white p-4 text-sm" role="status">Consultando vacantes y postulaciones reales…</p>}
+        {(vacanciesLoading || recruitersLoading || candidatesLoading) && <p className="mx-6 mt-6 rounded-xl bg-white p-4 text-sm" role="status">Cargando…</p>}
         {(vacanciesError || recruitersError || candidatesError) && <p className="mx-6 mt-6 rounded-xl bg-rose-50 p-4 text-sm text-rose-800" role="alert">No se pudieron consultar las postulaciones: {vacanciesError || recruitersError || candidatesError}</p>}
         <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-10 space-y-8">
           {/* ─── 1. Hero Showcase del Embudo ATS ─── */}
@@ -507,7 +499,7 @@ export default function CompanyRecruiterCandidatesPage() {
                           </span>
                           <span className="inline-flex items-center gap-1 text-[0.68rem] font-bold text-cocoa bg-ochre/25 border border-ochre/40 px-2.5 py-0.5 rounded-full">
                             <i className="bx bx-user text-xs text-ochre-dark" />
-                            <span>{candCount} candidatos</span>
+                            <span>{plural(candCount, 'candidato')}</span>
                           </span>
                         </div>
 
@@ -523,7 +515,7 @@ export default function CompanyRecruiterCandidatesPage() {
                           <span>•</span>
                           <span>{vac.modality}</span>
                           <span>•</span>
-                          <span>{vac.openSpots} plaza(s)</span>
+                          <span>{plural(vac.openSpots, 'plaza')}</span>
                         </p>
                       </div>
 
@@ -640,7 +632,7 @@ export default function CompanyRecruiterCandidatesPage() {
                                     <img src={cand.avatar} alt="" className="size-9 rounded-full object-cover shrink-0" />
                                   ) : (
                                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sand text-xs font-bold text-terracotta-dark">
-                                      {initialsOf(cand.candidateName)}
+                                      {getInitials(cand.candidateName)}
                                     </span>
                                   )}
                                   <div className="min-w-0 flex-1">
@@ -697,7 +689,7 @@ export default function CompanyRecruiterCandidatesPage() {
                               />
                             ) : (
                               <span className="grid size-13 shrink-0 place-items-center rounded-2xl bg-sand text-sm font-bold text-terracotta-dark shadow-2xs">
-                                {initialsOf(cand.candidateName)}
+                                {getInitials(cand.candidateName)}
                               </span>
                             )}
 

@@ -5,19 +5,6 @@ import { departmentForCity } from '../../data/profile.js';
 const inputClass =
   'w-full rounded-xl border border-sand-line bg-cream/50 px-3.5 py-2.5 text-xs text-ink placeholder:text-secondary focus:border-terracotta focus:bg-white focus:outline-none transition-colors';
 
-const SUGGESTED_DEPARTMENTS = [
-  'Talento Humano',
-  'Tecnología e Información',
-  'Operaciones & Logística',
-  'Mantenimiento Mecánico',
-  'Seguridad HSEQ',
-  'Finanzas & Contabilidad',
-  'Dirección General',
-  'Comercial & Ventas',
-  'Almacén & Suministros',
-  'Control de Calidad',
-];
-
 export default function SiteModal({ isOpen, onClose, onSave, site }) {
 
   const [form, setForm] = useState({
@@ -35,7 +22,6 @@ export default function SiteModal({ isOpen, onClose, onSave, site }) {
     departments: [],
   });
 
-  const [departmentInput, setDepartmentInput] = useState('');
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
 
@@ -75,7 +61,6 @@ export default function SiteModal({ isOpen, onClose, onSave, site }) {
       });
       // Por defecto, asociar al primer reclutador líder si existe
     }
-    setDepartmentInput('');
     setErrors({});
   }, [isOpen, site]);
 
@@ -84,24 +69,6 @@ export default function SiteModal({ isOpen, onClose, onSave, site }) {
   function updateField(key, value) {
     setForm((prev) => ({ ...prev, [key]: value }));
     if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
-  }
-
-  function handleAddDepartment(deptName) {
-    const trimmed = deptName.trim();
-    if (!trimmed) return;
-    if (form.departments.includes(trimmed)) return;
-    setForm((prev) => ({
-      ...prev,
-      departments: [...prev.departments, trimmed],
-    }));
-    setDepartmentInput('');
-  }
-
-  function handleRemoveDepartment(deptToRemove) {
-    setForm((prev) => ({
-      ...prev,
-      departments: prev.departments.filter((d) => d !== deptToRemove),
-    }));
   }
 
   function validate() {
@@ -174,7 +141,7 @@ export default function SiteModal({ isOpen, onClose, onSave, site }) {
                 {isEditing ? 'Editar Sede Corporativa' : 'Nueva Sede u Oficina Operativa'}
               </h2>
               <p className="m-0 text-xs text-secondary">
-                Configura los datos de ubicación, áreas funcionales y reclutadores asociados.
+                Configura los datos de ubicación y contacto de la sede.
               </p>
             </div>
           </div>
@@ -342,89 +309,6 @@ export default function SiteModal({ isOpen, onClose, onSave, site }) {
               />
             </div>
           </div>
-
-          {/* Áreas y Departamentos que operan en esta sede */}
-          <fieldset disabled className="rounded-xl border border-sand-line bg-cream/30 p-4 space-y-3 opacity-60">
-            <div className="flex items-center justify-between">
-              <div>
-                <label className="text-xs font-bold text-ink flex items-center gap-1.5">
-                  <i className="bx bx-category text-terracotta" />
-                  <span>Áreas y Departamentos en esta Sede</span>
-                </label>
-                <p className="m-0 text-[0.7rem] text-secondary">
-                  La gestión de áreas aún no está conectada. Estos datos no se guardan desde este formulario.
-                </p>
-              </div>
-              <span className="text-[0.7rem] font-bold text-cocoa bg-sand px-2 py-0.5 rounded-md">
-                {form.departments.length} áreas
-              </span>
-            </div>
-
-            {/* Chips actuales */}
-            <div className="flex flex-wrap gap-1.5 min-h-[32px] items-center">
-              {form.departments.length === 0 ? (
-                <span className="text-xs text-secondary/70 italic">Sin áreas registradas aún.</span>
-              ) : (
-                form.departments.map((dept) => (
-                  <span
-                    key={dept}
-                    className="inline-flex items-center gap-1 rounded-lg border border-sand-line bg-white px-2.5 py-1 text-xs font-medium text-ink shadow-2xs"
-                  >
-                    <span>{dept}</span>
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveDepartment(dept)}
-                      className="text-secondary hover:text-terracotta cursor-pointer text-sm"
-                      title={`Eliminar ${dept}`}
-                    >
-                      ×
-                    </button>
-                  </span>
-                ))
-              )}
-            </div>
-
-            {/* Input para agregar nueva área */}
-            <div className="flex gap-2">
-              <input
-                type="text"
-                placeholder="Escribe un área y pulsa Agregar..."
-                value={departmentInput}
-                onChange={(e) => setDepartmentInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    handleAddDepartment(departmentInput);
-                  }
-                }}
-                className={inputClass}
-              />
-              <button
-                type="button"
-                onClick={() => handleAddDepartment(departmentInput)}
-                className="shrink-0 rounded-xl bg-sand px-3 py-2 text-xs font-bold text-cocoa hover:bg-sand-line transition-colors cursor-pointer"
-              >
-                Agregar
-              </button>
-            </div>
-
-            {/* Sugerencias rápidas */}
-            <div className="flex items-center gap-1 flex-wrap pt-1">
-              <span className="text-[0.68rem] text-secondary font-medium">Sugeridas:</span>
-              {SUGGESTED_DEPARTMENTS.filter((d) => !form.departments.includes(d))
-                .slice(0, 5)
-                .map((dept) => (
-                  <button
-                    key={dept}
-                    type="button"
-                    onClick={() => handleAddDepartment(dept)}
-                    className="rounded-md border border-sand-line bg-white px-2 py-0.5 text-[0.68rem] font-medium text-secondary hover:text-cocoa hover:border-ochre transition-colors cursor-pointer"
-                  >
-                    + {dept}
-                  </button>
-                ))}
-            </div>
-          </fieldset>
 
           <p className="text-xs text-secondary">Las asignaciones de reclutadores se gestionan desde el equipo de reclutamiento.</p>
 

@@ -1,3 +1,4 @@
+import SkillDetector from '../components/company/SkillDetector.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import CompanyPortalLayout from '../components/company/CompanyPortalLayout.jsx';
@@ -27,7 +28,7 @@ import {
   resolveCategoryValue,
   resolveExperienceValue,
 } from '../data/companyVacanciesData.js';
-import { daysUntil, formatApplicationDate } from '../utils/formatters.js';
+import { daysUntil, formatApplicationDate, plural, getInitials } from '../utils/formatters.js';
 
 const STEPS = [
   { id: 'basics', label: 'Datos básicos' },
@@ -1120,6 +1121,9 @@ export default function CompanyAdminVacancyEditorPage({ role = 'admin' }) {
                     {errors.skillsTech && <p className="m-0 mt-1 text-xs text-rose-600">{errors.skillsTech}</p>}
 
                     <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Sugerencias opcionales para este cargo">
+                      <SkillDetector text={`${form.title}\n${form.description}\n${form.requirements.join('\n')}`}
+                        selected={[...form.skillsTech, ...form.skillsSoft]}
+                        onTechnical={toggleTechSkill} onSoft={toggleSoftSkill} />
                       {technicalSuggestions.suggestions.length > 0 && (
                         <p className="m-0 w-full text-xs text-secondary">
                           Sugerencias según {technicalSuggestions.source === "cargo" ? "el cargo" : "el área"}; elige solo las que apliquen.
@@ -1498,7 +1502,7 @@ export default function CompanyAdminVacancyEditorPage({ role = 'admin' }) {
                       <div className="flex items-center gap-3">
                         {currentRecruiter?.avatar
                           ? <img src={currentRecruiter.avatar} alt={currentRecruiterName} className="size-12 shrink-0 rounded-full border-2 border-white object-cover shadow-2xs" />
-                          : <span className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-white bg-sand font-bold text-cocoa" aria-hidden="true">{currentRecruiterName.split(' ').filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'R'}</span>}
+                          : <span className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-white bg-sand font-bold text-cocoa" aria-hidden="true">{getInitials(currentRecruiterName, 'R')}</span>}
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
                             <p className="m-0 text-sm font-bold text-ink">{currentRecruiterName}</p>
@@ -1552,7 +1556,7 @@ export default function CompanyAdminVacancyEditorPage({ role = 'admin' }) {
 
                       <dt className="text-secondary">Sede & Plazas</dt>
                       <dd className="m-0 text-ink">
-                        {site ? `${site.name} (${site.city})` : '—'} · {form.openSpots} plaza(s)
+                        {site ? `${site.name} (${site.city})` : '—'} · {plural(form.openSpots, 'plaza')}
                       </dd>
 
                       <dt className="text-secondary">Programas afines</dt>
