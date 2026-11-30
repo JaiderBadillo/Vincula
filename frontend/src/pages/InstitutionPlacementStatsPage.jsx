@@ -5,6 +5,7 @@ import InstitutionPageHero from '../components/institution/InstitutionPageHero.j
 import { advisorPhotos } from '../data/institutionImages.js';
 import { aiService } from '../services/aiService.js';
 import { Bars, Card, Empty, Kpi, days, money, pct } from '../components/institution/ui.jsx';
+import { plural } from '../utils/formatters.js';
 
 export default function InstitutionPlacementStatsPage() {
   const [data, setData] = useState(null);
@@ -54,9 +55,9 @@ export default function InstitutionPlacementStatsPage() {
               </p>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Kpi label="Tasa de colocación" value={pct(r.tasa)} hint={r.egresados ? `${r.colocados} de ${r.egresados} egresados registrados` : 'Aún no hay egresados registrados'} />
-                <Kpi label="Tiempo hasta contratación" value={days(r.dias_mediana)} hint={r.dias_muestra ? `Mediana de ${r.dias_muestra} contratación(es), desde la postulación` : 'Sin contrataciones registradas'} />
-                <Kpi label="Salario promedio" value={money(r.salario_promedio)} hint={r.salario_muestra ? `Sobre ${r.salario_muestra} vacante(s) con salario publicado` : 'Ninguna vacante contratada publicó salario'} />
+                <Kpi label="Tasa de colocación" value={pct(r.tasa)} hint={r.egresados ? `${r.colocados} de ${plural(r.egresados, 'egresado registrado', 'egresados registrados')}` : 'Aún no hay egresados registrados'} />
+                <Kpi label="Tiempo hasta contratación" value={days(r.dias_mediana)} hint={r.dias_muestra ? `Mediana de ${plural(r.dias_muestra, 'contratación', 'contrataciones')}, desde la postulación` : 'Sin contrataciones registradas'} />
+                <Kpi label="Salario promedio" value={money(r.salario_promedio)} hint={r.salario_muestra ? `Sobre ${plural(r.salario_muestra, 'vacante')} con salario publicado` : 'Ninguna vacante contratada publicó salario'} />
                 <Kpi label="Egresados colocados" value={r.colocados} hint={`${r.egresados - r.colocados} sin contratación registrada`} />
               </div>
 
@@ -67,7 +68,7 @@ export default function InstitutionPlacementStatsPage() {
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <h3 className="m-0 font-display text-base font-bold text-ink">{f.nombre}</h3>
-                          <p className="m-0 mt-0.5 text-xs text-secondary">{f.programas} programa(s) · {f.egresados} egresado(s)</p>
+                          <p className="m-0 mt-0.5 text-xs text-secondary">{plural(f.programas, 'programa')} · {plural(f.egresados, 'egresado')}</p>
                         </div>
                         <span className="rounded-full border border-green/30 bg-green/15 px-3 py-1 text-xs font-bold text-green-dark">{pct(f.tasa)}</span>
                       </div>
@@ -136,7 +137,7 @@ export default function InstitutionPlacementStatsPage() {
                       <div key={e.id} className="rounded-2xl border border-line bg-page/30 p-4">
                         <h3 className="m-0 text-sm font-bold text-ink">{e.nombre}</h3>
                         <p className="m-0 text-[0.7rem] text-secondary">{e.sector}</p>
-                        <p className="m-0 mt-3 text-xs text-secondary"><strong className="font-display text-lg text-ink">{e.contratados}</strong> egresado(s) contratado(s)</p>
+                        <p className="m-0 mt-3 text-xs text-secondary"><strong className="font-display text-lg text-ink">{e.contratados}</strong> {e.contratados === 1 ? 'egresado contratado' : 'egresados contratados'}</p>
                       </div>
                     ))}
                   </div>
@@ -150,7 +151,7 @@ export default function InstitutionPlacementStatsPage() {
                       <div key={c.ano} className="space-y-2 rounded-xl border border-line bg-page/40 p-4">
                         <div className="flex items-center justify-between"><span className="font-display text-sm font-bold text-ink">{c.ano}</span><span className="rounded border border-green/20 bg-green/10 px-2 py-0.5 text-xs font-bold text-green-dark">{pct(c.tasa)}</span></div>
                         <div className="h-1.5 overflow-hidden rounded-full border border-line/60 bg-white"><div className="h-full rounded-full bg-green-dark" style={{ width: `${c.tasa || 0}%` }} /></div>
-                        <p className="m-0 text-[0.72rem] text-secondary">{c.colocados} de {c.egresados} egresados · {money(c.salario_promedio)}</p>
+                        <p className="m-0 text-[0.72rem] text-secondary">{c.colocados} de {plural(c.egresados, 'egresado')} · {money(c.salario_promedio)}</p>
                       </div>
                     ))}
                   </div>

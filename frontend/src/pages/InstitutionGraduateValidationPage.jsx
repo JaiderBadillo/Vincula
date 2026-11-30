@@ -6,21 +6,13 @@ import StudentObservationModal from '../components/institution/StudentObservatio
 import StudentValidationDrawer from '../components/institution/StudentValidationDrawer.jsx';
 import { advisorPhotos } from '../data/institutionImages.js';
 import { institutionService } from '../services/institutionService.js';
+import { getInitials } from '../utils/formatters.js';
 
 const tabs = [
   { id: 'pending', label: 'Pendientes' },
   { id: 'approved', label: 'Aprobados' },
   { id: 'rejected', label: 'Con observaciones' },
 ];
-
-function initials(name) {
-  return (name || 'EG')
-    .split(' ')
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase();
-}
 
 export default function InstitutionGraduateValidationPage() {
   const [requests, setRequests] = useState([]);
@@ -352,7 +344,7 @@ export default function InstitutionGraduateValidationPage() {
                     onChange={(e) => setProgram(e.target.value)}
                     className="rounded-lg border border-line bg-page px-2.5 py-1.5 text-xs font-semibold text-ink outline-none hover:border-green focus:border-green cursor-pointer"
                   >
-                    <option value="all">Todas las carreras ({programs.length})</option>
+                    <option value="all">Todas las carreras</option>
                     {programs.map((p) => (
                       <option key={p} value={p}>
                         {p}
@@ -376,7 +368,7 @@ export default function InstitutionGraduateValidationPage() {
 
               <div className="flex items-center gap-3">
                 <span className="text-secondary font-medium">
-                  Mostrando <strong>{visible.length}</strong> solicitudes
+                  Mostrando <strong>{visible.length}</strong> {visible.length === 1 ? 'solicitud' : 'solicitudes'}
                 </span>
 
                 {hasFilters && (
@@ -437,7 +429,7 @@ export default function InstitutionGraduateValidationPage() {
                             />
                           ) : (
                             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-panel text-sm font-bold text-ink">
-                              {initials(student.studentName)}
+                              {getInitials(student.studentName, 'EG')}
                             </span>
                           )}
 
@@ -475,7 +467,7 @@ export default function InstitutionGraduateValidationPage() {
                         <p className="m-0 mt-2 text-xs text-secondary flex flex-wrap items-center gap-x-2 gap-y-1">
                           <span className="font-semibold text-green-dark">{student.program}</span>
                           <span className="text-secondary/50">•</span>
-                          <span>Grado {student.graduationYear} ({student.graduationPeriod})</span>
+                          <span>Grado {student.graduationYear || 'sin fecha'}{student.graduationPeriod ? ` (${student.graduationPeriod})` : ''}</span>
                           <span className="text-secondary/50">•</span>
                           <span>{student.documentType} {student.documentId}</span>
                         </p>

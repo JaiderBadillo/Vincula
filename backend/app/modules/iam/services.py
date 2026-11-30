@@ -77,6 +77,11 @@ class IAMService:
         usuario.ultimo_acceso_en = datetime.now(timezone.utc)
         await session.commit()
 
+        return await IAMService.user_context(session, usuario)
+
+    @staticmethod
+    async def user_context(session: AsyncSession, usuario) -> Dict[str, Any]:
+        """Claims de sesión leídos de la base; los usan el inicio de sesión y la renovación."""
         # Resolver nombre, id_entidad y estado_validacion según el rol
         nombre = usuario.correo_electronico.split("@")[0]
         id_entidad = None
@@ -309,6 +314,8 @@ class IAMService:
             "estado_validacion": user["estado_validacion"],
             "id_entidad": user.get("id_entidad")
         }
+        if user.get("sid"):
+            token_payload["sid"] = user["sid"]
         token = create_access_token(token_payload)
 
         return TokenResponse(

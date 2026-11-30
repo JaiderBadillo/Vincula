@@ -1,6 +1,7 @@
 """Recuperación para el Copiloto de Carrera: guías curadas, fragmentos del CV
 y vacantes reales abiertas en Víncula afines a los programas del egresado."""
 
+import hashlib
 import json
 import math
 import re
@@ -40,11 +41,23 @@ def cv_chunks(cv_text: str, size: int = 1300) -> list[dict]:
             boundary = text.rfind(" ", start + size // 2, end)
             if boundary > start:
                 end = boundary
-        chunks.append({"id": f"cv_{len(chunks) + 1}", "title": f"CV adjunto · fragmento {len(chunks) + 1}", "text": text[start:end]})
+        body = text[start:end]
+        digest = hashlib.sha256(body.encode()).hexdigest()[:12]  # el mismo texto conserva su identificador
+        chunks.append({"id": f"cv_{len(chunks) + 1}", "title": f"CV adjunto · fragmento {len(chunks) + 1}", "text": body,
+                       "stable_id": f"cv:{digest}", "tipo": "cv", "version": digest,
+                       "procedencia": "Hoja de vida adjuntada en esta conversación",
+                       "permiso": "Del propio egresado; se usa para esta consulta y no se almacena"})
         if end == len(text):
             break
         start = max(start + 1, end - 120)
     return chunks
+
+
+def describe(doc: dict) -> dict:
+    """Las guías toman su identificador estable de la versión del corpus."""
+    if "stable_id" in doc:
+        return doc
+    return {**doc, "stable_id": f"guia:{doc['id']}@{doc.get('version')}", "tipo": "guia"}
 
 
 def rank_vacancy_docs(query: str, docs: list[dict], limit: int = 2, min_similarity: float = 0.1) -> list[dict]:
@@ -56,7 +69,7 @@ def rank_vacancy_docs(query: str, docs: list[dict], limit: int = 2, min_similari
 
 
 VACANTES_AFINES_SQL = """
-    SELECT v.titulo, COALESCE(e.nombre_comercial, e.razon_social) AS empresa,
+    SELECT v.id, v.actualizado_en, v.titulo, COALESCE(e.nombre_comercial, e.razon_social) AS empresa,
            v.modalidad::text, v.nivel_experiencia, v.descripcion, v.requisitos,
            array_remove(array_agg(DISTINCT tc.nombre || CASE WHEN cev.es_obligatoria THEN ' (obligatoria)' ELSE '' END), NULL) AS competencias
     FROM vacantes v
@@ -79,7 +92,7 @@ async def retrieve_vacancies(session, current_user: dict, query: str, limit: int
     uid = str(current_user.get("sub") or current_user.get("id") or "00000000-0000-0000-0000-000000000000")
     rows = (await session.execute(sql(VACANTES_AFINES_SQL), {"eid": eid, "uid": uid})).fetchall()
     docs = []
-    for titulo, empresa, modalidad, nivel, descripcion, requisitos, competencias in rows:
+    for vacante_id, actualizada, titulo, empresa, modalidad, nivel, descripcion, requisitos, competencias in rows:
         partes = [f"Vacante abierta en Víncula: {titulo} — {empresa} ({modalidad}, nivel {nivel})."]
         if descripcion:
             partes.append(descripcion[:600])
@@ -87,7 +100,10 @@ async def retrieve_vacancies(session, current_user: dict, query: str, limit: int
             partes.append("Requisitos: " + "; ".join(str(r) for r in requisitos[:6]))
         if competencias:
             partes.append("Competencias exigidas: " + ", ".join(competencias[:10]))
-        docs.append({"id": f"vac_{len(docs) + 1}", "title": f"Vacante en Víncula · {titulo}", "text": "\n".join(partes)})
+        docs.append({"id": f"vac_{len(docs) + 1}", "title": f"Vacante en Víncula · {titulo}", "text": "\n".join(partes),
+                     "stable_id": f"vac:{vacante_id}", "tipo": "vacante", "version": str(actualizada),
+                     "procedencia": f"Vacante publicada en Víncula por {empresa}",
+                     "permiso": "Oferta abierta visible para este egresado"})
     return rank_vacancy_docs(query, docs, limit=limit)
 
 
@@ -117,4 +133,4 @@ def retrieve(query: str, cv_text: str = "", limit: int = 5) -> list[dict]:
         cv_end = len(docs) - 1
         selected = selected[:max(0, limit - 3)] + [cv_start, (cv_start + cv_end) // 2, cv_end]
     selected = list(dict.fromkeys(selected))[:limit]
-    return [docs[i] for i in selected]
+    return [describe(docs[i]) for i in selected]

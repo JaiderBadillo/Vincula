@@ -34,6 +34,7 @@ from app.core.text_similarity import TfidfIndex, UMBRAL_SEMANTICO
 from app.core.skills_taxonomy import (
     KNOWLEDGE_FAMILIES,
     contains_term,
+    declared_skills,
     families_for_text,
     match_subject_to_skills,
     normalize_text,
@@ -181,6 +182,7 @@ class CurriculumTraceabilityService:
         pensum_data: Dict[str, Any],
         vacantes: List[Any],
         id_programa: Optional[str] = None,
+        graduate_skills: Optional[List[List[str]]] = None,
     ) -> CurriculumPertinenceReport:
         prog_name = pensum_data.get("program_name") or "Programa Académico"
         semesters = pensum_data.get("semesters", [])
@@ -189,8 +191,11 @@ class CurriculumTraceabilityService:
         terms, declared, fams, subjects, sem_index = _index_pensum(semesters)
 
         relevantes = [v for v in vacantes if _is_for_program(v, id_programa, _key(prog_name))]
-        demandas = [d for d in (_vacancy_demand(v) for v in relevantes) if d]
+        con_demanda = [(v, d) for v, d in ((v, _vacancy_demand(v)) for v in relevantes) if d]
+        demandas = [d for _, d in con_demanda]
         n = len(demandas)
+        fechas = sorted(v.publicado_en.date().isoformat() for v, _ in con_demanda if getattr(v, "publicado_en", None))
+        declaradas = [[_key(name) for name in skills] for skills in graduate_skills or []]
 
         agg: Dict[str, Dict[str, Any]] = {}
         for d in demandas:
@@ -244,6 +249,8 @@ class CurriculumTraceabilityService:
             demanda.append(CurriculumDemandItem(
                 **a, porcentaje_vacantes=pct, cobertura=cobertura, asignaturas=refs,
                 area=KNOWLEDGE_FAMILIES[fam]["name"] if fam else None, criticidad=criticidad,
+                egresados_la_declaran=sum(1 for skills in declaradas
+                                          if any(contains_term(_key(a["skill"]), s) for s in skills)),
             ))
 
         areas = sorted(
@@ -310,6 +317,11 @@ class CurriculumTraceabilityService:
             areas_formacion=areas,
             recomendaciones_decanatura=recomendaciones,
             semestres=semestres_resp,
+            periodo_desde=fechas[0] if fechas else None,
+            periodo_hasta=fechas[-1] if fechas else None,
+            egresados_del_programa=len(declaradas),
+            egresados_con_habilidades=sum(1 for skills in declaradas if skills),
+            muestra_suficiente=n >= 5,
         )
 
     # ------------------------------------------------------------------ acceso a datos
@@ -402,6 +414,17 @@ class CurriculumTraceabilityService:
             select(Vacante).join(Vacante.empresa).where(Vacante.estado == "abierta", Empresa.estado == "aprobado")
         )).scalars().all())
 
+    @classmethod
+    async def _graduate_skills(cls, session: AsyncSession, program_id) -> List[List[str]]:
+        """Habilidades declaradas por cada egresado del programa. Solo se usan para contar."""
+        rows = (await session.execute(text("""
+            SELECT e.perfil_adicional,
+                   array(SELECT t.nombre FROM competencias_egresado c JOIN taxonomia_competencias t ON t.id = c.id_competencia
+                          WHERE c.id_egresado = e.id) AS registradas
+            FROM egresados e WHERE e.id IN (SELECT id_egresado FROM academicos_egresado
+                          WHERE id_programa = :pid AND estado_verificacion <> 'rechazado')"""), {"pid": program_id})).fetchall()
+        return [list(dict.fromkeys([*declared_skills(r.perfil_adicional), *(r.registradas or [])])) for r in rows]
+
     # ------------------------------------------------------------------ casos de uso
 
     @classmethod
@@ -411,7 +434,8 @@ class CurriculumTraceabilityService:
         """Informe del programa con la malla guardada y las vacantes abiertas."""
         programa = await cls._get_program(session, id_programa, current_user)
         return cls.calculate_pertinence_report(
-            await cls._load_pensum(session, programa), await cls._open_vacancies(session), str(programa.id)
+            await cls._load_pensum(session, programa), await cls._open_vacancies(session), str(programa.id),
+            await cls._graduate_skills(session, programa.id)
         )
 
     @classmethod

@@ -95,12 +95,35 @@ class SupabaseStorageService:
         }
 
     @staticmethod
+    async def list_documents(bucket_name: str, folder: str) -> Optional[list]:
+        """Rutas de todos los objetos bajo una carpeta (incluye subcarpetas). None si no se pudo consultar."""
+        if not settings.SUPABASE_URL or not settings.SUPABASE_SERVICE_ROLE_KEY:
+            return None
+        headers = {"Authorization": f"Bearer {settings.SUPABASE_SERVICE_ROLE_KEY}",
+                   "apikey": settings.SUPABASE_SERVICE_ROLE_KEY}
+        url = f"{settings.SUPABASE_URL}/storage/v1/object/list/{bucket_name}"
+        found, folders = [], [folder.strip("/")]
+        try:
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                while folders:
+                    current = folders.pop()
+                    res = await client.post(url, headers=headers, json={"prefix": current, "limit": 1000})
+                    if res.status_code != 200:
+                        return None
+                    for item in res.json():
+                        path = f"{current}/{item['name']}"
+                        (found if item.get("id") else folders).append(path)
+        except Exception:
+            return None
+        return found
+
+    @staticmethod
     async def delete_document(bucket_name: str, file_path: str) -> bool:
         """
         Elimina un documento de Supabase Storage.
         """
         if not settings.SUPABASE_URL or not settings.SUPABASE_SERVICE_ROLE_KEY:
-            return True
+            return False  # sin configurar no se borró nada: quien llama debe saberlo
 
         clean_path = file_path.lstrip("/")
         url = f"{settings.SUPABASE_URL}/storage/v1/object/{bucket_name}"

@@ -525,3 +525,8 @@
 [data-portal="graduate"] {
   --color-cocoa: #001a23;
 }
+
+.graduate-chat__sources details { margin-top: 4px; }
+.graduate-chat__sources summary { cursor: pointer; }
+.graduate-chat__sources p { margin: 4px 0; }
+.graduate-chat__finish { align-self: center; cursor: pointer; border: 1px solid currentColor; border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 700; background: transparent; }

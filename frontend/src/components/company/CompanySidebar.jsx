@@ -6,6 +6,7 @@ import { useCompanyVacancies } from '../../hooks/useCompanyVacancies.js';
 import { authService } from '../../services/authService.js';
 import { useVerificationStatus } from '../../hooks/useVerificationStatus.js';
 import BrandMark from '../common/BrandMark.jsx';
+import { getInitials } from '../../utils/formatters.js';
 
 export const companyNavSections = [
   {
@@ -55,14 +56,6 @@ export const recruiterNavSections = [
         label: 'Mis Vacantes',
         icon: 'bx-briefcase-alt-2',
         to: '/empresa/reclutador/vacantes',
-        badgeColor: 'bg-ochre/25 text-cocoa font-bold',
-        ready: true,
-      },
-      {
-        id: 'recruiter-talento',
-        label: 'Banco de Talento IES',
-        icon: 'bx-search-alt',
-        to: '/empresa/reclutador/talento',
         badgeColor: 'bg-ochre/25 text-cocoa font-bold',
         ready: true,
       },
@@ -154,7 +147,7 @@ export default function CompanySidebar({
         <div className={`px-5 pt-4 pb-2 ${collapsed ? 'px-2 py-3' : ''}`}>
           {role === 'recruiter' ? (() => {
             const recruiterName = recruiter?.fullName || currentUser?.nombre || 'Reclutador';
-            const initials = recruiterName.split(' ').filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'R';
+            const initials = getInitials(recruiterName, 'R');
             return (
               <div
                 className={`flex items-center min-w-0 ${collapsed ? 'justify-center' : 'gap-3'}`}

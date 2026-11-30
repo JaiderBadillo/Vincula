@@ -9,12 +9,13 @@ Endpoints oficiales bajo prefijo /api/v1/ia:
 import uuid
 from typing import Optional, List, Dict, Any
 from fastapi.concurrency import run_in_threadpool
-from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Depends, Query, status
+from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Depends, Query, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.core.database import get_db
 from app.core.dependencies import get_current_user, require_role
+from app.core.skill_extraction import extract_skills
 from app.modules.ai_engine.pensum_parser import PensumPDFExtractor
 from app.modules.ai_engine.vector_matcher import CurriculumMatcher
 from app.modules.ai_engine.taxonomy import KNOWLEDGE_FAMILIES
@@ -45,6 +46,20 @@ def _get_user_id(current_user: Dict[str, Any]) -> str:
             detail={"codigo": "TOKEN_INVALIDO", "mensaje": "Token no contiene identificador de usuario válido."}
         )
     return str(uid)
+
+
+IES_LECTURA = ["admin_ies", "ies_admin", "asesor_ies", "ies_asesor", "superadmin_vincula", "superadmin"]
+IES_ESCRITURA = ["admin_ies", "ies_admin", "superadmin_vincula", "superadmin"]
+
+
+class FreeTextRequest(BaseModel):
+    texto: str = Field(..., min_length=3, max_length=20000)
+
+
+@router.post("/habilidades/extraer", dependencies=[Depends(get_current_user)])
+def extract_skills_from_text(payload: FreeTextRequest):
+    """Habilidades técnicas y blandas de un texto libre de perfil o vacante, con su frase de origen (RF-027)."""
+    return extract_skills(payload.texto)
 
 
 class MatchCurriculumRequest(BaseModel):
@@ -83,7 +98,8 @@ async def evaluate_vacancy_affinity(
         session=db,
         user_id=user_id,
         vacante_id=vacante_id,
-        target_egresado_id=target_egr_id
+        target_egresado_id=target_egr_id,
+        claims=current_user
     )
 
 
@@ -101,7 +117,8 @@ async def evaluate_candidate_match(
         session=db,
         user_id=user_id,
         vacante_id=payload.vacante_id,
-        target_egresado_id=payload.egresado_id
+        target_egresado_id=payload.egresado_id,
+        claims=current_user
     )
 
 
@@ -109,6 +126,16 @@ async def evaluate_candidate_match(
 async def get_recommended_vacancies(
     limit: int = Query(20, ge=1, le=50, description="Cantidad máxima de recomendaciones a retornar"),
     egresado_id: Optional[str] = Query(None, description="UUID del egresado a evaluar (opcional si es egresado autenticado)"),
+    q: Optional[str] = Query(None, max_length=100),
+    modalidad: Optional[str] = Query(None, pattern="^(Presencial|Remoto|Híbrido)$"),
+    contrato: Optional[str] = Query(None, max_length=100),
+    departamento: Optional[str] = Query(None, max_length=100),
+    ciudad: Optional[str] = Query(None, max_length=100),
+    salario_min: Optional[float] = Query(None, ge=0),
+    salario_max: Optional[float] = Query(None, ge=0),
+    afinidad_min: Optional[float] = Query(None, ge=0, le=100),
+    ids: Optional[List[uuid.UUID]] = Query(None, max_length=100, description="Limitar a estas vacantes (guardadas)"),
+    response: Response = None,
     current_user: Dict[str, Any] = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
@@ -126,11 +153,20 @@ async def get_recommended_vacancies(
             detail={"codigo": "EGRESADO_REQUERIDO", "mensaje": "Debes especificar el egresado_id a evaluar."}
         )
 
-    return await TalentMatcherService.get_recommended_vacancies_async(
+    result = await TalentMatcherService.get_recommended_vacancies_async(
         session=db,
         user_id=target_id,
-        limit=limit
+        limit=limit,
+        claims=current_user,
+        filtros={"q": q, "modalidad": modalidad, "contrato": contrato, "departamento": departamento,
+                 "ciudad": ciudad, "salario_min": salario_min, "salario_max": salario_max},
+        afinidad_min=afinidad_min,
+        solo_ids=ids
     )
+    if response is not None:
+        response.headers["Server-Timing"] = ", ".join(
+            f"{name};dur={value}" for name, value in result.tiempos_ms.items() if value is not None)
+    return result
 
 
 # =========================================================================
@@ -147,7 +183,7 @@ def health_check():
     }
 
 
-@router.post("/trazabilidad/upload-pensum-pdf")
+@router.post("/trazabilidad/upload-pensum-pdf", dependencies=[Depends(require_role(IES_ESCRITURA))])
 async def upload_pensum_pdf(
     file: UploadFile = File(...),
     program_hint: Optional[str] = Form(default="")
@@ -178,7 +214,7 @@ async def upload_pensum_pdf(
         )
 
 
-@router.post("/trazabilidad/match")
+@router.post("/trazabilidad/match", dependencies=[Depends(require_role(IES_LECTURA))])
 def match_curriculum(payload: MatchCurriculumRequest):
     """Calcula el índice de cobertura y brechas críticas con las vacantes."""
     return CurriculumMatcher.match_curriculum_against_vacancies(
@@ -186,10 +222,6 @@ def match_curriculum(payload: MatchCurriculumRequest):
         pensum_tools=payload.pensum_tools,
         vacancies_demand=payload.vacancies_demand
     )
-
-
-IES_LECTURA = ["admin_ies", "ies_admin", "asesor_ies", "ies_asesor", "superadmin_vincula", "superadmin"]
-IES_ESCRITURA = ["admin_ies", "ies_admin", "superadmin_vincula", "superadmin"]
 
 
 @router.post("/trazabilidad/analizar-pensum-pdf", response_model=CurriculumPertinenceReport)

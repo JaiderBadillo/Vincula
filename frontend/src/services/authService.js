@@ -169,6 +169,13 @@ class AuthService {
    * Cerrar sesión y limpiar almacenamiento local
    */
   logout() {
+    // Revoca el token de refresco en el servidor; keepalive: se completa aunque la página cambie enseguida.
+    try {
+      globalThis.window?.fetch(`${API_BASE_URL}/auth/logout`, { method: 'POST', credentials: 'include', keepalive: true })
+        ?.catch(() => {});
+    } catch {
+      // sin red: el token de acceso vence solo en 900 s
+    }
     try {
       localStorage.removeItem(AUTH_TOKEN_KEY);
       localStorage.removeItem(AUTH_USER_KEY);

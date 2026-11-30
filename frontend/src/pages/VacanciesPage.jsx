@@ -5,6 +5,7 @@ import GraduatePortalLayout from '../components/dashboard/GraduatePortalLayout.j
 import GridVacancyDetailModal from '../components/dashboard/GridVacancyDetailModal.jsx';
 import { formatClosingLabel } from '../utils/formatters.js';
 import { COLOMBIAN_LOCATIONS } from '../data/profile.js';
+import { VACANCY_CONTRACTS } from '../data/companyVacanciesData.js';
 import { useProfile } from '../hooks/useProfile.js';
 import { useSavedJobs } from '../hooks/useSavedJobs.js';
 import { vacancyService } from '../services/vacancyService.js';
@@ -22,9 +23,7 @@ const MODE_OPTIONS = [
 
 const CONTRACT_OPTIONS = [
   { value: '', label: 'Todos los contratos' },
-  { value: 'Término Indefinido Directo', label: 'Término Indefinido Directo' },
-  { value: 'Término Indefinido', label: 'Término Indefinido' },
-  { value: 'Término Fijo', label: 'Término Fijo (Renovable)' },
+  ...VACANCY_CONTRACTS.map((contract) => ({ value: contract, label: contract })),
 ];
 
 const SALARY_RANGES = [
@@ -44,7 +43,7 @@ const MATCH_OPTIONS = [
 
 export default function VacanciesPage() {
   const { profile } = useProfile();
-  const { isSaved, toggleSave, savedCount } = useSavedJobs();
+  const { savedIds, isSaved, toggleSave, savedCount } = useSavedJobs();
   const [jobs, setJobs] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [loadingJobs, setLoadingJobs] = useState(true);
@@ -52,54 +51,6 @@ export default function VacanciesPage() {
   const [activeDetailTab, setActiveDetailTab] = useState('cargo'); // 'cargo' | 'match' | 'empresa'
   const [viewMode, setViewMode] = useState('grid'); // Default is 'grid' (cuadrícula)
   const [gridDetailJob, setGridDetailJob] = useState(null);
-
-  // Sincronización con backend REST API (Vacantes recomendadas por IA o públicas)
-  useEffect(() => {
-    let isMounted = true;
-    async function fetchVacancies() {
-      // 1. Si el egresado está autenticado, consultar el motor de afinidad IA
-      if (authService.isAuthenticated()) {
-        try {
-          const aiRes = await aiService.getRecommendedVacancies(50);
-          if (isMounted && aiRes && Array.isArray(aiRes.vacantes) && aiRes.vacantes.length > 0) {
-            const aiJobs = aiRes.vacantes.map(mapVacancyDetail);
-            setJobs(aiJobs);
-            setSelectedId(aiJobs[0].id);
-            setLoadingJobs(false);
-            return;
-          }
-        } catch (err) {
-          console.info('[VacanciesPage] Motor IA fallback a vacantes públicas:', err.message);
-        }
-      }
-
-      // 2. Fallback a catálogo público de vacantes verificadas
-      try {
-        const res = await vacancyService.getPublicVacancies({ page: 1, limit: 50 });
-        if (!Array.isArray(res?.items)) throw new Error('El catálogo de vacantes no respondió correctamente.');
-        const all = [...res.items];
-        for (let page = 2; page <= (res.total_pages || 1); page += 1) {
-          const next = await vacancyService.getPublicVacancies({ page, limit: 50 });
-          if (!Array.isArray(next?.items)) throw new Error('No se pudo cargar el catálogo completo.');
-          all.push(...next.items);
-        }
-        if (isMounted) {
-          const apiJobs = all.map(mapVacancyDetail);
-          setJobs(apiJobs);
-          setSelectedId(apiJobs[0]?.id ?? null);
-          setJobsError('');
-        }
-      } catch (err) {
-        if (isMounted) { setJobs([]); setJobsError(err.message); }
-      } finally {
-        if (isMounted) setLoadingJobs(false);
-      }
-    }
-    fetchVacancies();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
 
   // Search & filter states
   const [keyword, setKeyword] = useState('');
@@ -110,6 +61,70 @@ export default function VacanciesPage() {
   const [selectedSalaryRange, setSelectedSalaryRange] = useState('');
   const [selectedMinMatch, setSelectedMinMatch] = useState('');
   const [onlySaved, setOnlySaved] = useState(false);
+
+  // La búsqueda y los filtros se resuelven en el servidor, sobre todo el catálogo y antes de limitar (RF-009, RF-028).
+  const [search, setSearch] = useState('');
+  useEffect(() => {
+    const timer = setTimeout(() => setSearch(keyword.trim()), 300);
+    return () => clearTimeout(timer);
+  }, [keyword]);
+
+  const range = SALARY_RANGES.find((r) => r.value && r.value === selectedSalaryRange);
+  const remoteCity = selectedCity === 'Remoto';
+  const filterKey = JSON.stringify({
+    q: search || undefined,
+    departamento: selectedDept || undefined,
+    ciudad: selectedCity && !remoteCity ? selectedCity : undefined,
+    modalidad: selectedMode || (remoteCity ? 'Remoto' : undefined),
+    contrato: selectedContract || undefined,
+    salario_min: range?.min,
+    salario_max: Number.isFinite(range?.max) ? range.max : undefined,
+    afinidad_min: selectedMinMatch || undefined,
+    ids: onlySaved && savedIds.length ? savedIds : undefined,
+  });
+
+  useEffect(() => {
+    let isMounted = true;
+    const filters = JSON.parse(filterKey);
+    const show = (list) => {
+      setJobs(list);
+      setSelectedId((current) => (list.some((job) => job.id === current) ? current : list[0]?.id ?? null));
+      setJobsError('');
+      setLoadingJobs(false);
+    };
+    async function fetchVacancies() {
+      // 1. Si el egresado está autenticado, consultar el motor de afinidad
+      if (authService.isAuthenticated()) {
+        try {
+          const aiRes = await aiService.getRecommendedVacancies(50, null, filters);
+          if (!Array.isArray(aiRes?.vacantes)) throw new Error('Respuesta de recomendaciones no válida.');
+          if (isMounted) show(aiRes.vacantes.map(mapVacancyDetail));
+          return;
+        } catch (err) {
+          console.info('[VacanciesPage] Sin recomendaciones, se usa el catálogo:', err.message);
+        }
+      }
+
+      // 2. Catálogo público con los mismos filtros
+      try {
+        const res = await vacancyService.getPublicVacancies({ ...filters, page: 1, limit: 50 });
+        if (!Array.isArray(res?.items)) throw new Error('El catálogo de vacantes no respondió correctamente.');
+        const all = [...res.items];
+        for (let page = 2; page <= (res.total_pages || 1); page += 1) {
+          const next = await vacancyService.getPublicVacancies({ ...filters, page, limit: 50 });
+          if (!Array.isArray(next?.items)) throw new Error('No se pudo cargar el catálogo completo.');
+          all.push(...next.items);
+        }
+        if (isMounted) show(all.map(mapVacancyDetail));
+      } catch (err) {
+        if (isMounted) { setJobs([]); setJobsError(err.message); setLoadingJobs(false); }
+      }
+    }
+    fetchVacancies();
+    return () => {
+      isMounted = false;
+    };
+  }, [filterKey]);
 
   const departments = Object.keys(COLOMBIAN_LOCATIONS);
   const availableCities = selectedDept ? (COLOMBIAN_LOCATIONS[selectedDept] || []) : [];
@@ -161,96 +176,7 @@ export default function VacanciesPage() {
   }
 
   const filteredJobs = useMemo(() => {
-    const q = keyword.trim().toLowerCase();
-
-    let list = jobs.filter((j) => {
-      // 1. Búsqueda por palabra clave (título, empresa, tecnologías, resumen, área)
-      const matchKeyword =
-        !q ||
-        j.title.toLowerCase().includes(q) ||
-        j.company.toLowerCase().includes(q) ||
-        j.stack.some((s) => s.toLowerCase().includes(q)) ||
-        j.summary.toLowerCase().includes(q) ||
-        (j.category && j.category.toLowerCase().includes(q));
-
-      // 2. Ubicación: Departamento y Ciudad (Cobertura completa nacional)
-      let matchLocation = true;
-      if (selectedDept) {
-        const deptTarget = selectedDept.toLowerCase();
-        const deptCities = (COLOMBIAN_LOCATIONS[selectedDept] || []).map((c) => c.toLowerCase());
-
-        if (selectedCity && selectedCity !== 'Remoto') {
-          const cityTarget = selectedCity.toLowerCase();
-          matchLocation =
-            (j.city && j.city.toLowerCase().includes(cityTarget)) ||
-            (j.location && j.location.toLowerCase().includes(cityTarget));
-        } else if (selectedCity === 'Remoto') {
-          matchLocation =
-            (j.mode && j.mode.toLowerCase().includes('remoto')) ||
-            (j.city && j.city.toLowerCase().includes('remoto')) ||
-            (j.location && j.location.toLowerCase().includes('remoto'));
-        } else {
-          // Si solo seleccionó departamento, coincide si la ubicación o ciudad menciona el departamento o sus municipios
-          const jobLoc = `${j.location || ''} ${j.city || ''}`.toLowerCase();
-          matchLocation =
-            jobLoc.includes(deptTarget) ||
-            deptCities.some((c) => jobLoc.includes(c));
-        }
-      } else if (selectedCity) {
-        if (selectedCity === 'Remoto') {
-          matchLocation =
-            (j.mode && j.mode.toLowerCase().includes('remoto')) ||
-            (j.city && j.city.toLowerCase().includes('remoto')) ||
-            (j.location && j.location.toLowerCase().includes('remoto'));
-        } else {
-          const cityTarget = selectedCity.toLowerCase();
-          matchLocation =
-            (j.city && j.city.toLowerCase().includes(cityTarget)) ||
-            (j.location && j.location.toLowerCase().includes(cityTarget));
-        }
-      }
-
-      // 3. Modalidad de trabajo (Presencial / Remoto / Híbrido)
-      const matchMode =
-        !selectedMode ||
-        (j.mode && j.mode.toLowerCase().includes(selectedMode.toLowerCase())) ||
-        (j.workModeDetail && j.workModeDetail.toLowerCase().includes(selectedMode.toLowerCase()));
-
-      // 4. Tipo de contrato
-      const matchContract =
-        !selectedContract ||
-        (j.contractType && j.contractType.toLowerCase().includes(selectedContract.toLowerCase()));
-
-      // 5. Rango salarial (ej. 2M a 2.7M, 2.7M a 3.5M, etc.)
-      let matchSalary = true;
-      if (selectedSalaryRange) {
-        const range = SALARY_RANGES.find((r) => r.value === selectedSalaryRange);
-        if (range) {
-          const jobMin = j.salaryMin || 0;
-          const jobMax = j.salaryMax || j.salaryMin || 0;
-          matchSalary = jobMin <= range.max && jobMax >= range.min;
-        }
-      }
-
-      // 6. Afinidad mínima UTS
-      let matchAfinidad = true;
-      if (selectedMinMatch) {
-        matchAfinidad = (j.utsMatch || 0) >= Number(selectedMinMatch);
-      }
-
-      // 7. Solo vacantes guardadas
-      const matchSaved = !onlySaved || isSaved(j.id);
-
-      return (
-        matchKeyword &&
-        matchLocation &&
-        matchMode &&
-        matchContract &&
-        matchSalary &&
-        matchAfinidad &&
-        matchSaved
-      );
-    });
+    const list = jobs.filter((j) => !onlySaved || isSaved(j.id));
 
     if (sortBy === 'match') {
       list.sort((a, b) => (b.utsMatch || 0) - (a.utsMatch || 0));
@@ -261,19 +187,7 @@ export default function VacanciesPage() {
     }
 
     return list;
-  }, [
-    keyword,
-    selectedDept,
-    selectedCity,
-    selectedMode,
-    selectedContract,
-    selectedSalaryRange,
-    selectedMinMatch,
-    onlySaved,
-    sortBy,
-    isSaved,
-    jobs,
-  ]);
+  }, [onlySaved, sortBy, isSaved, jobs]);
 
   const selectedJob = filteredJobs.find((j) => j.id === selectedId) || filteredJobs[0] || null;
 
@@ -692,7 +606,7 @@ export default function VacanciesPage() {
             {/* Contador y Switch de Visualización */}
             <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-line-soft">
               <span className="text-xs text-secondary">
-                Mostrando <strong className="text-ink font-bold">{filteredJobs.length}</strong> vacantes
+                Mostrando <strong className="text-ink font-bold">{filteredJobs.length}</strong> {filteredJobs.length === 1 ? 'vacante' : 'vacantes'}
               </span>
 
               <div className="flex items-center gap-2">

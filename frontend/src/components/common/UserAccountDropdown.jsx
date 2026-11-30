@@ -4,6 +4,7 @@ import UniversalSettingsModal from './UniversalSettingsModal.jsx';
 import AdvisorSettingsModal from '../institution/AdvisorSettingsModal.jsx';
 import { useAuthCredentials } from '../../hooks/useAuthCredentials.js';
 import { authService } from '../../services/authService.js';
+import { getInitials } from '../../utils/formatters.js';
 
 export default function UserAccountDropdown({
   role = 'company_admin',
@@ -23,7 +24,7 @@ export default function UserAccountDropdown({
   const currentCreds = getCredentials(role);
   const currentUser = authService.getCurrentUser();
   const effectiveUserName = userName || currentUser?.nombre || currentCreds?.name || 'Usuario';
-  const effectiveInitials = userInitials || effectiveUserName.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase() || 'ID';
+  const effectiveInitials = userInitials || getInitials(effectiveUserName, 'ID');
 
   // Cierre al hacer clic afuera
   useEffect(() => {

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { getInitials } from '../../utils/formatters.js';
 
 /**
  * Tabla rectangular de desempeño por reclutador
@@ -39,7 +40,7 @@ export function RecruiterPerformanceTable({ recruiters = [] }) {
                         <img src={rec.avatar} alt="" className="size-8 rounded-full object-cover border border-sand-line shrink-0" />
                       ) : (
                         <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-sand text-[0.68rem] font-bold text-cocoa">
-                          {rec.fullName.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase()}
+                          {getInitials(rec.fullName)}
                         </span>
                       )}
                       <div className="min-w-0">

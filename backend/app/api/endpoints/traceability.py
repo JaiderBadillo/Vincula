@@ -4,15 +4,17 @@ Permite subir PDFs de mallas curriculares y calcular alineación con ofertas de 
 """
 
 from fastapi.concurrency import run_in_threadpool
-from fastapi import APIRouter, UploadFile, File, Form, HTTPException
+from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException
 from typing import Optional, List, Dict, Any
 from pydantic import BaseModel
 
+from app.core.dependencies import require_role
 from app.services.pensum_extractor import PensumPDFExtractor
 from app.services.curriculum_matcher import CurriculumMatcher
 from app.core.skills_taxonomy import KNOWLEDGE_FAMILIES
 
 router = APIRouter(prefix="/traceability", tags=["Trazabilidad Curricular"])
+IES_ONLY = Depends(require_role(["admin_ies", "asesor_ies", "superadmin_vincula"]))
 
 
 class MatchRequest(BaseModel):
@@ -41,7 +43,7 @@ def get_taxonomy():
     }
 
 
-@router.post("/upload-pensum-pdf")
+@router.post("/upload-pensum-pdf", dependencies=[IES_ONLY])
 async def upload_pensum_pdf(
     file: UploadFile = File(...),
     program_hint: Optional[str] = Form(default="")
@@ -73,7 +75,7 @@ async def upload_pensum_pdf(
         )
 
 
-@router.post("/match")
+@router.post("/match", dependencies=[IES_ONLY])
 def match_curriculum(payload: MatchRequest):
     """
     Calcula la alineación y brecha entre el pensum y las vacantes empresariales.

@@ -6,13 +6,13 @@ const audiences = [
     name: 'Egresados',
     subtitle: 'Explora tu siguiente paso',
     tools: <>Perfil y hoja de vida<br />Recomendaciones inteligentes</>,
-    support: 'Vacantes afines, postulaciones y alertas para seguir nuevas oportunidades.',
+    support: 'Vacantes afines y seguimiento de cada postulación.',
   },
   {
     id: 'empleadores',
     name: 'Empleadores',
     subtitle: 'Encuentra perfiles relevantes',
-    tools: <>Publicación de vacantes<br />Búsqueda por capacidades</>,
+    tools: <>Publicación de vacantes<br />Embudo de selección</>,
     support: 'Un canal claro para presentar oportunidades y conocer postulaciones.',
   },
   {

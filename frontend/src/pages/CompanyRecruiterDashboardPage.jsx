@@ -5,6 +5,7 @@ import { companyPhotos } from '../data/companyImages.js';
 import { authService } from '../services/authService.js';
 import { useCompanyVacancies } from '../hooks/useCompanyVacancies.js';
 import { useCompanyRecruiters } from '../hooks/useCompanyRecruiters.js';
+import { plural } from '../utils/formatters.js';
 
 export default function CompanyRecruiterDashboardPage() {
   const user = authService.getCurrentUser();
@@ -45,7 +46,7 @@ export default function CompanyRecruiterDashboardPage() {
             <ul className="mt-4 grid list-none gap-3 p-0">
               {assigned.map((vacancy) => (
                 <li key={vacancy.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sand-line p-4">
-                  <div><p className="m-0 font-semibold text-ink">{vacancy.title}</p><p className="m-0 mt-1 text-xs text-secondary">{vacancy.applicantsCount || 0} postulaciones · {vacancy.status === 'open' ? 'Abierta' : vacancy.status === 'draft' ? 'Borrador' : vacancy.status === 'paused' ? 'Pausada' : 'Cerrada'}</p></div>
+                  <div><p className="m-0 font-semibold text-ink">{vacancy.title}</p><p className="m-0 mt-1 text-xs text-secondary">{plural(vacancy.applicantsCount || 0, 'postulación', 'postulaciones')} · {vacancy.status === 'open' ? 'Abierta' : vacancy.status === 'draft' ? 'Borrador' : vacancy.status === 'paused' ? 'Pausada' : 'Cerrada'}</p></div>
                   <Link to={`/empresa/reclutador/candidatos?vacancy=${encodeURIComponent(vacancy.id)}`} className="text-sm font-bold text-cocoa">Ver postulaciones</Link>
                 </li>
               ))}

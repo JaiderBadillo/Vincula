@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { phaseDefinitions } from '../../data/my-applications.js';
-import { formatApplicationDate, formatInterviewDate, formatInterviewTime } from '../../utils/formatters.js';
+import { formatApplicationDate, formatInterviewDate, formatInterviewTime, getInitials } from '../../utils/formatters.js';
 
 export default function ApplicationDetailModal({ application, interview, onClose }) {
   const [retireConfirmation, setRetireConfirmation] = useState(false);
@@ -457,7 +457,7 @@ export default function ApplicationDetailModal({ application, interview, onClose
               {/* Reclutador asignado */}
               <div className="rounded-lg border border-line bg-white p-3 flex items-center gap-3">
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-panel text-sm font-bold text-green-dark" aria-hidden="true">
-                  {application.recruiter?.name ? application.recruiter.name.split(' ').map(w => w[0]).join('').slice(0, 2) : 'RH'}
+                  {application.recruiter?.name ? getInitials(application.recruiter.name) : 'RH'}
                 </span>
                 <div className="min-w-0">
                   <p className="font-semibold text-ink truncate m-0">

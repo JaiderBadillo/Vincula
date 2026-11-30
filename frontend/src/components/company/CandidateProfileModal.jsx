@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import CandidateProfileInfo from './CandidateProfileInfo.jsx';
+import { getInitials } from '../../utils/formatters.js';
 
 /** Perfil completo del candidato en Vincula: se abre solo cuando el reclutador lo pide. */
 export default function CandidateProfileModal({ isOpen, onClose, candidate, state }) {
@@ -21,7 +22,7 @@ export default function CandidateProfileModal({ isOpen, onClose, candidate, stat
             <img src={candidate.avatar} alt="" className="size-16 shrink-0 rounded-full object-cover" />
           ) : (
             <span className="grid size-16 shrink-0 place-items-center rounded-full bg-sand text-lg font-bold text-terracotta-dark">
-              {candidate.candidateName.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase()}
+              {getInitials(candidate.candidateName)}
             </span>
           )}
           <div className="min-w-0 flex-1">

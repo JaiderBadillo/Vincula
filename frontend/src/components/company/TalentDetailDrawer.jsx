@@ -1,14 +1,6 @@
 import { useEffect, useState } from 'react';
 import { TALENT_STATUSES } from '../../data/companyTalentPoolData.js';
-
-function initialsOf(name) {
-  return name
-    .split(' ')
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase();
-}
+import { plural, getInitials } from '../../utils/formatters.js';
 
 export default function TalentDetailDrawer({
   talent,
@@ -57,7 +49,7 @@ export default function TalentDetailDrawer({
                 />
               ) : (
                 <span className="grid size-16 shrink-0 place-items-center rounded-2xl border-2 border-white bg-sand text-lg font-bold text-terracotta-dark shadow-sm">
-                  {initialsOf(talent.fullName)}
+                  {getInitials(talent.fullName)}
                 </span>
               )}
 
@@ -221,7 +213,7 @@ export default function TalentDetailDrawer({
                     <span>Invitaciones emitidas por tu empresa</span>
                   </div>
                   <p className="m-0 text-xs text-secondary">
-                    Ya has invitado a este egresado a {talent.invitedVacancies.length} convocatoria(s) activa(s).
+                    Ya has invitado a este egresado a {plural(talent.invitedVacancies.length, 'convocatoria activa', 'convocatorias activas')}.
                   </p>
                 </div>
               )}

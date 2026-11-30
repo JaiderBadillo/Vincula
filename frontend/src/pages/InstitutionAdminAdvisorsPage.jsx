@@ -8,6 +8,7 @@ import { useInstitutionCampuses } from '../hooks/useInstitutionCampuses.js';
 import { institutionPhotos } from '../data/institutionImages.js';
 import { institutionService } from '../services/institutionService.js';
 import { authService } from '../services/authService.js';
+import { plural, getInitials } from '../utils/formatters.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ADVISORS_STORAGE_KEY = 'vincula.institution.advisors.v1';
@@ -53,12 +54,7 @@ function writeStoredAdvisors(data) {
 }
 
 function Initials({ name }) {
-  const letters = name
-    .split(' ')
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase();
+  const letters = getInitials(name);
 
   return (
     <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sand font-display text-sm font-bold text-terracotta-dark border border-sand-line shadow-2xs">
@@ -398,7 +394,7 @@ export default function InstitutionAdminAdvisorsPage() {
       const updated = [newAdv, ...advisors.filter((a) => a.id !== newAdv.id)];
       setAdvisors(updated);
       writeStoredAdvisors(updated);
-      notify(`Se vinculó a ${newAdv.fullName} con cobertura en ${form.campusIds.length} sede(s).`);
+      notify(`Se vinculó a ${newAdv.fullName} con cobertura en ${plural(form.campusIds.length, 'sede')}.`);
       }
       setModalOpen(false);
     } catch (err) {
@@ -619,7 +615,7 @@ export default function InstitutionAdminAdvisorsPage() {
             </div>
 
             <p className="m-0 text-xs text-secondary">
-              Mostrando <strong className="font-bold text-ink">{filteredAdvisors.length}</strong> de {advisors.length} asesores
+              Mostrando <strong className="font-bold text-ink">{filteredAdvisors.length}</strong> de {plural(advisors.length, 'asesor', 'asesores')}
             </p>
 
             {/* Lista Rectangular Descendente de Asesores */}
@@ -756,7 +752,7 @@ export default function InstitutionAdminAdvisorsPage() {
                   onChange={(e) => setCampusCityFilter(e.target.value)}
                   className="w-full appearance-none rounded-xl border border-sand-line bg-white py-2.5 pl-3.5 pr-8 text-xs font-semibold text-ink focus:border-terracotta outline-none transition-colors cursor-pointer"
                 >
-                  <option value="all">Todas las ciudades ({campuses.length} sedes)</option>
+                  <option value="all">Todas las ciudades ({plural(campuses.length, 'sede')})</option>
                   {campusCities.map((city) => (
                     <option key={city} value={city}>
                       {city} ({campusCityCounts[city]} {campusCityCounts[city] === 1 ? 'sede' : 'sedes'})
@@ -782,7 +778,7 @@ export default function InstitutionAdminAdvisorsPage() {
             </div>
 
             <p className="m-0 text-xs text-secondary">
-              Mostrando <strong className="font-bold text-ink">{filteredCampuses.length}</strong> de {campuses.length} sedes
+              Mostrando <strong className="font-bold text-ink">{filteredCampuses.length}</strong> de {plural(campuses.length, 'sede')}
             </p>
 
             {/* Lista Rectangular de Sedes */}
@@ -856,7 +852,7 @@ export default function InstitutionAdminAdvisorsPage() {
                             <span className="flex items-center gap-1.5 text-ink font-medium">
                               <i className="bx bx-user-check text-sm text-terracotta" />
                               {assignedAdvisors.length > 0
-                                ? `${assignedAdvisors.length} asesor(es) asignado(s)`
+                                ? plural(assignedAdvisors.length, 'asesor asignado', 'asesores asignados')
                                 : 'Sin personal asignado'}
                             </span>
                           </p>
@@ -1291,7 +1287,7 @@ export default function InstitutionAdminAdvisorsPage() {
               </div>
 
               <p className="m-0 text-xs text-body-muted pt-2 leading-relaxed">
-                Esta sede tiene actualmente <strong>{campusConflictModal.assignedAdvisors.length} asesor(es)</strong> con cobertura asignada:
+                Esta sede tiene actualmente <strong>{plural(campusConflictModal.assignedAdvisors.length, 'asesor', 'asesores')}</strong> con cobertura asignada:
               </p>
 
               <ul className="m-0 list-disc pl-5 text-xs text-ink/80 space-y-1">

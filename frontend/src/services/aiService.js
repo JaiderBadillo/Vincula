@@ -45,10 +45,15 @@ class AIService {
   /**
    * Obtiene el catálogo de vacantes ordenadas por mayor afinidad IA para el egresado autenticado.
    */
-  async getRecommendedVacancies(limit = 20, egresadoId = null) {
+  async getRecommendedVacancies(limit = 20, egresadoId = null, filters = {}) {
     try {
       const egrQuery = egresadoId ? `&egresado_id=${encodeURIComponent(egresadoId)}` : '';
-      const res = await fetch(`${API_BASE_URL}/ia/vacantes-recomendadas?limit=${limit}${egrQuery}`, {
+      const query = new URLSearchParams();
+      Object.entries(filters).forEach(([key, value]) => {
+        [value].flat().filter((v) => v !== undefined && v !== '').forEach((v) => query.append(key, v));
+      });
+      const extra = query.toString() ? `&${query}` : '';
+      const res = await fetch(`${API_BASE_URL}/ia/vacantes-recomendadas?limit=${limit}${egrQuery}${extra}`, {
         headers: this.getAuthHeaders(),
       });
       if (!res.ok) {
@@ -60,6 +65,17 @@ class AIService {
       console.warn('[AIService] getRecommendedVacancies fallback/info:', err.message);
       throw err;
     }
+  }
+
+  async extractSkills(texto) {
+    const res = await fetch(`${API_BASE_URL}/ia/habilidades/extraer`, {
+      method: 'POST',
+      headers: { ...this.getAuthHeaders(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ texto }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(extractErrorMessage(data, 'No se pudo analizar el texto.'));
+    return data;
   }
 
   /**

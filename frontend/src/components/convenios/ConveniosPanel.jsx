@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { convenioService } from '../../services/convenioService.js';
 import { authService } from '../../services/authService.js';
+import { plural } from '../../utils/formatters.js';
 
 const date = (v) => (v ? new Date(`${String(v).slice(0, 10)}T12:00:00`).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
 const ESTADO = { aprobada: 'Aceptada', rechazada: 'Rechazada', retirada: 'Retirada' };
@@ -219,7 +220,7 @@ function Terms({ p }) {
   const extra = [p.modalidad && `Modalidad ${MODALIDAD[p.modalidad]?.toLowerCase()}`, p.remuneracion && REMUNERACION[p.remuneracion]].filter(Boolean);
   return (
     <div className="space-y-0.5 text-xs text-secondary">
-      <p className="m-0">{p.tipo} · {p.vacantes_proyectadas} vacante(s) · {p.duracion_anos} año(s){p.programas.length > 0 && <> · {p.programas.join(', ')}</>}</p>
+      <p className="m-0">{p.tipo} · {plural(p.vacantes_proyectadas, 'vacante')} · {plural(p.duracion_anos, 'año')}{p.programas.length > 0 && <> · {p.programas.join(', ')}</>}</p>
       {extra.length > 0 && <p className="m-0">{extra.join(' · ')}</p>}
       {p.compromisos?.length > 0 && <p className="m-0">Compromisos: {p.compromisos.map((c) => COMPROMISO[c] || c).join('; ')}.</p>}
       {p.responsable && <p className="m-0">Responsable: {[p.responsable.nombre, p.responsable.contacto].filter(Boolean).join(' · ')}</p>}
@@ -323,7 +324,7 @@ export default function ConveniosPanel({ lado, accent = 'bg-green-dark hover:bg-
                   <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[0.65rem] font-bold ${c.vigente ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-line bg-page text-secondary'}`}>{c.vigente ? 'Vigente' : 'Vencido'}</span>
                 </div>
                 <p className="m-0 mt-0.5 text-xs text-secondary">{c.tipo} · {c.codigo}</p>
-                <p className="m-0 mt-3 text-xs text-secondary">Vence el <strong className="text-ink">{date(c.vence)}</strong> · <strong className="text-ink">{c.vacantes}</strong> vacante(s) exclusiva(s)</p>
+                <p className="m-0 mt-3 text-xs text-secondary">Vence el <strong className="text-ink">{date(c.vence)}</strong> · <strong className="text-ink">{c.vacantes}</strong> {c.vacantes === 1 ? 'vacante exclusiva' : 'vacantes exclusivas'}</p>
               </div>
             ))}
           </div>

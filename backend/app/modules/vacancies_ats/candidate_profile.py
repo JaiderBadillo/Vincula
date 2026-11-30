@@ -20,6 +20,12 @@ from app.integrations.supabase_storage import SupabaseStorageService
 _URL = re.compile(r"https?://[^\s<>\"']{3,300}")
 
 
+def comparte_contacto(perfil_adicional: Any) -> bool:
+    """Falso si el egresado eligió no mostrar su correo ni su teléfono a las empresas."""
+    privacy = perfil_adicional.get("privacy") if isinstance(perfil_adicional, dict) else None
+    return not (isinstance(privacy, dict) and privacy.get("showContact") == "none")
+
+
 def _url(value: Any) -> Optional[str]:
     value = str(value or "").strip()
     return value if _URL.fullmatch(value) else None  # solo http(s): el enlace se pinta como <a href>
@@ -132,8 +138,10 @@ async def candidate_profile_async(session: AsyncSession, id_postulacion: str, co
                FROM experiencias_laborales_egresado WHERE id_egresado = :e ORDER BY fecha_inicio DESC""", e=eid)],
         "enlaces": dict(zip(("linkedin", "github", "portafolio"), (await rows(
             "SELECT url_linkedin, url_github, url_portafolio FROM enlaces_egresado WHERE id_egresado = :e", e=eid) or [(None,) * 3])[0])),
+        # Solo la hoja de vida que la empresa puede abrir; las demás versiones son del egresado.
         "hojas_de_vida": [{"nombre": r[0], "principal": r[1]} for r in await rows(
-            "SELECT nombre_archivo, es_predeterminado FROM archivos_hoja_vida WHERE id_egresado = :e ORDER BY es_predeterminado DESC", e=eid)],
+            """SELECT nombre_archivo, es_predeterminado FROM archivos_hoja_vida WHERE id_egresado = :e
+               ORDER BY es_predeterminado DESC, subido_en DESC LIMIT 1""", e=eid)],
     }
     requeridas = [{"nombre": r[0], "obligatoria": r[1]} for r in await rows(
         """SELECT t.nombre, c.es_obligatoria FROM competencias_exigidas_vacante c

@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ATS_STAGES, DISCARD_REASONS } from '../../data/companyCandidatesData.js';
 import { atsService } from '../../services/atsService.js';
-import { isPastInterview } from '../../utils/formatters.js';
+import { isPastInterview, getInitials } from '../../utils/formatters.js';
 import DocumentViewerModal from '../common/DocumentViewerModal.jsx';
 import CandidateProfileModal from './CandidateProfileModal.jsx';
 import { RequiredSkills } from './CandidateProfileInfo.jsx';
 
-const initialsOf = (name) => name.split(' ').slice(0, 2).map((part) => part[0]).join('').toUpperCase();
 const longDate = (iso, withYear = true) => new Date(`${iso}T12:00:00`).toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', ...(withYear ? { year: 'numeric' } : {}) });
 const money = (n) => (n == null ? null : `$ ${(n / 1e6).toFixed(1).replace('.', ',')} M`);
 const range = (min, max) => (min && max && min !== max ? `${money(min)} – ${money(max)}` : money(min || max));
@@ -185,7 +184,7 @@ export default function CandidateDetailDrawer({ candidate, initialTab = 'summary
             {candidate.avatar ? (
               <img src={candidate.avatar} alt="" className="size-14 shrink-0 rounded-full object-cover" />
             ) : (
-              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-sand text-base font-bold text-terracotta-dark">{initialsOf(candidate.candidateName)}</span>
+              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-sand text-base font-bold text-terracotta-dark">{getInitials(candidate.candidateName)}</span>
             )}
             <div className="min-w-0 flex-1">
               <h2 id="candidate-drawer-name" className="m-0 font-display text-xl font-bold text-ink">{candidate.candidateName}</h2>
@@ -198,7 +197,9 @@ export default function CandidateDetailDrawer({ candidate, initialTab = 'summary
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-            <a href={`mailto:${candidate.email}`} className="inline-flex items-center gap-1.5 text-secondary no-underline hover:text-ink"><i className="bx bx-envelope text-sm" />{candidate.email}</a>
+            {candidate.contactHidden
+              ? <span className="inline-flex items-center gap-1.5 text-secondary"><i className="bx bx-lock-alt text-sm" aria-hidden="true" />No comparte su correo ni teléfono; la plataforma le avisa cada paso</span>
+              : <a href={`mailto:${candidate.email}`} className="inline-flex items-center gap-1.5 text-secondary no-underline hover:text-ink"><i className="bx bx-envelope text-sm" />{candidate.email}</a>}
             {candidate.phone && <a href={`tel:${candidate.phone}`} className="inline-flex items-center gap-1.5 text-secondary no-underline hover:text-ink"><i className="bx bx-phone text-sm" />{candidate.phone}</a>}
             <span className="ml-auto flex items-center gap-3">
               <span className="font-bold text-ink">{candidate.matchPercentage == null ? 'Sin puntaje' : `${candidate.matchPercentage}% afinidad`}</span>

@@ -10,6 +10,7 @@ import InstitutionVerificationDrawer from '../components/admin/InstitutionVerifi
 import CorrectionModal from '../components/admin/CorrectionModal.jsx';
 import { useVinculaAdmin } from '../hooks/useVinculaAdmin.js';
 import { companyPhotos } from '../data/companyImages.js';
+import { plural } from '../utils/formatters.js';
 
 export default function VinculaAdminDashboardPage() {
   const {
@@ -174,7 +175,7 @@ export default function VinculaAdminDashboardPage() {
               </div>
 
               <span className="text-xs font-bold text-cocoa bg-ochre/20 px-3 py-1 rounded-full border border-ochre/30 self-start sm:self-auto">
-                {metrics.totalPendingOverall} solicitudes pendientes
+                {plural(metrics.totalPendingOverall, 'solicitud pendiente', 'solicitudes pendientes')}
               </span>
             </div>
 

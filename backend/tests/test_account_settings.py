@@ -124,43 +124,35 @@ class AccountSettingsTests(unittest.IsolatedAsyncioTestCase):
         res_posts.scalars.return_value.all.return_value = []
 
         session = SimpleNamespace(execute=AsyncMock(side_effect=[res_user, res_egr, res_posts]))
-        report = await get_my_personal_data({"sub": str(user_id), "rol": "egresado"}, session)
+        with patch("app.modules.iam.account_settings._own_rows", AsyncMock(return_value=[])):
+            report = await get_my_personal_data({"sub": str(user_id), "rol": "egresado"}, session)
 
         self.assertEqual(report["titular"]["correo"], "angie@example.com")
         ids = [cat["id"] for cat in report["tratamiento_resumen"]]
         self.assertEqual(ids, ["cuenta", "perfil", "documentos", "actividad"])
         self.assertTrue(all(cat["que_tenemos"] and cat["que_hacemos"] for cat in report["tratamiento_resumen"]))
 
-    async def test_delete_my_account_requires_confirmation_and_deletes_user(self):
+    async def test_delete_my_account_requires_confirmation_and_never_deletes_the_user_row(self):
         user_id = uuid.uuid4()
-        user = SimpleNamespace(
-            id=user_id,
-            rol="egresado",
-            estado="activo",
-            correo_electronico="angie@example.com",
-            contrasena_hash="stored-hash",
-        )
-        res_user = MagicMock()
-        res_user.scalar_one_or_none.return_value = user
-        res_none = MagicMock()
-        res_none.scalar_one_or_none.return_value = None
+        user = SimpleNamespace(id=user_id, rol="egresado", estado="activo",
+                               correo_electronico="prueba@local.test", contrasena_hash="stored-hash")
+        result = MagicMock()
+        result.scalar_one_or_none.return_value = user
+        session = SimpleNamespace(execute=AsyncMock(return_value=result), delete=AsyncMock(),
+                                  commit=AsyncMock(), rollback=AsyncMock())
+        claims = {"sub": str(user_id), "rol": "egresado"}
+        module = "app.modules.iam.account_settings"
 
-        session = SimpleNamespace(
-            execute=AsyncMock(side_effect=[res_user, res_none, res_none, res_none, res_none, res_none]),
-            delete=AsyncMock(),
-            commit=AsyncMock(),
-        )
-
-        with patch("app.modules.iam.account_settings.verify_password", return_value=True):
+        with patch(f"{module}.verify_password", return_value=True),                 patch(f"{module}.suppression.open_request", AsyncMock(return_value=uuid.uuid4())) as opened,                 patch(f"{module}.suppression.suppress_account", AsyncMock(return_value=({}, set(), set()))),                 patch(f"{module}.suppression.close_request", AsyncMock()) as closed,                 patch(f"{module}.suppression.delete_files", AsyncMock(return_value=(0, []))):
+            with self.assertRaises(HTTPException):
+                await delete_my_account(AccountDeletionRequest(contrasena_actual="x", confirmacion="NO"), claims, session)
+            opened.assert_not_awaited()
             result = await delete_my_account(
-                AccountDeletionRequest(contrasena_actual="Clave123*", confirmacion="ELIMINAR", motivo="Prueba"),
-                {"sub": str(user_id), "rol": "egresado"},
-                session,
-            )
+                AccountDeletionRequest(contrasena_actual="x", confirmacion="ELIMINAR"), claims, session)
 
         self.assertTrue(result["eliminado"])
-        session.delete.assert_awaited_once_with(user)
-        session.commit.assert_awaited_once()
+        self.assertTrue(closed.await_args.kwargs["complete"])
+        session.delete.assert_not_awaited()
 
 
 if __name__ == "__main__":

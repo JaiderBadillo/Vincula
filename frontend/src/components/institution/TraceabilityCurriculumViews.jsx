@@ -1,4 +1,6 @@
+import EvidenceNote from './EvidenceNote.jsx';
 import { useMemo, useState } from 'react';
+import { plural } from '../../utils/formatters.js';
 
 // Estado de cobertura: siempre icono + texto, nunca solo color.
 // Colores fijos: los temas del portal reasignan terracotta/ochre y los tres estados deben distinguirse siempre.
@@ -105,7 +107,7 @@ export default function TraceabilityCurriculumViews({ report, onOpenUploadModal 
             se calculará cuando las empresas publiquen ofertas para este programa; no se muestran datos estimados.
           </>
         ) : (
-          <>Las {n} vacantes dirigidas al programa solo registran competencias transversales, que no entran al índice.</>
+          <>{n === 1 ? 'La vacante dirigida al programa solo registra' : `Las ${n} vacantes dirigidas al programa solo registran`} competencias transversales, que no entran al índice.</>
         )}
       </EmptyState>
     );
@@ -116,6 +118,7 @@ export default function TraceabilityCurriculumViews({ report, onOpenUploadModal 
 
   return (
     <div className="space-y-6">
+      <EvidenceNote report={report} />
       {/* Indicadores */}
       <dl className="m-0 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-sand-line bg-cream/60 p-4">
@@ -170,7 +173,7 @@ export default function TraceabilityCurriculumViews({ report, onOpenUploadModal 
           <div>
             <h4 className="m-0 font-display text-base font-bold text-ink">Lo que piden las vacantes y dónde lo enseña la malla</h4>
             <p className="m-0 mt-0.5 text-xs text-secondary">
-              Ordenado por número de vacantes. La barra muestra en qué parte de las {n} vacantes aparece cada competencia.
+              Ordenado por número de vacantes. La barra muestra en qué parte de {n === 1 ? 'la vacante' : `las ${n} vacantes`} aparece cada competencia.
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filtrar competencias">
@@ -225,7 +228,7 @@ export default function TraceabilityCurriculumViews({ report, onOpenUploadModal 
                     </p>
                   </div>
 
-                  <div title={`${item.vacantes} de ${n} vacantes (${item.porcentaje_vacantes}%)`}>
+                  <div title={`${item.vacantes} de ${plural(n, 'vacante')} (${item.porcentaje_vacantes}%)`}>
                     <div className="h-2 overflow-hidden rounded-full bg-sand">
                       <div
                         className={`h-full rounded-full ${esBlanda ? 'bg-secondary' : c.bar}`}
@@ -233,8 +236,9 @@ export default function TraceabilityCurriculumViews({ report, onOpenUploadModal 
                       />
                     </div>
                     <p className="m-0 mt-1 text-xs text-secondary">
-                      <strong className="text-ink">{item.vacantes}</strong> de {n} vacantes
+                      <strong className="text-ink">{item.vacantes}</strong> de {plural(n, 'vacante')}
                       {item.obligatoria_en > 0 && ` · obligatoria en ${item.obligatoria_en}`}
+                      {` · ${plural(item.egresados_la_declaran || 0, 'egresado la declara', 'egresados la declaran')}`}
                     </p>
                   </div>
 

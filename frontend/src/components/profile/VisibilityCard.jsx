@@ -1,11 +1,9 @@
-import { Toggle } from './ui.jsx';
-
 export default function VisibilityCard({ profile, updateProfile, notify }) {
   const setPrivacy = (changes) => updateProfile((p) => ({ ...p, privacy: { ...p.privacy, ...changes } }));
 
   function toggleOpenToWork(value) {
     updateProfile((p) => ({ ...p, openToWork: value }));
-    notify(value ? 'Ahora las empresas saben que estás disponible.' : 'Ocultaste tu disponibilidad.');
+    notify(value ? 'Las empresas donde te postulas verán que estás disponible.' : 'Ocultaste tu disponibilidad.');
   }
 
   return (
@@ -18,7 +16,7 @@ export default function VisibilityCard({ profile, updateProfile, notify }) {
           <div>
             <p className="m-0 mb-1 inline-flex items-center gap-2 text-xs font-semibold text-white/85">
               <span className={`size-2 rounded-full ${profile.openToWork ? 'bg-lime' : 'bg-white/40'}`} aria-hidden="true" />
-              {profile.openToWork ? 'Visible para empresas' : 'No disponible'}
+              {profile.openToWork ? 'Disponible' : 'No disponible'}
             </p>
             <h2 id="visibility-title" className="m-0 font-display text-lg font-semibold leading-tight">Disponible para trabajar</h2>
           </div>
@@ -30,75 +28,20 @@ export default function VisibilityCard({ profile, updateProfile, notify }) {
         </div>
       </div>
 
-      <div className="space-y-4 p-5">
-        {profile.openToWork && (
-          <fieldset className="m-0 border-0 p-0">
-            <legend className="mb-2 text-xs font-bold uppercase tracking-wide text-secondary">¿Quién ve tu disponibilidad?</legend>
-            <div className="grid gap-2">
-              {[
-                { id: 'recruiters', icon: 'bx-lock-alt', title: 'Solo reclutadores', desc: 'Discreto: tu empleador actual no lo verá.' },
-                { id: 'all', icon: 'bx-globe', title: 'Todos', desc: 'Muestra el anillo #Disponible en tu foto.' },
-              ].map((opt) => {
-                const active = profile.openToWorkVisibility === opt.id;
-                return (
-                  <label key={opt.id} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-all ${active ? 'border-green bg-green/[0.05] ring-1 ring-green/20' : 'border-line hover:border-ink/25'}`}>
-                    <input type="radio" name="otw-visibility" className="sr-only" checked={active} onChange={() => updateProfile((p) => ({ ...p, openToWorkVisibility: opt.id }))} />
-                    <span className={`grid size-8 shrink-0 place-items-center rounded-lg text-base ${active ? 'bg-green text-white' : 'bg-panel text-blue-muted'}`} aria-hidden="true">
-                      <i className={`bx ${opt.icon}`} />
-                    </span>
-                    <span>
-                      <span className="block text-sm font-bold text-ink">{opt.title}</span>
-                      <span className="block text-xs text-body-muted">{opt.desc}</span>
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-          </fieldset>
-        )}
-
-        <div className="space-y-4 border-t border-line-soft pt-4">
-          <Toggle
-            label="Perfil visible en búsquedas"
-            description="Las empresas aliadas pueden encontrarte aunque no te hayas postulado."
-            checked={profile.privacy.visibleToCompanies}
-            onChange={(v) => setPrivacy({ visibleToCompanies: v })}
-          />
-          <div>
-            <span className="mb-1.5 block text-sm font-semibold text-ink">Mostrar mis datos de contacto</span>
-            <select
-              className="w-full rounded-control border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-green"
-              value={profile.privacy.showContact}
-              onChange={(e) => setPrivacy({ showContact: e.target.value })}
-            >
-              <option value="applications">Solo a empresas donde me postulé</option>
-              <option value="all">A todas las empresas verificadas</option>
-              <option value="none">A nadie (me contactan por la plataforma)</option>
-            </select>
-          </div>
-          <Toggle
-            label="Alertas de vacantes compatibles"
-            description="Te avisamos por correo cuando haya ofertas que encajen con tus preferencias."
-            checked={profile.alerts.enabled}
-            onChange={(v) => updateProfile((p) => ({ ...p, alerts: { ...p.alerts, enabled: v } }))}
-          />
-          {profile.alerts.enabled && (
-            <div className="flex gap-1.5 rounded-full bg-page p-1" role="radiogroup" aria-label="Frecuencia de alertas">
-              {['Inmediata', 'Diaria', 'Semanal'].map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  role="radio"
-                  aria-checked={profile.alerts.frequency === f}
-                  onClick={() => updateProfile((p) => ({ ...p, alerts: { ...p.alerts, frequency: f } }))}
-                  className={`flex-1 rounded-full py-1.5 text-xs font-bold transition-all ${profile.alerts.frequency === f ? 'bg-white text-ink shadow-sm' : 'text-secondary hover:text-ink'}`}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+      <div className="p-5">
+        <label htmlFor="privacy-contact" className="mb-1.5 block text-sm font-semibold text-ink">Mostrar mi correo y teléfono</label>
+        <select
+          id="privacy-contact"
+          className="w-full rounded-control border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-green"
+          value={profile.privacy.showContact === 'none' ? 'none' : 'applications'}
+          onChange={(e) => setPrivacy({ showContact: e.target.value })}
+        >
+          <option value="applications">A las empresas donde me postulo</option>
+          <option value="none">A ninguna empresa</option>
+        </select>
+        <p className="m-0 mt-2 text-xs text-body-muted">
+          Tu hoja de vida y los enlaces que agregues se entregan tal como estén. La plataforma te sigue avisando por correo.
+        </p>
       </div>
     </section>
   );

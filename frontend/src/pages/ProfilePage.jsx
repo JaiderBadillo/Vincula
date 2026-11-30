@@ -83,7 +83,7 @@ const TABS = [
     shortLabel: 'Privacidad',
     icon: 'bx-shield-quarter',
     dot: (profile) => profile.openToWork,
-    description: 'Disponibilidad para trabajar, visibilidad y alertas de empleo',
+    description: 'Disponibilidad para trabajar y datos de contacto',
   },
 ];
 

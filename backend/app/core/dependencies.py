@@ -7,6 +7,7 @@ para proteger a los egresados de empresas o IES no validadas.
 from typing import List, Optional, Dict, Any, Callable
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from app.core import audit
 from app.core.security import decode_access_token
 
 security_bearer = HTTPBearer(auto_error=False)
@@ -15,6 +16,11 @@ security_bearer = HTTPBearer(auto_error=False)
 # Cuentas suspendidas por moderación. En memoria y cargada al arrancar desde la base de datos.
 # shortcut: es por proceso; con más de una instancia habría que consultar la BD o usar caché compartida.
 SUSPENDED_USERS: set = set()
+
+
+# Sesiones cerradas (claim "sid"): invalida el token de acceso sin esperar a que venza.
+# shortcut: en memoria y por proceso; tras un reinicio el token vive como máximo 900 s.
+REVOKED_SESSIONS: set = set()
 
 
 def revoke_sessions(user_id) -> None:
@@ -41,7 +47,7 @@ async def get_current_user(
 
     token = credentials.credentials
     payload = decode_access_token(token)
-    if not payload:
+    if not payload or not payload.get("sub") or str(payload.get("sid")) in REVOKED_SESSIONS:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Token inválido o expirado. Inicia sesión nuevamente.",
@@ -55,6 +61,7 @@ async def get_current_user(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    audit.actor.set(payload)
     return payload
 
 

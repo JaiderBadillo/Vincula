@@ -130,7 +130,7 @@ export default function VacancyDetailDrawer({
                 </span>
                 <span className="text-white/80">
                   <strong className="font-display text-base text-white">{vacancy.applicantsCount || 0}</strong>{' '}
-                  postulante(s)
+                  {vacancy.applicantsCount === 1 ? 'postulante' : 'postulantes'}
                 </span>
                 <span className="rounded-md bg-ochre/25 px-2 py-0.5 text-[0.7rem] font-bold text-ochre">
                   {vacancy.openSpots || 1} {vacancy.openSpots === 1 ? 'plaza disponible' : 'plazas disponibles'}

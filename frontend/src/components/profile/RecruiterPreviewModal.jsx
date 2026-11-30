@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { getInitials } from '../../hooks/useProfile.js';
 import { skillLevels } from '../../data/profile.js';
 import { formatApplicationDate } from '../../utils/formatters.js';
@@ -18,11 +18,6 @@ function formatMonth(value) {
 }
 
 export default function RecruiterPreviewModal({ profile, onClose }) {
-  // 'applicant': empresa donde ya te postulaste (acceso a contacto y CV)
-  // 'directory': empresa buscando en el banco general de talento UTS
-  const [perspective, setPerspective] = useState('applicant');
-  const [contactFeedback, setContactFeedback] = useState('');
-
   useEffect(() => {
     function onKey(e) {
       if (e.key === 'Escape') onClose();
@@ -41,19 +36,12 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
   const privacy = profile.privacy || {};
   const links = profile.links || {};
 
-  // Determinar visibilidad de contacto según la perspectiva y configuración
-  const canSeeContact =
-    privacy.showContact === 'all' ||
-    (privacy.showContact === 'applications' && perspective === 'applicant');
+  // Lo mismo que aplica el servidor a las empresas.
+  const canSeeContact = privacy.showContact !== 'none';
 
   const showOpenToWork =
     profile.openToWork &&
     (profile.openToWorkVisibility === 'all' || profile.openToWorkVisibility === 'recruiters');
-
-  function handleSimulateAction(actionName) {
-    setContactFeedback(`Acción simulada: El reclutador ejecutó "${actionName}".`);
-    setTimeout(() => setContactFeedback(''), 4000);
-  }
 
   return (
     <div
@@ -82,47 +70,20 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-lime">
-                    Simulador de vista de reclutador
+                    Vista de reclutador
                   </span>
                   <span className="rounded-full bg-white/10 px-2 py-0.5 text-[0.65rem] font-medium text-white/70">
                     Solo lectura
                   </span>
                 </div>
                 <h2 id="recruiter-preview-title" className="m-0 font-display text-sm font-bold sm:text-base">
-                  Así ven tu perfil las empresas de la red institucional
+                  Así ven tu perfil las empresas donde te postulas
                 </h2>
               </div>
             </div>
 
             {/* Perspective Switcher + Close */}
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-lg border border-white/15 bg-white/5 p-0.5 text-xs">
-                <button
-                  type="button"
-                  onClick={() => setPerspective('applicant')}
-                  className={`rounded-md px-2.5 py-1 font-semibold transition-all ${
-                    perspective === 'applicant'
-                      ? 'bg-lime text-ink font-bold shadow-xs'
-                      : 'text-white/70 hover:text-white'
-                  }`}
-                  title="Simula la vista de una empresa donde te postulaste a una vacante"
-                >
-                  Empresa donde te postulaste
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPerspective('directory')}
-                  className={`rounded-md px-2.5 py-1 font-semibold transition-all ${
-                    perspective === 'directory'
-                      ? 'bg-lime text-ink font-bold shadow-xs'
-                      : 'text-white/70 hover:text-white'
-                  }`}
-                  title="Simula la vista de una empresa que busca en el banco general de talento"
-                >
-                  Banco general de talento
-                </button>
-              </div>
-
               <button
                 type="button"
                 onClick={onClose}
@@ -135,13 +96,6 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
             </div>
           </div>
 
-          {/* Banner notification on simulation feedback */}
-          {contactFeedback && (
-            <div className="mt-2.5 flex items-center gap-2 rounded-lg bg-lime/20 px-3 py-1.5 text-xs font-semibold text-lime">
-              <i className="bx bx-check-circle" aria-hidden="true" />
-              {contactFeedback}
-            </div>
-          )}
         </div>
 
         {/* ─── Scrollable Recruiter View Canvas ─── */}
@@ -188,26 +142,6 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
                     </span>
                   )}
                 </div>
-
-                {/* Recruiter Action Buttons */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleSimulateAction('Descargar CV')}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-3.5 py-2 text-xs font-bold text-ink shadow-xs hover:bg-panel transition-all"
-                  >
-                    <i className="bx bx-download text-base text-green" aria-hidden="true" />
-                    Descargar CV ({primaryCv ? primaryCv.label : 'PDF'})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSimulateAction('Contactar candidato')}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-green px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-green-dark transition-all"
-                  >
-                    <i className="bx bx-envelope text-base" aria-hidden="true" />
-                    Contactar candidato
-                  </button>
-                </div>
               </div>
 
               {/* Names, titles & LinkedIn-style University highlight */}
@@ -235,10 +169,12 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
                         <i className="bx bx-map text-secondary text-sm" aria-hidden="true" />
                         {profile.location}
                       </span>
-                      <span className="inline-flex items-center gap-1 font-medium text-ink/80">
-                        <i className="bx bx-envelope text-secondary text-sm" aria-hidden="true" />
-                        {profile.email}
-                      </span>
+                      {canSeeContact && (
+                        <span className="inline-flex items-center gap-1 font-medium text-ink/80">
+                          <i className="bx bx-envelope text-secondary text-sm" aria-hidden="true" />
+                          {profile.email}
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -319,7 +255,7 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
                       Documento de postulación
                     </span>
                     <h3 className="m-0 mt-0.5 font-display text-sm font-bold text-ink">
-                      Hoja de Vida ({primaryCv ? primaryCv.label : 'CV Principal'})
+                      Hoja de vida{primaryCv?.label ? ` (${primaryCv.label})` : ''}
                     </h3>
                   </div>
                   <span className="rounded-full bg-green/10 border border-green/20 px-2.5 py-0.5 text-[0.62rem] font-bold uppercase tracking-wider text-green-dark">
@@ -340,14 +276,6 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
                         </p>
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleSimulateAction('Previsualizar CV')}
-                      className="inline-flex items-center gap-1 rounded-md bg-panel px-2.5 py-1.5 text-xs font-bold text-ink hover:bg-line transition-colors shrink-0"
-                    >
-                      <i className="bx bx-show" aria-hidden="true" />
-                      Ver archivo
-                    </button>
                   </div>
                 ) : (
                   <p className="mt-2 text-xs text-secondary italic">
@@ -621,7 +549,7 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
                 ) : (
                   <div className="rounded-lg border border-dashed border-line bg-page p-3 text-xs text-secondary leading-relaxed">
                     <i className="bx bx-lock-alt text-base text-amber-600 mr-1 align-text-bottom" aria-hidden="true" />
-                    Tus datos de contacto están protegidos. La empresa debe invitarte o recibir tu postulación formal para ver tu correo y teléfono.
+                    Elegiste no compartir tu correo ni tu teléfono. La empresa te avisa a través de la plataforma.
                   </div>
                 )}
               </div>
@@ -647,7 +575,7 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
                   </li>
                   <li className="flex items-start gap-1.5">
                     <span className="text-rose-500 font-bold shrink-0">✕</span>
-                    <span>Tu frecuencia de alertas ni empresas que tienes ocultas.</span>
+                    <span>Las demás opciones de tu configuración.</span>
                   </li>
                 </ul>
               </div>
@@ -659,7 +587,7 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
         {/* ─── Footer Controls ─── */}
         <div className="border-t border-line-soft bg-page px-5 py-3.5 sm:px-6 flex items-center justify-between">
           <p className="m-0 text-xs text-body-muted hidden sm:block">
-            Estás visualizando tu perfil como candidato verificado de la institución.
+            Así se ve tu perfil para una empresa donde te postulas.
           </p>
           <div className="flex items-center gap-2 ml-auto">
             <button

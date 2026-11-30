@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { authService, extractErrorMessage } from '../../services/authService.js';
+import { plural } from '../../utils/formatters.js';
 
 const API = import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
 
@@ -155,7 +156,7 @@ export default function PrivacyAndDataPanel({ role }) {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    setSuccess(`Se descargó tu archivo (${filename}) con ${chosen.length} categoría(s) seleccionada(s).`);
+    setSuccess(`Se descargó tu archivo (${filename}) con ${plural(chosen.length, 'categoría seleccionada', 'categorías seleccionadas')}.`);
   }
 
   async function handleDeleteAccount(event) {
@@ -174,11 +175,12 @@ export default function PrivacyAndDataPanel({ role }) {
 
     setDeleting(true);
     try {
-      await privacyRequest('/eliminar-cuenta', 'POST', {
+      const result = await privacyRequest('/eliminar-cuenta', 'POST', {
         contrasena_actual: currentPassword,
         confirmacion: confirmWord.trim().toUpperCase(),
         motivo: deleteReason.trim() || undefined,
       });
+      window.alert(result.mensaje);
       authService.logout();
       try {
         localStorage.removeItem('vincula.profile.v1');
@@ -332,9 +334,9 @@ export default function PrivacyAndDataPanel({ role }) {
               <span>Solicitar supresión de datos y eliminar cuenta</span>
             </h4>
             <p className="m-0 text-xs leading-relaxed text-rose-800">
-              Al solicitar la supresión de tus datos, Vincula eliminará de forma permanente tu cuenta de
-              acceso, tu perfil, tus postulaciones activas y los documentos asociados. Esta acción no se
-              puede deshacer.
+              Perderás el acceso y se eliminarán tus datos personales, tu perfil, tus postulaciones y tus
+              archivos. Las vacantes de la empresa, las postulaciones de otras personas y la constancia de los
+              trámites se conservan sin tus datos. Esta acción no se puede deshacer.
             </p>
           </div>
 

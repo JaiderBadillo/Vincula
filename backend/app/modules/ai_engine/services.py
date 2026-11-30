@@ -4,18 +4,24 @@ Calcula afinidad semántica, compatibilidad curricular, brechas de competencias 
 Costo en tokens: $0.00 (Algoritmo determinista + taxonomía de grafos de conocimiento O(N)).
 """
 
+import time
 import uuid
 from typing import List, Dict, Any, Optional, Tuple, Set
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from sqlalchemy.orm import noload
 from fastapi import HTTPException, status
 
+from app.core.config import settings
+from app.modules.ai_engine import embeddings
+from app.modules.ai_engine.access import ensure_can_view_graduate
 from app.modules.convenios.visibility import puede_ver, visible_para
 from app.core.text_similarity import TfidfIndex, UMBRAL_SEMANTICO
 from app.core.skills_taxonomy import (
     KNOWLEDGE_FAMILIES,
     SUBJECT_KEYWORD_RULES,
     normalize_text,
+    declared_skills,
     find_tool_equivalence,
     match_subject_to_skills
 )
@@ -36,6 +42,16 @@ from app.modules.ai_engine.schemas import (
     RecommendedVacancyItem,
     RecommendedVacanciesResponse
 )
+from app.modules.vacancies_ats.filters import catalog_conditions
+
+
+# Peso del coseno en el puntaje final; el resto lo aportan las reglas explicables (50/25/25).
+PESO_SEMANTICO = 0.5
+
+
+def cosine_percent(similarity: float) -> float:
+    floor, ceil = settings.EMBEDDINGS_SIM_FLOOR, settings.EMBEDDINGS_SIM_CEIL
+    return 100 * min(1.0, max(0.0, (similarity - floor) / (ceil - floor)))
 
 
 class TalentMatcherService:
@@ -57,7 +73,11 @@ class TalentMatcherService:
         carrera_nombre: Optional[str] = None
         tiene_sello = False
 
-        # 1. Habilidades explícitas
+        # 1. Habilidades declaradas en el perfil y registradas en la tabla de competencias
+        for name in declared_skills(getattr(egresado, "perfil_adicional", None)):
+            raw_skills.add(normalize_text(name))
+            display_skills.append(name)
+
         if hasattr(egresado, "competencias") and egresado.competencias:
             for c in egresado.competencias:
                 if c.competencia:
@@ -133,7 +153,8 @@ class TalentMatcherService:
     def calculate_match(
         cls,
         egresado: Egresado,
-        vacante: Vacante
+        vacante: Vacante,
+        similitud: Optional[float] = None
     ) -> CandidateMatchResult:
         """
         Calcula el puntaje de afinidad y genera el desglose de compatibilidad explicable.
@@ -287,7 +308,11 @@ class TalentMatcherService:
         # 4. CONSOLIDACIÓN Y EXPLICABILIDAD
         # ----------------------------------------------------------------------
         raw_final = score_obligatorio + score_deseable + score_academico
-        final_score = round(min(100.0, max(15.0, raw_final)), 1)
+        rules_score = round(min(100.0, max(15.0, raw_final)), 1)
+        # final = (1 - peso) * reglas + peso * coseno_pct; coseno_pct reescala el coseno entre el suelo y el techo
+        # calibrados (los modelos de embeddings dan cosenos altos aun entre textos sin relación).
+        final_score = rules_score if similitud is None else round(
+            (1 - PESO_SEMANTICO) * rules_score + PESO_SEMANTICO * cosine_percent(similitud), 1)
         porcentaje_int = int(round(final_score))
 
         if final_score >= 85.0:
@@ -316,8 +341,18 @@ class TalentMatcherService:
             missing_skills=missing_skills,
             skills_equivalent=skills_equivalent,
             afinidad_academica=afinidad_academica,
-            motivo_recomendacion=motivo
+            motivo_recomendacion=motivo,
+            metodo_afinidad="reglas" if similitud is None else "semantico+reglas",
+            puntaje_reglas=rules_score,
+            similitud_semantica=None if similitud is None else round(similitud, 4),
+            modelo_embeddings=None if similitud is None else embeddings.version()
         )
+
+    @classmethod
+    async def score(cls, session: AsyncSession, egresado, vacante) -> CandidateMatchResult:
+        """El mismo cálculo que ve el usuario: reglas y, si hay vectores, coseno."""
+        found, _ = await embeddings.similarities(session, egresado, cls._extract_egresado_skills(egresado)[1], [vacante])
+        return cls.calculate_match(egresado, vacante, found.get(vacante.id))
 
     @classmethod
     async def evaluate_egresado_vacante_async(
@@ -325,7 +360,8 @@ class TalentMatcherService:
         session: AsyncSession,
         user_id: str,
         vacante_id: str,
-        target_egresado_id: Optional[str] = None
+        target_egresado_id: Optional[str] = None,
+        claims: Optional[Dict[str, Any]] = None
     ) -> CandidateMatchResult:
         """
         Consulta en PostgreSQL y calcula la afinidad para un egresado frente a una vacante.
@@ -362,6 +398,7 @@ class TalentMatcherService:
                 detail={"codigo": "EGRESADO_NO_ENCONTRADO", "mensaje": "Perfil de egresado no encontrado."}
             )
 
+        await ensure_can_view_graduate(session, claims or {}, egresado, vac_uuid)
         vacante = (await session.execute(
             select(Vacante).where(Vacante.id == vac_uuid)
         )).scalar_one_or_none()
@@ -372,14 +409,18 @@ class TalentMatcherService:
                 detail={"codigo": "VACANTE_NO_ENCONTRADA", "mensaje": "Vacante no encontrada."}
             )
 
-        return cls.calculate_match(egresado, vacante)
+        return await cls.score(session, egresado, vacante)
 
     @classmethod
     async def get_recommended_vacancies_async(
         cls,
         session: AsyncSession,
         user_id: str,
-        limit: int = 20
+        limit: int = 20,
+        claims: Optional[Dict[str, Any]] = None,
+        filtros: Optional[Dict[str, Any]] = None,
+        afinidad_min: Optional[float] = None,
+        solo_ids: Optional[List[uuid.UUID]] = None
     ) -> RecommendedVacanciesResponse:
         """
         Retorna el catálogo público de vacantes abiertas ordenadas por el algoritmo de afinidad IA
@@ -403,17 +444,29 @@ class TalentMatcherService:
                 detail={"codigo": "EGRESADO_NO_ENCONTRADO", "mensaje": "Perfil de egresado no encontrado."}
             )
 
-        # Consultar vacantes abiertas de empresas aprobadas
+        await ensure_can_view_graduate(session, claims or {}, egresado)
+
+        # Búsqueda y filtros sobre TODO el catálogo autorizado, antes de puntuar y de limitar
+        started = time.perf_counter()
+        conditions = [
+            Vacante.estado == "abierta",
+            Empresa.estado == "aprobado",
+            visible_para(Vacante.id_convenio, egresado.id),
+            *catalog_conditions(**(filtros or {})),
+        ]
+        if solo_ids is not None:
+            conditions.append(Vacante.id.in_(solo_ids))
         vacantes = (await session.execute(
             select(Vacante)
             .join(Vacante.empresa)
-            .where(
-                Vacante.estado == "abierta",
-                Empresa.estado == "aprobado",
-                visible_para(Vacante.id_convenio, egresado.id),
-            )
+            .join(Vacante.sede)
+            .where(*conditions)
+            .options(noload(Vacante.postulaciones))
             .order_by(Vacante.publicado_en.desc())
         )).scalars().all()
+        catalog_ms = round((time.perf_counter() - started) * 1000, 2)
+        similitudes, vector_ms = await embeddings.similarities(
+            session, egresado, cls._extract_egresado_skills(egresado)[1], vacantes)
 
         # Evaluar cada vacante con el algoritmo de afinidad
         evaluated_items: List[RecommendedVacancyItem] = []
@@ -422,7 +475,9 @@ class TalentMatcherService:
             carrera_principal = egresado.academicos[0].programa.nombre if egresado.academicos[0].programa else "Profesional"
 
         for vac in vacantes:
-            match_res = cls.calculate_match(egresado, vac)
+            match_res = cls.calculate_match(egresado, vac, similitudes.get(vac.id))
+            if afinidad_min and match_res.porcentaje_afinidad < afinidad_min:
+                continue
 
             # Formateo de salario
             if vac.salario_es_confidencial:
@@ -478,7 +533,11 @@ class TalentMatcherService:
                 etiqueta_badge=match_res.etiqueta_badge,
                 skills_match=match_res.skills_match,
                 missing_skills=match_res.missing_skills,
-                motivo_recomendacion=match_res.motivo_recomendacion
+                motivo_recomendacion=match_res.motivo_recomendacion,
+                metodo_afinidad=match_res.metodo_afinidad,
+                puntaje_reglas=match_res.puntaje_reglas,
+                similitud_semantica=match_res.similitud_semantica,
+                modelo_embeddings=match_res.modelo_embeddings
             )
             evaluated_items.append(item)
 
@@ -487,8 +546,11 @@ class TalentMatcherService:
         top_items = evaluated_items[:limit]
 
         return RecommendedVacanciesResponse(
-            total_evaluadas=len(evaluated_items),
+            total_evaluadas=len(vacantes),
             total_recomendadas=len(top_items),
+            total_coincidencias=len(evaluated_items),
+            tiempos_ms={"catalogo": catalog_ms, "vectorial": vector_ms,
+                        "total": round((time.perf_counter() - started) * 1000, 2)},
             egresado_nombre=egresado.nombre_completo,
             carrera_principal=carrera_principal,
             vacantes=top_items

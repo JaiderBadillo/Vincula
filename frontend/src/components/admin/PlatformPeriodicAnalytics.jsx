@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { buildPlatformPeriods } from '../../utils/platformAnalytics.js';
 import { buildPeriodicReport } from '../../utils/exportReports.js';
 import ExportExcelButton from '../common/ExportExcelButton.jsx';
+import { plural } from '../../utils/formatters.js';
 
 export default function PlatformPeriodicAnalytics({ metrics }) {
   const { monthly, semesters } = useMemo(() => buildPlatformPeriods(metrics), [metrics]);
@@ -253,7 +254,7 @@ export default function PlatformPeriodicAnalytics({ metrics }) {
           </div>
           <div className="mt-2 pt-2 border-t border-sand-line/60 flex items-center justify-between text-xs">
             <span className="text-secondary">Total acumulado en red:</span>
-            <strong className="text-cocoa">{latestLifetime.cumCompanies} empresas</strong>
+            <strong className="text-cocoa">{plural(latestLifetime.cumCompanies, 'empresa')}</strong>
           </div>
         </div>
 
@@ -284,7 +285,7 @@ export default function PlatformPeriodicAnalytics({ metrics }) {
           </div>
           <div className="mt-2 pt-2 border-t border-sand-line/60 flex items-center justify-between text-xs">
             <span className="text-secondary">Total acumulado en red:</span>
-            <strong className="text-cocoa">{latestLifetime.cumVacancies} vacantes</strong>
+            <strong className="text-cocoa">{plural(latestLifetime.cumVacancies, 'vacante')}</strong>
           </div>
         </div>
 
@@ -566,7 +567,7 @@ export default function PlatformPeriodicAnalytics({ metrics }) {
                     fill="transparent"
                     tabIndex={0}
                     role="button"
-                    aria-label={`${d.periodLabel}: ${d.newCompanies} empresas, ${d.newVacancies} vacantes, ${d.newInstitutions} IES, ${d.newGraduates} egresados`}
+                    aria-label={`${d.periodLabel}: ${plural(d.newCompanies, 'empresa')}, ${plural(d.newVacancies, 'vacante')}, ${d.newInstitutions} IES, ${plural(d.newGraduates, 'egresado')}`}
                     className="cursor-pointer outline-none"
                     onMouseEnter={() => setHoveredIndex(idx)}
                     onMouseLeave={() => setHoveredIndex(null)}

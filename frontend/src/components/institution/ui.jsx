@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
+import { plural } from '../../utils/formatters.js';
 
 export const money = (v) => (v == null ? 'Sin datos' : `$ ${(v / 1e6).toFixed(2)}M`);
 export const pct = (v) => (v == null ? 'Sin datos' : `${v}%`);
-export const days = (v) => (v == null ? 'Sin datos' : `${v} días`);
+export const days = (v) => (v == null ? 'Sin datos' : plural(v, 'día'));
 export const shortDate = (v) => (v ? new Date(v).toLocaleDateString('es-CO') : '—');
 
 /** Carga datos reales: { data, error, loading, reload }. `load` debe ser estable (módulo o useCallback). */

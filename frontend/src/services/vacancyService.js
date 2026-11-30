@@ -38,6 +38,8 @@ class VacancyService {
     if (params.ciudad) query.append('ciudad', params.ciudad);
     if (params.q) query.append('q', params.q);
     if (params.salario_min) query.append('salario_min', params.salario_min);
+    if (params.salario_max) query.append('salario_max', params.salario_max);
+    if (params.contrato) query.append('contrato', params.contrato);
     if (params.nivel_experiencia) query.append('nivel_experiencia', params.nivel_experiencia);
 
     const url = `${API_BASE_URL}/vacantes${query.toString() ? `?${query.toString()}` : ''}`;

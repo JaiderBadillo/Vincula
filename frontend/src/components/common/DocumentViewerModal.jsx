@@ -213,7 +213,7 @@ export default function DocumentViewerModal({
                 </span>
                 <div className="text-center">
                   <p className="m-0 text-sm font-bold">Cargando archivo del usuario...</p>
-                  <p className="m-0 text-xs text-white/70">Consultando almacenamiento en Supabase Storage</p>
+                  <p className="m-0 text-xs text-white/70">Un momento, por favor</p>
                 </div>
               </div>
             )}

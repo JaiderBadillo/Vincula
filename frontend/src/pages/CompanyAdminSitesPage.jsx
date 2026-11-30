@@ -8,18 +8,10 @@ import { useCompanyRecruiters } from '../hooks/useCompanyRecruiters.js';
 import { useCompanyVacancies } from '../hooks/useCompanyVacancies.js';
 import { companyPhotos } from '../data/companyImages.js';
 import { COMPANY_SITE_STATUS } from '../data/companySitesData.js';
+import { getInitials } from '../utils/formatters.js';
 
 const selectClass =
   'w-full appearance-none rounded-xl border border-sand-line bg-white py-2.5 pl-3.5 pr-9 text-xs font-semibold text-ink outline-none transition-colors focus:border-terracotta cursor-pointer';
-
-function initialsOf(name) {
-  return name
-    .split(' ')
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase();
-}
 
 export default function CompanyAdminSitesPage() {
   const { sites, loading, error, addSite, updateSite, toggleSiteStatus, setMainSite } = useCompanySites();
@@ -129,8 +121,8 @@ export default function CompanyAdminSitesPage() {
           {/* ─── 1. Hero Showcase de Sedes y Áreas ─── */}
           <CompanyPageHero
             photo={companyPhotos.sedes}
-            title="Sedes y Áreas de la Empresa"
-            subtitle="Gestiona las sedes físicas, plantas de operaciones y áreas funcionales donde opera tu organización y asocia los reclutadores encargados."
+            title="Sedes de la Empresa"
+            subtitle="Gestiona las sedes físicas y plantas de operaciones donde opera tu organización."
             stats={heroStats}
             actions={
               <button
@@ -356,7 +348,7 @@ export default function CompanyAdminSitesPage() {
                                     title={`${r.fullName} (${r.email})`}
                                     className="grid size-6 place-items-center rounded-full border-2 border-white bg-sand text-[0.62rem] font-bold text-terracotta-dark shadow-2xs"
                                   >
-                                    {initialsOf(r.fullName)}
+                                    {getInitials(r.fullName)}
                                   </span>
                                 ))}
                               </div>

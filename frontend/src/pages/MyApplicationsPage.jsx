@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import GraduatePortalLayout from '../components/dashboard/GraduatePortalLayout.jsx';
 import { phaseDefinitions, proposalApplications, proposalInterviews } from '../data/proposalApplications.js';
 import { applicationService } from '../services/applicationService.js';
-import { isPastInterview } from '../utils/formatters.js';
+import { isPastInterview, plural } from '../utils/formatters.js';
 
 const phaseOptions = [
   { value: '1', label: 'Fase 1: Postulación recibida', shortLabel: 'Fase 1', dot: 'bg-amber-500' },
@@ -164,7 +164,7 @@ export default function MyApplicationsPage() {
               <>
                 Mis Postulaciones{' '}
                 <span className="ml-1 align-middle rounded-full border border-white/30 bg-white/15 px-2.5 py-0.5 text-xs font-bold text-white">
-                  {activeApplications.length} activas
+                  {plural(activeApplications.length, 'activa')}
                 </span>
               </>
             )}
