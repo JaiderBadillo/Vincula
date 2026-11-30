@@ -16,6 +16,7 @@ from datetime import datetime, date, timedelta, timezone
 from typing import List, Dict, Any, Optional, Tuple
 from fastapi import HTTPException, status
 from sqlalchemy.orm import noload
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, update, delete, func, desc, or_, and_, text
 
@@ -65,6 +66,7 @@ from app.modules.vacancies_ats.schemas import (
     EntrevistaResponse,
 )
 from app.modules.vacancies_ats.filters import catalog_conditions
+from app.modules.vacancies_ats.models import favorites, views
 
 
 def _slugify(text: str) -> str:
@@ -73,6 +75,7 @@ def _slugify(text: str) -> str:
 
 
 logger = logging.getLogger(__name__)
+MAX_FAVORITES = 100  # el filtro «solo guardadas» de las recomendaciones admite hasta 100 identificadores
 
 ESTADO_ENTREVISTA = {"programada": "Pendiente de confirmar", "confirmada": "Confirmada por el egresado",
                      "reprogramada": "El egresado pide otra fecha", "cancelada": "Cancelada", "realizada": "Realizada"}
@@ -263,6 +266,49 @@ class VacancyATSService:
             total_pages=total_pages,
             tiempo_respuesta_ms=elapsed_ms
         )
+
+    @classmethod
+    async def list_favorite_vacancies(cls, session: AsyncSession, viewer: Dict[str, Any]) -> List[VacanteResponse]:
+        """Favoritas del egresado (RF-031) que sigue pudiendo ver; las cerradas se conservan pero no se muestran."""
+        graduate_id = await egresado_id_de(session, viewer)
+        if graduate_id is None:
+            return []
+        stmt = (
+            select(Vacante)
+            .join(favorites, favorites.c.id_vacante == Vacante.id)
+            .join(Empresa, Vacante.id_empresa == Empresa.id)
+            .where(favorites.c.id_egresado == graduate_id, Empresa.estado == "aprobado", Vacante.estado == "abierta",
+                   visible_para(Vacante.id_convenio, graduate_id))
+            .options(noload(Vacante.postulaciones))
+            .order_by(favorites.c.creado_en.desc())
+        )
+        return [cls._build_vacante_response(v) for v in (await session.execute(stmt)).scalars().all()]
+
+    @classmethod
+    async def set_favorite(cls, session: AsyncSession, vacancy_id: uuid.UUID, saved: bool, viewer: Dict[str, Any]) -> None:
+        graduate_id = await egresado_id_de(session, viewer)
+        if graduate_id is None:
+            raise HTTPException(status_code=404, detail="Perfil de egresado no encontrado.")
+        own = (favorites.c.id_egresado == graduate_id)
+        if not saved:
+            await session.execute(delete(favorites).where(own, favorites.c.id_vacante == vacancy_id))
+        else:
+            await cls.get_public_vacancy_detail(session, str(vacancy_id), viewer)  # 404 si no puede verla
+            others = await session.scalar(select(func.count()).select_from(favorites).where(own, favorites.c.id_vacante != vacancy_id))
+            if others >= MAX_FAVORITES:
+                raise HTTPException(status_code=409, detail=f"Puedes guardar hasta {MAX_FAVORITES} vacantes.")
+            await session.execute(insert(favorites).values(id_egresado=graduate_id, id_vacante=vacancy_id).on_conflict_do_nothing())
+        await session.commit()
+
+    @classmethod
+    async def record_view(cls, session: AsyncSession, vacancy_id: uuid.UUID, viewer: Dict[str, Any]) -> None:
+        graduate_id = await egresado_id_de(session, viewer)
+        if graduate_id is None:
+            return
+        await cls.get_public_vacancy_detail(session, str(vacancy_id), viewer)  # 404 si no puede verla
+        await session.execute(insert(views).values(id_vacante=vacancy_id, id_egresado=graduate_id).on_conflict_do_update(
+            index_elements=["id_vacante", "id_egresado"], set_={"veces": views.c.veces + 1, "ultima_en": func.now()}))
+        await session.commit()
 
     @classmethod
     async def get_public_vacancy_detail(cls, session: AsyncSession, vacancy_id: str, viewer: Optional[Dict[str, Any]] = None) -> VacanteResponse:

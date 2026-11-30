@@ -18,6 +18,7 @@ from app.core.security import verify_password, get_password_hash, create_access_
 from app.integrations.supabase_storage import SupabaseStorageService
 from app.integrations.transactional_notifications import send_vincula_email
 from app.modules.notifications import services as avisos
+from app.modules.iam.activation import PENDING, PendingActivation, send_activation
 from app.modules.iam.models import Usuario
 from app.modules.companies.models import Empresa, ReclutadorEmpresa, DocumentoEmpresa
 from app.modules.institutions.models import (
@@ -60,13 +61,16 @@ class IAMService:
         if not usuario:
             return None
 
-        # Verificar si la cuenta está activa
-        if usuario.estado != "activo":
+        # Verificar si la cuenta está activa (o pendiente de activación)
+        if usuario.estado not in ("activo", PENDING):
             return None
 
         # Verificar contraseña con bcrypt
         if not verify_password(login_data.password, usuario.contrasena_hash):
             return None
+
+        if usuario.estado == PENDING:  # solo se revela a quien conoce la contraseña
+            raise PendingActivation(usuario)
 
         # Las cuentas antiguas de reclutador compartian una contrasena predeterminada.
         # El administrador debe asignarles una nueva desde el panel de reclutadores.
@@ -201,6 +205,9 @@ class IAMService:
             # Se levanta la excepción para que el frontend lo redirija a la pantalla de registro
             # con su nombre y correo de Google pre-diligenciados.
             raise UserNotRegisteredError(email=email, name=nombre, picture=avatar_url)
+
+        if usuario.estado == PENDING:
+            raise PendingActivation(usuario)
 
         if usuario.estado != "activo":
             raise ValueError("Tu cuenta se encuentra inactiva o suspendida. Comunícate con soporte.")
@@ -351,7 +358,7 @@ class IAMService:
             correo_electronico=data.correo.lower(),
             contrasena_hash=get_password_hash(data.password),
             rol="egresado",
-            estado="activo"
+            estado=PENDING  # RF-001: se activa con el enlace del correo
         )
         session.add(nuevo_usuario)
         await session.flush()
@@ -468,12 +475,13 @@ class IAMService:
             f"{target_ies.nombre_oficial} revisará tu diploma. Te avisamos cuando tu título esté validado.",
             "/dashboard/verificacion", commit=True)
 
-        await send_vincula_email("registro_egresado", data.correo.lower(),
-                                 nombre=data.nombre_completo, carrera=data.carrera)
+        sent = await send_activation(session, nuevo_usuario)
 
         return {
             "success": True,
-            "mensaje": "Pre-registro de egresado exitoso. Tu cuenta está activa.",
+            "mensaje": "Registro recibido. Activa tu cuenta con el enlace que enviamos a tu correo."
+                       if sent else "Registro recibido, pero no pudimos enviar el correo de activación. Inicia sesión más tarde para recibirlo.",
+            "correo_activacion_enviado": sent,
             "user_id": str(nuevo_usuario.id),
             "id_egresado": str(nuevo_egresado.id),
             "nombre": data.nombre_completo,

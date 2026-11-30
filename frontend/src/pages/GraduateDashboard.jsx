@@ -167,8 +167,9 @@ export default function GraduateDashboard() {
         isApplied={detailJob ? appliedJobs.has(detailJob.id) : false}
         isSaved={detailJob ? isSaved(detailJob.id) : false}
         onToggleSave={(id) => {
-          toggleSave(id);
-          notify(isSaved(id) ? 'Vacante eliminada de tus guardados.' : 'Vacante guardada en tus favoritos.');
+          toggleSave(id)
+            .then((saved) => notify(saved ? 'Vacante guardada en tus favoritos.' : 'Vacante eliminada de tus guardados.'))
+            .catch((err) => notify(err.message));
         }}
         allJobs={savedJobs}
         onSelectJob={(newJob) => setDetailJob(newJob)}

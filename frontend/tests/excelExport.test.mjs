@@ -5,15 +5,24 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import ExcelJS from 'exceljs';
-import { buildWorkbook, exportFilename, safeSheetName, TONES } from '../src/utils/excelExport.js';
+import { buildWorkbook, exportFilename, plainSpec, safeSheetName, TONES } from '../src/utils/excelExport.js';
 import {
   buildCandidatesReport, buildPeriodicReport, buildPlatformSummaryReport, buildTraceabilityReport, buildVacanciesReport,
 } from '../src/utils/exportReports.js';
 
 const DATE = new Date(2026, 10, 17, 10, 0, 0);
 
+const dump = (wb) => wb.worksheets.map((ws) => {
+  const cells = [];
+  ws.eachRow({ includeEmpty: true }, (row) => row.eachCell({ includeEmpty: true }, (c) => cells.push(
+    [c.address, c.value, c.numFmt, c.fill?.fgColor?.argb, c.font?.bold, c.alignment?.horizontal])));
+  return { name: ws.name, views: ws.views, cells };
+});
+
 async function make(spec, sample) {
   const wb = buildWorkbook(spec, ExcelJS);
+  // El navegador arma el libro en otro hilo a partir de la versión sin funciones: debe salir igual.
+  assert.deepEqual(dump(buildWorkbook(structuredClone(plainSpec(spec)), ExcelJS)), dump(wb));
   const buffer = await wb.xlsx.writeBuffer();
   if (process.env.EXCEL_SAMPLE_DIR) {
     mkdirSync(process.env.EXCEL_SAMPLE_DIR, { recursive: true });
@@ -185,4 +194,25 @@ test('un texto que parece fórmula se guarda como texto', async () => {
   const value = ws.getCell(findRow(ws, 'Código') + 1, 2).value;
   assert.equal(typeof value, 'string');
   assert.equal(value, '=HYPERLINK("http://x.test","clic")');
+});
+
+test('membrete institucional: datos registrados en cada hoja y logo solo si existe', async () => {
+  const institution = {
+    name: 'Institución de Prueba', nit: '900000000-1', sniesCode: '9901', institutionType: 'Universidad',
+    address: 'Calle 1', city: 'Bucaramanga', department: 'Santander', phone: '', contactEmail: 'ies@prueba.example.com', website: '',
+  };
+  const spec = buildTraceabilityReport({ report: REPORT, outcomes: OUTCOMES, institution }, { date: DATE });
+  const wb = await make(spec, 'trazabilidad_membrete.xlsx');
+  for (const ws of wb.worksheets) {
+    assert.equal(cell(ws, 'A1'), 'Institución de Prueba');
+    assert.equal(cell(ws, 'A2'), 'NIT 900000000-1 · Código SNIES 9901 · Universidad');
+    assert.equal(cell(ws, 'A3'), 'Calle 1 · Bucaramanga, Santander · ies@prueba.example.com');
+    assert.match(String(cell(ws, 'A5')), /· Ingeniería/);
+    assert.equal(ws.getImages().length, 0);
+  }
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  const logo = { base64: png, width: 56, height: 56 };
+  const withLogo = await make({ ...spec, letterhead: { ...spec.letterhead, logo } }, 'trazabilidad_logo.xlsx');
+  assert.deepEqual(withLogo.worksheets.map((ws) => ws.getImages().length), [1, 1, 1, 1, 1]);
+  assert.equal(cell(withLogo.worksheets[0], 'A2'), 'Institución de Prueba');
 });

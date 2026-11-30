@@ -26,7 +26,19 @@ async function cvRequest(method, suffix, file) {
   return response.json();
 }
 
+// RF-005: reconoce competencias y datos de la hoja de vida; no guarda nada.
+async function analyzeCv(file) {
+  const body = new FormData();
+  body.append('file', file);
+  const response = await fetch(`${API_BASE_URL}/ia/chat/documento/analisis`, {
+    method: 'POST', headers: { Authorization: `Bearer ${authService.getToken()}` }, body,
+  });
+  if (!response.ok) throw new Error(extractErrorMessage(await response.json().catch(() => null), 'No se pudo analizar la hoja de vida.'));
+  return response.json();
+}
+
 export const graduateProfileService = {
+  analyzeCv,
   get: () => request('GET'),
   update: (fields) => request('PATCH', fields),
   uploadCv: (file) => cvRequest('POST', '', file),

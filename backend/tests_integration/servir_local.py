@@ -68,7 +68,7 @@ def main():
             sessions[role] = {"token": create_access_token(claims), "user": {**claims, "id": claims["sub"]}}
         with open(output, "w", encoding="utf-8") as handle:
             json.dump(sessions, handle)
-    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="warning")
+    uvicorn.run(app, host="127.0.0.1", port=int(os.getenv("PGTEST_API_PORT", "8000")), log_level="warning")
 
 
 if __name__ == "__main__":

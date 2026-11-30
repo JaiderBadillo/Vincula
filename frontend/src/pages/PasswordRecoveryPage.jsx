@@ -58,7 +58,7 @@ export default function PasswordRecoveryPage() {
       <h1 className="mt-5 font-display text-2xl font-semibold">Recupera tu contraseña</h1>
       <p className="mt-2 text-sm leading-relaxed text-secondary">
         {step === 'email' && 'Escribe el correo de tu cuenta y te enviaremos un código de seis dígitos.'}
-        {step === 'code' && 'Escribe el código recibido y elige tu nueva contraseña. El código dura 10 minutos.'}
+        {step === 'code' && 'Escribe el código recibido y elige tu nueva contraseña. El código dura 15 minutos.'}
         {step === 'done' && 'Tu contraseña fue actualizada. Ya puedes iniciar sesión.'}
       </p>
       {error && <p role="alert" className="mt-5 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}

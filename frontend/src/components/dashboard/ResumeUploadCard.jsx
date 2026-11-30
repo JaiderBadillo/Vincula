@@ -2,10 +2,12 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { graduateProfileService } from '../../services/graduateProfileService.js';
 import { useProfile } from '../../hooks/useProfile.js';
+import CvSuggestions from '../profile/CvSuggestions.jsx';
 
 export default function ResumeUploadCard() {
   const inputRef = useRef(null);
-  const { profile, updateProfile } = useProfile();
+  const { profile, updateProfile, loading, loadError } = useProfile();
+  const [uploaded, setUploaded] = useState(null);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -29,6 +31,7 @@ export default function ResumeUploadCard() {
       const result = await graduateProfileService.uploadCv(file);
       updateProfile((p) => ({ ...p, cvs: result.cvs }));
       setMessage(`Guardada en tu perfil: ${file.name}`);
+      setUploaded(file);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -96,6 +99,13 @@ export default function ResumeUploadCard() {
           </button>
         </div>
       </div>
+
+      {uploaded && (
+        <div className="relative z-10 mt-6">
+          {/* Sin el perfil del servidor, agregar sobrescribiría lo que ya tiene. */}
+          <CvSuggestions file={uploaded} profile={profile} updateProfile={updateProfile} disabled={loading || Boolean(loadError)} />
+        </div>
+      )}
 
       <div className="relative z-10 mt-7 flex flex-col gap-2 border-t border-white/15 pt-5 text-sm sm:flex-row sm:items-center sm:justify-between">
         <p className="text-white/50" id="resume-upload-help">

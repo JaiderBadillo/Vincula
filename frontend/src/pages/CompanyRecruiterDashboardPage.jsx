@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import CompanyPortalLayout from '../components/company/CompanyPortalLayout.jsx';
+import VacancyFunnel from '../components/company/VacancyFunnel.jsx';
 import CompanyPageHero from '../components/company/CompanyPageHero.jsx';
 import { companyPhotos } from '../data/companyImages.js';
 import { authService } from '../services/authService.js';
@@ -53,6 +54,7 @@ export default function CompanyRecruiterDashboardPage() {
             </ul>
           </section>
         )}
+        <VacancyFunnel />
       </main>
     </CompanyPortalLayout>
   );

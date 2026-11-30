@@ -4,6 +4,7 @@ import CompanyPortalLayout from '../components/company/CompanyPortalLayout.jsx';
 import CompanyPageHero from '../components/company/CompanyPageHero.jsx';
 import { companyPhotos } from '../data/companyImages.js';
 import { useCompanyActivity } from '../hooks/useCompanyActivity.js';
+import VacancyFunnel from '../components/company/VacancyFunnel.jsx';
 import {
   FunnelConversionCard,
   MonthlyRecruitmentChart,
@@ -175,6 +176,8 @@ export default function CompanyAdminActivityPage() {
               <RecruiterPerformanceTable recruiters={data.recruiters} />
             </>
           )}
+
+          <VacancyFunnel />
 
           {data && (
             <div className="rounded-2xl border border-sand-line bg-white p-5 shadow-2xs">

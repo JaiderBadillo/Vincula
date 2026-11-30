@@ -54,3 +54,19 @@ def extract_skills(text: str) -> dict:
     soft = [{"nombre": name, "evidencia": _evidence(text, terms)}
             for name, terms in SOFT_SKILLS.items() if any(contains_term(term, clean) for term in terms)]
     return {"tecnicas": technical, "blandas": soft}
+
+
+_LANGUAGES = {"ingles": "Inglés", "frances": "Francés", "portugues": "Portugués", "aleman": "Alemán", "italiano": "Italiano"}
+_LANGUAGE = re.compile(rf"\b({'|'.join(_LANGUAGES)})\b[^.;\n]{{0,20}}?\b(a1|a2|b1|b2|c1|c2|nativo)\b")
+_ADDRESS = re.compile(r"\S*(?:https?://|www\.|@|\.com\b|\.io/)\S*", re.I)  # un enlace o correo no es una habilidad
+_LINKS = {"linkedin": re.compile(r"linkedin\.com/in/[\w%-]+", re.I), "github": re.compile(r"github\.com/[\w-]+", re.I)}
+
+
+def extract_cv_data(text: str) -> dict:
+    """Competencias y datos que la hoja de vida dice de forma literal (RF-005). Solo idiomas con nivel escrito."""
+    languages = {}
+    for line in text.splitlines():
+        for name, level in _LANGUAGE.findall(normalize_text(line)):
+            languages.setdefault(_LANGUAGES[name], "Nativo" if level == "nativo" else level.upper())
+    links = {key: match.group(0) for key, pattern in _LINKS.items() if (match := pattern.search(text))}
+    return {**extract_skills(_ADDRESS.sub(" ", text)), "idiomas": [{"nombre": n, "nivel": v} for n, v in languages.items()], "enlaces": links}

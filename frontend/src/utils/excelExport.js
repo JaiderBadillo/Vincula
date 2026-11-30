@@ -1,5 +1,6 @@
 /**
- * Exportación a Excel con la identidad visual de Vincula.
+ * Exportación a Excel con la identidad visual de Vincula y, en los informes institucionales,
+ * el membrete de la institución (`letterhead: { name, lines, logo }`).
  *
  * Una especificación describe el libro: { filename, title, subtitle, sheets: [...] }.
  * Cada hoja: { name, title, subtitle?, notes?, kpis?, tables }.
@@ -31,7 +32,6 @@ export const FORMATS = {
 };
 const NUMERIC = new Set(['int', 'dec', 'pct', 'money']);
 const FONT = 'Calibri';
-const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 const solid = (argb) => ({ type: 'pattern', pattern: 'solid', fgColor: { argb } });
 const thin = (argb) => ({ style: 'thin', color: { argb } });
@@ -64,7 +64,7 @@ function cellValue(value, format) {
 
 function columnWidths(sheet, count) {
   return Array.from({ length: count }, (_, i) => {
-    let width = 10;
+    let width = sheet.kpis?.length ? 16 : 10; // una tarjeta de indicador no cabe en una columna angosta
     for (const table of sheet.tables || []) {
       const col = table.columns[i];
       if (!col) continue;
@@ -118,7 +118,7 @@ function addKpis(ws, kpis, count, start) {
         }
       });
     });
-    ws.getRow(row).height = 20;
+    ws.getRow(row).height = 30; // el rótulo puede ocupar dos líneas
     ws.getRow(row + 1).height = 34;
     row += 3;
   }
@@ -172,10 +172,10 @@ function addTable(ws, table, count, start) {
     table.columns.forEach((col, i) => {
       const raw = col.value ? col.value(data) : data[col.key];
       const cell = ws.getCell(row, i + 1);
-      const fmt = typeof col.format === 'function' ? col.format(raw, data) : col.format;
+      const fmt = typeof col.format === 'function' ? col.format(raw, data) : data._formats?.[col.key] ?? col.format;
       cell.value = cellValue(raw, fmt);
       if (fmt) cell.numFmt = FORMATS[fmt];
-      const tone = col.tone ? TONES[col.tone(raw, data)] : null;
+      const tone = TONES[col.tone ? col.tone(raw, data) : data._tones?.[col.key]] || null;
       cell.font = { name: FONT, size: 10, bold: Boolean(tone), color: { argb: tone ? tone.font : C.ink } };
       cell.fill = solid(tone ? tone.fill : (k % 2 ? C.zebra : C.white));
       cell.alignment = {
@@ -205,7 +205,33 @@ function addTable(ws, table, count, start) {
   return { next: row + 1, headerRow, columns: table.columns.length };
 }
 
-function addSheet(wb, spec, sheet, used) {
+// Membrete de la institución (RF-015): solo datos registrados; sin logo si no hay uno legible.
+function addLetterhead(ws, { name, lines = [] }, logo, count) {
+  let width = 0;
+  for (let c = 1; c <= count; c += 1) width += ws.getColumn(c).width;
+  let row = 1;
+  if (logo) {
+    ws.getRow(row).height = logo.height * 0.75 + 8; // de píxeles a puntos
+    ws.addImage(logo.id, { tl: { col: 0.1, row: 0.1 }, ext: { width: logo.width, height: logo.height } });
+    row += 1;
+  }
+  const texts = [[name, { name: FONT, size: 14, bold: true, color: { argb: C.ink } }, 22],
+    ...lines.map((line) => [line, { name: FONT, size: 9, color: { argb: C.muted } }, 15])];
+  for (const [text, font, height] of texts) {
+    ws.mergeCells(row, 1, row, count);
+    const cell = ws.getCell(row, 1);
+    cell.value = text;
+    cell.font = font;
+    cell.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
+    ws.getRow(row).height = height * Math.max(1, Math.ceil(text.length / width));
+    row += 1;
+  }
+  for (let c = 1; c <= count; c += 1) ws.getCell(row - 1, c).border = { bottom: { style: 'medium', color: { argb: C.green } } };
+  ws.getRow(row).height = 8;
+  return row; // filas que ocupa, con la de separación
+}
+
+function addSheet(wb, spec, sheet, used, logo) {
   const tables = sheet.tables || [];
   const count = Math.max(6, ...tables.map((t) => t.columns.length));
   const ws = wb.addWorksheet(safeSheetName(sheet.name, used), {
@@ -213,18 +239,21 @@ function addSheet(wb, spec, sheet, used) {
     views: [{ showGridLines: false }],
     pageSetup: { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true,
       margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.6, header: 0.3, footer: 0.3 } },
-    headerFooter: { oddFooter: '&L&8Vincula · Red de talento universitario&R&8Página &P de &N' },
+    headerFooter: { oddFooter: `&L&8${spec.letterhead
+      ? `${spec.letterhead.name.replace(/&/g, '&&')} · Generado con Vincula`
+      : 'Vincula · Red de talento universitario'}&R&8Página &P de &N` },
   });
   columnWidths(sheet, count).forEach((w, i) => { ws.getColumn(i + 1).width = w; });
 
+  const top = spec.letterhead ? addLetterhead(ws, spec.letterhead, logo, count) : 0;
   const generated = `Generado el ${formatLongDate(spec.date)}`;
-  band(ws, 1, count, { text: sheet.title || spec.title, fill: C.ink, height: 36,
+  band(ws, top + 1, count, { text: sheet.title || spec.title, fill: C.ink, height: 36,
     font: { name: FONT, size: 16, bold: true, color: { argb: C.white } }, indent: 1 });
-  band(ws, 2, count, { text: [sheet.subtitle || spec.subtitle, generated].filter(Boolean).join('  ·  '), fill: C.greenDark, height: 20,
+  band(ws, top + 2, count, { text: [sheet.subtitle || spec.subtitle, generated].filter(Boolean).join('  ·  '), fill: C.greenDark, height: 20,
     font: { name: FONT, size: 10, color: { argb: C.limeSoft } }, indent: 1 });
-  ws.getRow(3).height = 10;
+  ws.getRow(top + 3).height = 10;
 
-  let row = 4;
+  let row = top + 4;
   for (const note of sheet.notes || []) {
     ws.mergeCells(row, 1, row, count);
     const cell = ws.getCell(row, 1);
@@ -245,7 +274,8 @@ function addSheet(wb, spec, sheet, used) {
   // Una sola tabla y sin tarjetas: encabezado fijo y filtros, como en una hoja de datos.
   if (tables.length === 1 && !sheet.kpis?.length && tables[0].rows.length) {
     const { headerRow, columns } = placed[0];
-    ws.views = [{ state: 'frozen', ySplit: headerRow, showGridLines: false }];
+    // Con membrete no se fijan filas: ocuparían buena parte de la pantalla.
+    if (!spec.letterhead) ws.views = [{ state: 'frozen', ySplit: headerRow, showGridLines: false }];
     ws.autoFilter = { from: { row: headerRow, column: 1 }, to: { row: headerRow, column: columns } };
   }
 
@@ -263,22 +293,32 @@ export function buildWorkbook(spec, ExcelJS) {
   wb.title = spec.title;
   wb.created = spec.date || new Date();
   const used = new Set();
-  spec.sheets.forEach((sheet) => addSheet(wb, spec, sheet, used));
+  const image = spec.letterhead?.logo;
+  const logo = image?.base64 ? { ...image, id: wb.addImage({ base64: image.base64, extension: 'png' }) } : null;
+  spec.sheets.forEach((sheet) => addSheet(wb, spec, sheet, used, logo));
   return wb;
 }
 
-/** Genera el libro en el navegador y lo descarga. */
-export async function downloadWorkbook(spec) {
-  const module = await import('exceljs');
-  const ExcelJS = module.default || module;
-  const wb = buildWorkbook({ date: new Date(), ...spec }, ExcelJS);
-  const buffer = await wb.xlsx.writeBuffer();
-  const url = URL.createObjectURL(new Blob([buffer], { type: XLSX_MIME }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = spec.filename || exportFilename(spec.title);
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+/** El libro se arma en otro hilo y las funciones no viajan: aquí se resuelven las columnas calculadas. */
+export function plainSpec(spec) {
+  return { ...spec, sheets: spec.sheets.map((sheet) => ({ ...sheet, tables: (sheet.tables || []).map(plainTable) })) };
+}
+
+function plainTable(table) {
+  const columns = table.columns.map(({ value, tone, format, ...col }, i) => ({
+    ...col, key: `c${i}`, format: typeof format === 'function' ? undefined : format,
+  }));
+  const rows = table.rows.map((data) => {
+    const row = { _formats: {}, _tones: {} };
+    table.columns.forEach((col, i) => {
+      const raw = col.value ? col.value(data) : data[col.key];
+      row[`c${i}`] = raw;
+      if (typeof col.format === 'function') row._formats[`c${i}`] = col.format(raw, data);
+      if (col.tone) row._tones[`c${i}`] = col.tone(raw, data);
+    });
+    return row;
+  });
+  const totals = table.totals && Object.fromEntries(table.columns.flatMap((col, i) => (
+    table.totals[col.key] === undefined ? [] : [[`c${i}`, table.totals[col.key]]])));
+  return { ...table, columns, rows, totals };
 }

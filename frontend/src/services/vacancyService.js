@@ -28,6 +28,36 @@ class VacancyService {
   // 1. CATÁLOGO PÚBLICO DE VACANTES (EGRESADOS)
   // =========================================================================
 
+  // Favoritas privadas del egresado, guardadas en su cuenta (RF-031)
+  async getFavorites() {
+    const res = await fetch(`${API_BASE_URL}/egresados/favoritas`, { headers: this.getAuthHeaders() });
+    if (!res.ok) throw new Error('No se pudieron cargar tus vacantes guardadas.');
+    return res.json();
+  }
+
+  async setFavorite(vacancyId, saved) {
+    const res = await fetch(`${API_BASE_URL}/egresados/favoritas/${vacancyId}`, {
+      method: saved ? 'PUT' : 'DELETE',
+      headers: this.getAuthHeaders(),
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new Error(extractErrorMessage(body, 'No se pudo actualizar tus vacantes guardadas.'));
+    }
+  }
+
+  // RF-019: cuenta la apertura de la ficha. Si falla, no se interrumpe al egresado.
+  recordView(vacancyId) {
+    if (authService.getCurrentUser()?.rol !== 'egresado') return;
+    fetch(`${API_BASE_URL}/vacantes/${vacancyId}/visita`, { method: 'POST', headers: this.getAuthHeaders() }).catch(() => {});
+  }
+
+  async getVacancyFunnel() {
+    const res = await fetch(`${API_BASE_URL}/empresas/embudo-vacantes`, { headers: this.getAuthHeaders() });
+    if (!res.ok) throw new Error('No pudimos calcular las métricas de tus vacantes.');
+    return res.json();
+  }
+
   async getPublicVacancies(params = {}) {
     const query = new URLSearchParams();
     if (params.page) query.append('page', params.page);

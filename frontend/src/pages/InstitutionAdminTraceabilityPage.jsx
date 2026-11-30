@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import InstitutionPortalLayout from '../components/institution/InstitutionPortalLayout.jsx';
 import ExportExcelButton from '../components/common/ExportExcelButton.jsx';
-import { authService } from '../services/authService.js';
+import { institutionService } from '../services/institutionService.js';
 import { buildTraceabilityReport } from '../utils/exportReports.js';
 import InstitutionPageHero from '../components/institution/InstitutionPageHero.jsx';
 import PensumUploadModal from '../components/institution/PensumUploadModal.jsx';
@@ -233,7 +233,7 @@ export default function InstitutionAdminTraceabilityPage() {
               {report && !isLoading && !loadError && (
                 <ExportExcelButton
                   label="Exportar a Excel"
-                  buildSpec={() => buildTraceabilityReport({ report, outcomes, institutionName: authService.getCurrentUser()?.nombre })}
+                  buildSpec={async () => buildTraceabilityReport({ report, outcomes, institution: await institutionService.getProfile() })}
                 />
               )}
             </div>

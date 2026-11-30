@@ -3,6 +3,7 @@ Vincula API - Monolito Modular Híbrido Asíncrono
 FastAPI 2.0+ con Gating de Cuarentena (Opción 2) y 7 Dominios Modulares Desacoplados.
 """
 
+import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -20,6 +21,7 @@ from app.modules.graduates.router import router as graduates_router
 from app.modules.vacancies_ats.router import router as vacancies_router
 from app.modules.vacancies_ats.interview_response import router as interview_response_router
 from app.modules.convenios.router import router as convenios_router
+from app.modules.convenios.services import vigilar_vencimientos
 from app.modules.ai_engine.router import router as ai_engine_router
 from app.api.endpoints.traceability import router as legacy_traceability_router
 from app.modules.moderation.router import router as moderation_router
@@ -39,7 +41,11 @@ async def lifespan(_app):
     except Exception as exc:  # noqa: BLE001  (p. ej. antes de aplicar la migración)
         import logging
         logging.getLogger(__name__).warning("No se cargaron las cuentas suspendidas: tipo=%s", type(exc).__name__)
+    # Solo en producción: una API local apuntando a la base real no debe enviar correos por su cuenta.
+    watcher = asyncio.create_task(vigilar_vencimientos()) if settings.ENVIRONMENT == "production" else None
     yield
+    if watcher:
+        watcher.cancel()
 
 
 app = FastAPI(

@@ -130,6 +130,10 @@ _GRADUATE_EXTRAS = (
     ("Idioma", f"SELECT nombre_idioma, nivel_marco_europeo FROM idiomas_egresado WHERE id_egresado = {_GRADUATE}"),
     ("Competencia declarada", f"""SELECT t.nombre, c.nivel_dominio FROM competencias_egresado c
         JOIN taxonomia_competencias t ON t.id = c.id_competencia WHERE c.id_egresado = {_GRADUATE}"""),
+    ("Vacante favorita", f"""SELECT v.titulo AS vacante, f.creado_en AS guardada_en FROM vacantes_favoritas f
+        JOIN vacantes v ON v.id = f.id_vacante WHERE f.id_egresado = {_GRADUATE}"""),
+    ("Vacante visitada", f"""SELECT v.titulo AS vacante, s.veces, s.ultima_en AS ultima_visita FROM visitas_vacante s
+        JOIN vacantes v ON v.id = s.id_vacante WHERE s.id_egresado = {_GRADUATE}"""),
     ("Enlaces", f"SELECT url_linkedin, url_github, url_portafolio FROM enlaces_egresado WHERE id_egresado = {_GRADUATE}"),
     ("Entrevista", f"""SELECT v.titulo AS vacante, e.fecha_entrevista, e.franja_horaria, e.modalidad, e.estado
         FROM entrevistas_postulacion e JOIN postulaciones p ON p.id = e.id_postulacion

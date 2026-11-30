@@ -12,7 +12,7 @@ from sqlalchemy import select
 
 from app.core import audit
 from app.core.database import get_db
-from app.modules.iam import sessions
+from app.modules.iam import activation, sessions
 from app.core.dependencies import get_current_user
 from app.modules.iam.schemas import (
     LoginRequest,
@@ -38,6 +38,7 @@ router.include_router(password_reset_router)
 router.include_router(advisor_settings_router)
 router.include_router(account_settings_router)
 router.include_router(sessions.router)
+router.include_router(activation.router)
 
 
 @router.get("/estado-documental")
@@ -107,7 +108,10 @@ async def login(credentials: LoginRequest, request: Request, response: Response,
     Retorna JWT firmado que incluye rol, estado_validacion ('pendiente', 'aprobado', etc.) e id_entidad.
     Si la empresa o IES está en estado 'pendiente', puede loguearse para acceder a su panel de cuarentena.
     """
-    user = await IAMService.authenticate_user(db, credentials)
+    try:
+        user = await IAMService.authenticate_user(db, credentials)
+    except activation.PendingActivation as pending:
+        raise await activation.pending_response(db, pending.user) from None
     if not user:
         await audit.record(db, "inicio_sesion_fallido", metodo="contrasena")
         await db.commit()
@@ -148,6 +152,8 @@ async def login_google(payload: GoogleAuthRequest, request: Request, response: R
         if token.rol == "asesor_ies":
             await record_advisor_access(db, uuid.UUID(token.user_id), "google", request, tasks)
         return token
+    except activation.PendingActivation as pending:
+        raise await activation.pending_response(db, pending.user) from None
     except UserNotRegisteredError as e:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

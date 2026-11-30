@@ -91,7 +91,22 @@ const CRITICALITY_TONE = { alta: 'bad', media: 'warn', baja: 'info' };
 const CONFIDENCE = { sin_datos: 'Sin datos', baja: 'Baja', media: 'Media', alta: 'Alta' };
 const CATEGORY = { tecnica: 'Técnica', blanda: 'Blanda' };
 
-export function buildTraceabilityReport({ report, outcomes, institutionName }, { date = new Date() } = {}) {
+// Membrete con lo que la institución tiene registrado en su perfil; lo vacío se omite.
+function letterheadOf(institution) {
+  if (!institution?.name) return undefined;
+  const join = (...parts) => parts.filter(Boolean).join(' · ');
+  return {
+    name: institution.name,
+    logo: institution.logo || null,
+    lines: [
+      join(institution.nit && `NIT ${institution.nit}`, institution.sniesCode && `Código SNIES ${institution.sniesCode}`, institution.institutionType),
+      join(institution.address, [institution.city, institution.department].filter(Boolean).join(', '),
+        institution.phone, institution.contactEmail, institution.website),
+    ].filter(Boolean),
+  };
+}
+
+export function buildTraceabilityReport({ report, outcomes, institutionName, institution }, { date = new Date() } = {}) {
   const program = report.programa_nombre;
   const hasSample = Boolean(outcomes?.muestra_suficiente);
   const minimum = outcomes?.minimo_muestra ?? 10;
@@ -135,7 +150,7 @@ export function buildTraceabilityReport({ report, outcomes, institutionName }, {
   const asRows = (list) => list.map(([label, value, fmt]) => ({ label, value, fmt }));
   const sheets = [{
     name: 'Resumen',
-    title: `Vincula · Trazabilidad curricular · ${program}`,
+    title: `Trazabilidad curricular · ${program}`,
     subtitle: institutionName,
     notes: [
       'El índice de alineación mide cuánto respaldan las asignaturas del programa las competencias técnicas que piden las vacantes abiertas dirigidas a él. Las competencias blandas no entran al índice.',
@@ -156,7 +171,7 @@ export function buildTraceabilityReport({ report, outcomes, institutionName }, {
     const total = outcomes.embudo?.[0]?.postulaciones || 0;
     sheets.push({
       name: 'Embudo',
-      title: `Vincula · Embudo de selección · ${program}`,
+      title: `Embudo de selección · ${program}`,
       subtitle: institutionName,
       tables: [{
         title: 'Postulaciones que alcanzaron cada fase',
@@ -179,7 +194,7 @@ export function buildTraceabilityReport({ report, outcomes, institutionName }, {
 
   sheets.push({
     name: 'Demanda vs malla',
-    title: `Vincula · Demanda del mercado vs malla · ${program}`,
+    title: `Demanda del mercado vs malla · ${program}`,
     subtitle: institutionName,
     notes: ['Directa: la malla enseña la competencia. Afín: la malla enseña algo cercano. Brecha: la malla no la respalda.'],
     tables: [{
@@ -201,7 +216,7 @@ export function buildTraceabilityReport({ report, outcomes, institutionName }, {
 
   sheets.push({
     name: 'Áreas de formación',
-    title: `Vincula · Áreas de formación · ${program}`,
+    title: `Áreas de formación · ${program}`,
     subtitle: institutionName,
     tables: [{
       columns: [
@@ -218,7 +233,7 @@ export function buildTraceabilityReport({ report, outcomes, institutionName }, {
   })));
   sheets.push({
     name: 'Malla curricular',
-    title: `Vincula · Malla curricular · ${program}`,
+    title: `Malla curricular · ${program}`,
     subtitle: [institutionName, report.programa_previo_nombre ? `Incluye el ciclo previo: ${report.programa_previo_nombre}` : null].filter(Boolean).join(' · '),
     tables: [{
       columns: [
@@ -236,7 +251,7 @@ export function buildTraceabilityReport({ report, outcomes, institutionName }, {
     }],
   });
 
-  return { filename: exportFilename(`Trazabilidad_${program}`, date), title: `Trazabilidad curricular · ${program}`, subtitle: institutionName, date, sheets };
+  return { filename: exportFilename(`Trazabilidad_${program}`, date), title: `Trazabilidad curricular · ${program}`, subtitle: institutionName, date, sheets, letterhead: letterheadOf(institution) };
 }
 
 // ───────────────────────────────────────────────────────────── Empresa

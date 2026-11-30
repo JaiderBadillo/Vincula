@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { formatApplicationDate } from '../../utils/formatters.js';
+import CvSuggestions from './CvSuggestions.jsx';
 import DocumentViewerModal from '../common/DocumentViewerModal.jsx';
 import { graduateProfileService } from '../../services/graduateProfileService.js';
 
@@ -22,6 +23,7 @@ export default function CvManager({ profile, updateProfile, notify }) {
   const [dragging, setDragging] = useState(false);
   const [saving, setSaving] = useState(false);
   const [viewerDoc, setViewerDoc] = useState(null);
+  const [uploaded, setUploaded] = useState(null);
 
   const cvs = profile.cvs ?? [];
 
@@ -35,6 +37,7 @@ export default function CvManager({ profile, updateProfile, notify }) {
     try {
       const saved = await graduateProfileService.uploadCv(file);
       updateProfile((p) => ({ ...p, cvs: saved.cvs }));
+      setUploaded(file);
       notify('Hoja de vida guardada en tu cuenta.');
     } catch (error) { notify(error.message, 'error'); }
     finally { setSaving(false); }
@@ -111,6 +114,12 @@ export default function CvManager({ profile, updateProfile, notify }) {
             <p className="m-0 mt-1 text-xs text-body-muted">{cvs.length}/{MAX_CVS} versiones guardadas</p>
           </div>
           <input ref={fileInput} type="file" accept=".pdf,application/pdf" className="sr-only" onChange={onInputChange} aria-label="Seleccionar archivo de hoja de vida" />
+
+          {uploaded && (
+            <div className="mt-4">
+              <CvSuggestions file={uploaded} profile={profile} updateProfile={updateProfile} />
+            </div>
+          )}
 
           <ul className="m-0 mt-5 grid list-none gap-2.5 p-0">
             {cvs.length === 0 && (
