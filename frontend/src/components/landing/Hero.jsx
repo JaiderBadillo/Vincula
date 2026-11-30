@@ -1,9 +1,9 @@
 import ProfileForm from '../ProfileForm.jsx';
 
 const highlights = [
-  { icon: 'bx-shield-quarter', label: 'Diplomas validados con Sello Digital' },
+  { icon: 'bx-shield-quarter', label: 'Diplomas que tu institución puede validar' },
   { icon: 'bx-slider-alt', label: 'Afinidad calculada por competencias' },
-  { icon: 'bx-list-check', label: 'Seguimiento en cuatro fases reales' },
+  { icon: 'bx-list-check', label: 'Seguimiento de cada postulación' },
 ];
 
 export default function Hero() {
@@ -20,12 +20,12 @@ export default function Hero() {
             className="max-w-2xl font-display text-[clamp(2.35rem,4.6vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.025em] text-[#f3f6f7]"
             id="hero-title"
           >
-            Vinculación laboral verificada para{' '}
+            Vinculación laboral para{' '}
             <span className="text-[#b1cc74]">talento universitario</span>
           </h1>
 
           <p className="mt-6 max-w-[34rem] text-base font-normal leading-[1.6] text-[#96a6ad] sm:text-lg">
-            Universidades acreditadas certifican digitalmente cada diploma y empresas auditadas publican convocatorias con salario transparente y seguimiento claro.
+            Las empresas pasan una revisión antes de publicar, las instituciones validan los diplomas de sus egresados y tú ves en qué fase va cada postulación.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-3">

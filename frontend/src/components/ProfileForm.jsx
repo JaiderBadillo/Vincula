@@ -391,7 +391,7 @@ export default function ProfileForm() {
                 Registra tu empresa
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-body-muted">
-                Publica ofertas y conecta con graduados técnicos y profesionales verificados.
+                Publica ofertas y conecta con egresados técnicos y profesionales.
               </p>
             </div>
             <span
