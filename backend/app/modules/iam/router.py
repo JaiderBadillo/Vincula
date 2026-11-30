@@ -188,7 +188,7 @@ async def registro_egresado_form(
     carrera: str = Form(...),
     nivel_educativo: Optional[str] = Form(None),
     ano_graduacion: str = Form(...),
-    autoriza_datos: bool = Form(True),
+    autoriza_datos: bool = Form(False),
     diploma_pdf: UploadFile = File(...),
     db: AsyncSession = Depends(get_db)
 ):

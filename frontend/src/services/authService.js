@@ -455,7 +455,7 @@ class AuthService {
       formData.append('carrera', data.career?.trim() || '');
       formData.append('nivel_educativo', data.educationLevel);
         formData.append('ano_graduacion', String(data.graduationYear || ''));
-      formData.append('autoriza_datos', String(data.habeasData ?? true));
+      formData.append('autoriza_datos', String(data.habeasData ?? false));
       formData.append('diploma_pdf', diplomaFile);
 
       response = await fetch(`${API_BASE_URL}/auth/registro-egresado-form`, {
@@ -476,7 +476,7 @@ class AuthService {
         carrera: data.career?.trim() || '',
         nivel_educativo: data.educationLevel,
           ano_graduacion: String(data.graduationYear || ''),
-        autoriza_datos: data.habeasData ?? true,
+        autoriza_datos: data.habeasData ?? false,
       };
 
       response = await fetch(`${API_BASE_URL}/auth/registro-egresado`, {
