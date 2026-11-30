@@ -189,7 +189,7 @@ class CompanyService:
                         "El expediente ha sido archivado y no admite nuevas cargas de documentos."
                     ),
                     "accion_sugerida": (
-                        "Comunícate con la mesa de ayuda en soporte@vincula.com.co si requieres orientación sobre las causas del rechazo."
+                        "Si requieres orientación sobre las causas del rechazo, escribe al soporte por WhatsApp al +57 322 741 1231."
                     )
                 }
             }
