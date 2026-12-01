@@ -72,12 +72,25 @@ export default function ApplicationDetailModal({ application, interview, onClose
         <div className="relative border-b border-line-soft bg-gradient-to-r from-page via-white to-page px-6 py-5 sm:px-8">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <span
-                className={`grid size-14 shrink-0 place-items-center rounded-xl border font-display text-sm font-bold tracking-wide shadow-xs ${sectorColors.logoBg}`}
-                aria-hidden="true"
-              >
-                {application.companyLogo}
-              </span>
+              {application.companyLogo && /^(https?:|data:|blob:|\/api\/)/i.test(application.companyLogo) ? (
+                <span
+                  className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-white p-1.5 shadow-xs"
+                  aria-hidden="true"
+                >
+                  <img
+                    src={application.companyLogo}
+                    alt={application.companyName || 'Logo de empresa'}
+                    className="size-full object-contain"
+                  />
+                </span>
+              ) : (
+                <span
+                  className={`grid size-14 shrink-0 place-items-center rounded-xl border font-display text-sm font-bold tracking-wide shadow-xs ${sectorColors.logoBg}`}
+                  aria-hidden="true"
+                >
+                  {application.companyLogo || (application.companyName || 'EM').slice(0, 3).toUpperCase()}
+                </span>
+              )}
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide ${sectorColors.badge}`}>

@@ -3,6 +3,7 @@ Lógica del Módulo Egresados (Perfil, Habilidades y Trazabilidad de Postulacion
 Mapeado a PostgreSQL / Supabase bajo arquitectura Monolito Modular Híbrido Asíncrono.
 """
 
+import os
 import uuid
 from typing import Dict, Any, List, Optional
 from datetime import date, datetime, timedelta, timezone
@@ -175,6 +176,13 @@ class GraduateService:
             feedback = f"Motivo informado: {p.motivo_descarte}"
 
         app_code = f"POST-{(p.postulado_en or datetime.now(timezone.utc)).year}-{str(p.id)[:6].upper()}"
+        company_logo_url = public_image_url(emp.id, emp.url_logo, "logo") if emp else None
+        company_cover_url = public_image_url(emp.id, emp.url_portada, "portada") if emp else None
+        vacancy_cover_url = None
+        if vac and getattr(vac, "tiene_portada", False):
+            base = os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/")
+            version = int(vac.actualizado_en.timestamp()) if vac.actualizado_en else 1
+            vacancy_cover_url = f"{base}/api/v1/vacantes/{vac.id}/portada?v={version}"
 
         return GraduateApplicationResponse(
             id=str(p.id),
@@ -184,8 +192,10 @@ class GraduateService:
             companyName=emp.nombre_comercial or emp.razon_social if emp else "Empresa Confidencial",
             companyShort=emp.nombre_comercial if emp else "Empresa",
             companySlug=str(emp.id) if emp else None,
+            companyLogo=company_logo_url,
             companyLogoBg="bg-ink text-white",
-            companyCover=public_image_url(emp.id, emp.url_portada, "portada") if emp else None,
+            companyCover=vacancy_cover_url or company_cover_url,
+            vacancyCover=vacancy_cover_url,
             companySector=emp.sector_economico if emp else "Tecnología",
             partnershipType=None,
             location=f"{vac.sede.ciudad}, {vac.sede.departamento}" if (vac and vac.sede) else "Ubicación no especificada",
