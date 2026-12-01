@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { normalizeText } from '../../data/jobs.js';
 import { vacancyService } from '../../services/vacancyService.js';
 import { authService } from '../../services/authService.js';
+import { aiService } from '../../services/aiService.js';
 import { formatPublicPublishedDate, mapPublicVacancy } from '../../utils/publicVacancies.js';
 import { primaryButton, sectionTitle } from '../../utils/classes.js';
 import JobDetailDialog from '../JobDetailDialog.jsx';
@@ -41,7 +42,7 @@ function FeaturedVacancyCard({ job, onOpen }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="inline-flex items-center gap-2 text-sm font-semibold text-lime">
           <span className="size-2 rounded-full bg-lime" aria-hidden="true" />
-          Vacante activa
+          {job.match != null ? `${Math.round(job.match)}% de afinidad con tu perfil` : 'Vacante activa'}
         </span>
         {job.vacancyCode && (
           <span className="rounded-md border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-[0.65rem] font-bold uppercase tracking-wide text-white/80">
@@ -89,7 +90,10 @@ function SecondaryVacancyCard({ job, onOpen }) {
       <h3 className="mt-3 font-display text-lg font-semibold leading-snug tracking-tight text-ink">{job.title}</h3>
       <p className="mt-1.5 text-sm leading-6 text-body-muted">{job.company}</p>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line-soft pt-4 text-xs text-secondary">
-        <span>{job.mode}{job.experienceLabel && job.experienceLabel !== 'Sin definir' ? ` · ${job.experienceLabel}` : ''}</span>
+        <span>
+          {job.match != null && <strong className="font-semibold text-green-dark">{Math.round(job.match)}% afinidad · </strong>}
+          {job.mode}{job.experienceLabel && job.experienceLabel !== 'Sin definir' ? ` · ${job.experienceLabel}` : ''}
+        </span>
         <button
           className="inline-flex items-center gap-1 py-1 font-display text-sm font-semibold text-green hover:text-green-dark"
           type="button"
@@ -289,6 +293,19 @@ export default function JobBoardPreview({ variant = 'home' }) {
   const [selectedJob, setSelectedJob] = useState(null);
   const [selectedVacancyId, setSelectedVacancyId] = useState(null);
   const [showFullList, setShowFullList] = useState(false);
+  // Inicio del egresado: afinidad de cada vacante con su perfil (id -> %). null = sin calcular.
+  const [matches, setMatches] = useState(null);
+
+  useEffect(() => {
+    if (!dashboard) return undefined;
+    let active = true;
+    aiService.getRecommendedVacancies(50)
+      .then((res) => active && setMatches(new Map((res?.vacantes || []).map((v) => [String(v.id), v.match_score]))))
+      .catch(() => active && setMatches(null)); // sin afinidad: se quedan por fecha, sin inventar porcentajes
+    return () => {
+      active = false;
+    };
+  }, [dashboard]);
 
   useEffect(() => {
     let active = true;
@@ -316,7 +333,7 @@ export default function JobBoardPreview({ variant = 'home' }) {
   const visibleJobs = useMemo(() => {
     const normalizedKeyword = normalizeText(keyword);
     const normalizedLocation = normalizeText(location);
-    return vacancies.filter((job) => {
+    const filtered = vacancies.filter((job) => {
       const sectorMatches = sector === 'all' || job.sector === sector;
       const searchIndex = normalizeText(
         `${job.title} ${job.company} ${job.category} ${job.location} ${job.mode} ${job.description} ${job.skills.join(' ')} ${job.targetPrograms.join(' ')}`
@@ -326,7 +343,12 @@ export default function JobBoardPreview({ variant = 'home' }) {
       const locationMatches = !normalizedLocation || locationIndex.includes(normalizedLocation);
       return sectorMatches && keywordMatches && locationMatches;
     });
-  }, [vacancies, keyword, location, sector]);
+    if (!matches) return filtered;
+    // Primero lo más afín al perfil; empate o sin puntaje: se respeta el orden por fecha
+    return filtered
+      .map((job) => ({ ...job, match: matches.get(String(job.id)) ?? null }))
+      .sort((a, b) => (b.match ?? -1) - (a.match ?? -1));
+  }, [vacancies, keyword, location, sector, matches]);
 
   const featuredJob = visibleJobs[0] ?? null;
   const secondaryJobs = visibleJobs.slice(1, 3);
@@ -359,13 +381,15 @@ export default function JobBoardPreview({ variant = 'home' }) {
           <div className="max-w-2xl">
             {!explore && (
               <h2 className={sectionTitle} id="opportunities-title">
-                {dashboard ? 'Vacantes abiertas para explorar' : 'Encuentra un próximo paso que conecte contigo.'}
+                {dashboard ? (matches ? 'Vacantes según tu perfil' : 'Vacantes abiertas para explorar') : 'Encuentra un próximo paso que conecte contigo.'}
               </h2>
             )}
             {!explore && (
               <p className="mt-4 max-w-xl text-base leading-7 text-body-muted">
                 {dashboard
-                  ? 'Encuentra oportunidades del sector público y privado, y busca el siguiente paso para tu trayectoria.'
+                  ? (matches
+                    ? 'Ordenadas por afinidad con tu carrera, tus habilidades y tu experiencia.'
+                    : 'Encuentra oportunidades del sector público y privado, y busca el siguiente paso para tu trayectoria.')
                   : 'Explora opciones del sector público y privado publicadas por empresas verificadas en la plataforma.'}
               </p>
             )}
