@@ -221,8 +221,8 @@ class EntrevistaPostulacion(Base):
     reclutador = relationship("app.modules.companies.models.ReclutadorEmpresa", lazy="selectin")
 
 
-# RF-031: favoritas privadas del egresado (database/migrations/20261129_vacantes_favoritas.sql).
+# RF-031: favoritas privadas del egresado (tabla vacantes_favoritas en database/schema_vincula_completo.sql).
 favorites = table("vacantes_favoritas", column("id_egresado"), column("id_vacante"), column("creado_en"))
 
-# RF-019: visitas por egresado (database/migrations/20261129_visitas_vacante.sql). La empresa solo recibe totales.
+# RF-019: visitas por egresado (tabla visitas_vacante). La empresa solo recibe totales.
 views = table("visitas_vacante", column("id_vacante"), column("id_egresado"), column("veces"), column("ultima_en"))

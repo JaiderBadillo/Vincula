@@ -3,7 +3,14 @@
 -- ESQUEMA RELACIONAL DEFINITIVO (POSTGRESQL 15+)
 
 -- Normalización: Tercera Forma Normal (3NF) con Soporte de Vectores Semánticos
+--
+-- ARCHIVO ÚNICO: crea la base completa desde cero (tablas, índices, disparadores y permisos).
+-- Reúne los antiguos scripts de database/ y database/migrations/. La base desplegada ya los tiene aplicados.
+-- Cuando cambie el modelo: se edita este archivo y, en la base existente, se aplica solo la diferencia (ALTER).
+-- Comprobar que coinciden: python backend/scripts/schema_tools.py check
 -- ============================================================================
+
+BEGIN;
 
 -- Habilitar extensiones requeridas para UUIDs y Búsqueda Vectorial por IA
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
@@ -175,6 +182,7 @@ CREATE TABLE instituciones (
 
 CREATE INDEX idx_instituciones_snies ON instituciones(codigo_snies);
 CREATE INDEX idx_instituciones_estado ON instituciones(estado);
+CREATE INDEX ix_instituciones_estado_ciudad ON instituciones (estado, ciudad);
 
 CREATE TRIGGER trg_instituciones_actualizado
 BEFORE UPDATE ON instituciones
@@ -248,6 +256,13 @@ CREATE TABLE programas_academicos (
 
 CREATE INDEX idx_programas_facultad ON programas_academicos(id_facultad);
 CREATE INDEX idx_programas_snies ON programas_academicos(codigo_snies);
+
+-- Un programa puede ofrecerse en varias sedes; programas_academicos.id_sede queda como la primera.
+CREATE TABLE programa_sedes (
+    id_programa UUID NOT NULL REFERENCES programas_academicos(id) ON DELETE CASCADE,
+    id_sede UUID NOT NULL REFERENCES sedes_institucion(id) ON DELETE RESTRICT,
+    PRIMARY KEY (id_programa, id_sede)
+);
 
 CREATE TABLE pensums_programa (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -347,6 +362,7 @@ CREATE TABLE empresas (
 
 CREATE INDEX idx_empresas_nit ON empresas(nit);
 CREATE INDEX idx_empresas_estado ON empresas(estado);
+CREATE INDEX ix_empresas_estado_ciudad ON empresas (estado, ciudad); -- búsqueda de contrapartes de convenio
 
 CREATE TRIGGER trg_empresas_actualizado
 BEFORE UPDATE ON empresas
@@ -450,7 +466,12 @@ CREATE TABLE solicitudes_convenio_ies (
     revisado_en TIMESTAMPTZ,
     iniciada_por VARCHAR(10) DEFAULT 'empresa' NOT NULL CHECK (iniciada_por IN ('empresa', 'ies')), -- quien propone; responde la otra parte
     mensaje TEXT,
-    id_convenio UUID REFERENCES convenios_interinstitucionales(id) ON DELETE SET NULL -- convenio creado al aceptar
+    id_convenio UUID REFERENCES convenios_interinstitucionales(id) ON DELETE SET NULL, -- convenio creado al aceptar
+    modalidad_trabajo VARCHAR(20),       -- 'presencial', 'hibrido', 'remoto'
+    remuneracion VARCHAR(30),            -- 'a_convenir', 'remunerada', 'con_auxilio', 'sin_remuneracion'
+    compromisos TEXT[] NOT NULL DEFAULT '{}',
+    responsable_nombre VARCHAR(150),
+    responsable_contacto VARCHAR(200)
 );
 
 -- Una sola propuesta abierta por pareja empresa-IES
@@ -624,6 +645,7 @@ CREATE INDEX idx_vacantes_sede ON vacantes(id_sede);
 CREATE INDEX idx_vacantes_reclutador ON vacantes(id_reclutador_responsable);
 CREATE INDEX idx_vacantes_estado ON vacantes(estado);
 CREATE INDEX idx_vacantes_modalidad ON vacantes(modalidad);
+CREATE INDEX ix_vacantes_convenio ON vacantes (id_convenio) WHERE id_convenio IS NOT NULL;
 
 CREATE TRIGGER trg_vacantes_actualizado
 BEFORE UPDATE ON vacantes
@@ -826,6 +848,160 @@ CREATE TABLE acciones_moderacion (
 
 CREATE INDEX ix_acciones_moderacion_entidad ON acciones_moderacion(tipo_entidad, id_entidad, creado_en DESC);
 CREATE INDEX ix_acciones_moderacion_fecha ON acciones_moderacion(creado_en DESC);
+
+-- ============================================================================
+-- SECCIÓN 10: NOTIFICACIONES DENTRO DE LA PLATAFORMA
+-- ============================================================================
+
+CREATE TABLE notificaciones (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    id_usuario UUID NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    tipo VARCHAR(40) NOT NULL,
+    titulo VARCHAR(160) NOT NULL,
+    mensaje TEXT NOT NULL,
+    enlace VARCHAR(255),              -- ruta del frontend a la que lleva el aviso
+    leida_en TIMESTAMPTZ,
+    creada_en TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX ix_notificaciones_usuario_fecha ON notificaciones (id_usuario, creada_en DESC);
+CREATE INDEX ix_notificaciones_no_leidas ON notificaciones (id_usuario) WHERE leida_en IS NULL;
+
+-- ============================================================================
+-- SECCIÓN 11: AUDITORÍA, SESIONES, TRÁMITES DEL TITULAR Y VECTORES (RNF-006, RF-002, RF-035, RF-011)
+-- ============================================================================
+
+-- Auditoría: solo inserción. Sin claves foráneas, para no alterar el historial al disociar una cuenta.
+CREATE TABLE registro_auditoria (
+    id BIGSERIAL PRIMARY KEY,
+    ocurrido_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    evento VARCHAR(60) NOT NULL,
+    id_usuario UUID,                 -- seudónimo; deja de identificar al titular cuando la cuenta se disocia
+    ip_origen VARCHAR(45),
+    registro JSONB NOT NULL          -- {"fecha": ISO 8601 UTC, "usuario", "ip", "evento", ...}
+);
+CREATE INDEX ix_registro_auditoria_fecha ON registro_auditoria (ocurrido_en DESC);
+CREATE INDEX ix_registro_auditoria_usuario ON registro_auditoria (id_usuario, ocurrido_en DESC);
+
+CREATE OR REPLACE FUNCTION impedir_cambios_auditoria() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    RAISE EXCEPTION 'registro_auditoria es de solo inserción';
+END $$;
+CREATE TRIGGER trg_auditoria_inmutable BEFORE UPDATE OR DELETE ON registro_auditoria
+    FOR EACH ROW EXECUTE FUNCTION impedir_cambios_auditoria();
+CREATE TRIGGER trg_auditoria_sin_truncate BEFORE TRUNCATE ON registro_auditoria
+    FOR EACH STATEMENT EXECUTE FUNCTION impedir_cambios_auditoria();
+
+-- Tokens de refresco rotativos. Solo se guarda el SHA-256 del token.
+CREATE TABLE sesiones_refresco (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    id_usuario UUID NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    familia UUID NOT NULL,           -- una por inicio de sesión; la rotación conserva la familia
+    token_hash CHAR(64) NOT NULL UNIQUE,
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    expira_en TIMESTAMPTZ NOT NULL,
+    usado_en TIMESTAMPTZ,
+    revocado_en TIMESTAMPTZ
+);
+CREATE INDEX ix_sesiones_refresco_familia ON sesiones_refresco (familia);
+CREATE INDEX ix_sesiones_refresco_usuario ON sesiones_refresco (id_usuario);
+
+-- Trámites del titular (descarga y supresión). Sin datos personales ni FK: es la constancia que se conserva.
+CREATE TABLE solicitudes_titular (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    id_usuario UUID NOT NULL,
+    rol VARCHAR(30) NOT NULL,
+    tipo VARCHAR(20) NOT NULL CHECK (tipo IN ('exportacion', 'supresion')),
+    solicitado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    autenticacion VARCHAR(30) NOT NULL,       -- cómo se verificó al titular
+    decision VARCHAR(30),                     -- 'aprobada' | 'rechazada'
+    justificacion TEXT,
+    ejecutado_en TIMESTAMPTZ,
+    cerrado_en TIMESTAMPTZ,                   -- queda vacío mientras haya archivos por borrar
+    detalle JSONB NOT NULL DEFAULT '{}'::jsonb
+);
+CREATE INDEX ix_solicitudes_titular_abiertas ON solicitudes_titular (solicitado_en) WHERE cerrado_en IS NULL;
+
+-- Vectores semánticos con modelo, versión y huella del texto de origen.
+CREATE TABLE vectores_ia (
+    tipo VARCHAR(10) NOT NULL CHECK (tipo IN ('egresado', 'vacante')),
+    id_entidad UUID NOT NULL,
+    version VARCHAR(100) NOT NULL,           -- modelo/dimensión/versión del texto
+    hash_texto CHAR(64) NOT NULL,            -- si los datos cambian, se recalcula antes de usarlo
+    vector REAL[] NOT NULL,
+    actualizado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (tipo, id_entidad)
+);
+
+-- ============================================================================
+-- SECCIÓN 12: VACANTES FAVORITAS Y VISITAS (RF-031, RF-019)
+-- ============================================================================
+
+CREATE TABLE vacantes_favoritas (
+    id_egresado UUID NOT NULL REFERENCES egresados(id) ON DELETE CASCADE,
+    id_vacante UUID NOT NULL REFERENCES vacantes(id) ON DELETE CASCADE,
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (id_egresado, id_vacante)
+);
+
+-- La empresa solo ve totales, nunca quién vio la vacante.
+CREATE TABLE visitas_vacante (
+    id_vacante UUID NOT NULL REFERENCES vacantes(id) ON DELETE CASCADE,
+    id_egresado UUID NOT NULL REFERENCES egresados(id) ON DELETE CASCADE,
+    veces INTEGER NOT NULL DEFAULT 1,
+    primera_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    ultima_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (id_vacante, id_egresado)
+);
+
+-- ============================================================================
+-- SECCIÓN 13: PERMISOS
+-- ============================================================================
+
+-- Tablas que solo usa la API: sin acceso directo desde las claves públicas de Supabase.
+ALTER TABLE codigos_recuperacion ENABLE ROW LEVEL SECURITY;
+ALTER TABLE accesos_asesor_ies ENABLE ROW LEVEL SECURITY;
+ALTER TABLE programa_sedes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE vacantes_favoritas ENABLE ROW LEVEL SECURITY;
+ALTER TABLE visitas_vacante ENABLE ROW LEVEL SECURITY;
+
+-- Identidad de la aplicación: lee y escribe todo, pero la auditoría solo la lee y agrega.
+-- La contraseña NO va en el repositorio: ALTER ROLE vincula_app WITH PASSWORD '...'; (a mano)
+-- y luego DATABASE_URL del servidor debe usar este rol en vez del propietario.
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'vincula_app') THEN
+        CREATE ROLE vincula_app LOGIN;
+    END IF;
+END $$;
+GRANT USAGE ON SCHEMA public TO vincula_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO vincula_app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO vincula_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO vincula_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO vincula_app;
+REVOKE ALL ON registro_auditoria FROM PUBLIC, vincula_app;
+GRANT SELECT, INSERT ON registro_auditoria TO vincula_app;
+
+-- Solo en Supabase (los roles anon y authenticated no existen en un PostgreSQL local).
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+        REVOKE ALL ON codigos_recuperacion, registro_auditoria, sesiones_refresco, solicitudes_titular, vectores_ia,
+                      vacantes_favoritas, visitas_vacante FROM anon, authenticated;
+    END IF;
+END $$;
+
+-- Tablas con seguridad por filas: el propietario las usa sin políticas, vincula_app con esta.
+DO $$
+DECLARE t record;
+BEGIN
+    FOR t IN SELECT relname FROM pg_class
+             WHERE relrowsecurity AND relkind = 'r' AND relnamespace = 'public'::regnamespace LOOP
+        EXECUTE format('DROP POLICY IF EXISTS vincula_app_total ON public.%I', t.relname);
+        EXECUTE format('CREATE POLICY vincula_app_total ON public.%I FOR ALL TO vincula_app USING (true) WITH CHECK (true)', t.relname);
+    END LOOP;
+END $$;
+
+COMMIT;
 
 -- ============================================================================
 -- FIN DEL ESQUEMA DDL - PLATAFORMA VINCULA
