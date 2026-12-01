@@ -203,5 +203,86 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(error.exception.status_code, 504)
 
 
+class ProfileCvChatTests(unittest.TestCase):
+    def setUp(self):
+        self.app = FastAPI()
+        self.app.include_router(chat.router)
+        self.client = TestClient(self.app)
+
+    def test_profile_cv_endpoint_reads_owned_pdf(self):
+        import uuid
+        from types import SimpleNamespace
+        from unittest.mock import AsyncMock
+
+        user_id = uuid.uuid4()
+        grad_id = uuid.uuid4()
+        cv_id = uuid.uuid4()
+
+        fake_grad = SimpleNamespace(id=grad_id, id_usuario=user_id)
+        fake_cv = SimpleNamespace(
+            id=cv_id,
+            id_egresado=grad_id,
+            nombre_archivo="HV_Angie_Camargo.pdf",
+            url_archivo="https://demo.supabase.co/storage/v1/object/public/vincula-hojas-de-vida/hojas-de-vida/g1/cv.pdf",
+        )
+
+        results = iter([
+            SimpleNamespace(scalar_one_or_none=lambda: fake_grad),
+            SimpleNamespace(scalar_one_or_none=lambda: fake_cv),
+        ])
+
+        class FakeSession:
+            async def execute(self, _stmt):
+                return next(results)
+
+        async def fake_db():
+            yield FakeSession()
+
+        self.app.dependency_overrides[get_current_user] = lambda: {"rol": "egresado", "sub": str(user_id)}
+        self.app.dependency_overrides[chat.get_db] = fake_db
+
+        sample_pdf = pdf_bytes("Ingeniera de Sistemas con experiencia en React, FastAPI y PostgreSQL en proyectos reales.")
+        with patch.object(chat.SupabaseStorageService, "download_document", new=AsyncMock(return_value=sample_pdf)) as dl:
+            res = self.client.post(f"/chat/documento/perfil/{cv_id}")
+
+        self.assertEqual(res.status_code, 200)
+        body = res.json()
+        self.assertEqual(body["id"], str(cv_id))
+        self.assertEqual(body["name"], "HV_Angie_Camargo.pdf")
+        self.assertIn("FastAPI", body["text"])
+        dl.assert_awaited_once_with(
+            "vincula-hojas-de-vida",
+            "hojas-de-vida/g1/cv.pdf",
+            max_bytes=chat.MAX_PDF_BYTES,
+        )
+
+    def test_profile_cv_endpoint_returns_404_when_not_found_or_not_owned(self):
+        import uuid
+        from types import SimpleNamespace
+
+        user_id = uuid.uuid4()
+        grad_id = uuid.uuid4()
+        cv_id = uuid.uuid4()
+        fake_grad = SimpleNamespace(id=grad_id, id_usuario=user_id)
+
+        results = iter([
+            SimpleNamespace(scalar_one_or_none=lambda: fake_grad),
+            SimpleNamespace(scalar_one_or_none=lambda: None),
+        ])
+
+        class FakeSession:
+            async def execute(self, _stmt):
+                return next(results)
+
+        async def fake_db():
+            yield FakeSession()
+
+        self.app.dependency_overrides[get_current_user] = lambda: {"rol": "egresado", "sub": str(user_id)}
+        self.app.dependency_overrides[chat.get_db] = fake_db
+
+        res = self.client.post(f"/chat/documento/perfil/{cv_id}")
+        self.assertEqual(res.status_code, 404)
+
+
 if __name__ == "__main__":
     unittest.main()

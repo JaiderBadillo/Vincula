@@ -5,19 +5,26 @@ from io import BytesIO
 import logging
 import re
 from typing import Literal
+import uuid
 
 import httpx
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from pypdf import PdfReader
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.concurrency import run_in_threadpool
 
 from app.core import database
 from app.core.circuit import CircuitBreaker
 from app.core.config import settings
+from app.core.database import get_db
 from app.core.dependencies import get_current_user, require_role
 from app.core.skill_extraction import extract_cv_data
+from app.integrations.supabase_storage import SupabaseStorageService
 from app.modules.ai_engine.career_retrieval import retrieve, retrieve_vacancies
+from app.modules.graduates.models import ArchivoHojaVida, Egresado
+from app.modules.iam.suppression import storage_object
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/chat", dependencies=[Depends(require_role(["egresado"]))])
@@ -199,6 +206,54 @@ async def _uploaded_cv_text(file: UploadFile) -> str:
 @router.post("/documento")
 async def read_cv(file: UploadFile = File(...)):
     return {"text": await _uploaded_cv_text(file)}
+
+
+@router.post("/documento/perfil/{cv_id}")
+async def read_profile_cv(
+    cv_id: uuid.UUID,
+    current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Lee una hoja de vida ya guardada en el perfil del egresado autenticado para usarla en el chat."""
+    raw_uid = current_user.get("sub") or current_user.get("user_id") or current_user.get("id")
+    try:
+        user_uuid = uuid.UUID(str(raw_uid))
+    except (ValueError, TypeError):
+        raise HTTPException(401, "No pudimos identificar tu cuenta.") from None
+
+    graduate = (
+        await db.execute(select(Egresado).where(Egresado.id_usuario == user_uuid))
+    ).scalar_one_or_none()
+    if not graduate:
+        raise HTTPException(404, "Perfil de egresado no encontrado.")
+
+    cv = (
+        await db.execute(
+            select(ArchivoHojaVida).where(
+                ArchivoHojaVida.id == cv_id,
+                ArchivoHojaVida.id_egresado == graduate.id,
+            )
+        )
+    ).scalar_one_or_none()
+    if not cv:
+        raise HTTPException(404, "No encontramos esa hoja de vida en tu perfil.")
+
+    stored = storage_object(cv.url_archivo)
+    if not stored:
+        raise HTTPException(400, "La ubicación del archivo en tu perfil no es válida.")
+
+    try:
+        data = await SupabaseStorageService.download_document(
+            stored[0], stored[1], max_bytes=MAX_PDF_BYTES
+        )
+    except ValueError:
+        raise HTTPException(413, "El PDF supera el límite de 5 MB.") from None
+    except (RuntimeError, httpx.HTTPError) as exc:
+        logger.warning("No se pudo descargar CV del perfil (%s): %s", cv_id, type(exc).__name__)
+        raise HTTPException(502, "No pudimos leer esa hoja de vida desde el almacenamiento. Intenta nuevamente.") from None
+
+    text = await run_in_threadpool(extract_cv_text, data)
+    return {"id": str(cv.id), "name": cv.nombre_archivo, "text": text}
 
 
 @router.post("/documento/analisis")

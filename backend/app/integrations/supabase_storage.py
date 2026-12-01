@@ -95,6 +95,35 @@ class SupabaseStorageService:
         }
 
     @staticmethod
+    async def download_document(
+        bucket_name: str,
+        file_path: str,
+        max_bytes: Optional[int] = None,
+    ) -> bytes:
+        """
+        Descarga los bytes de un objeto almacenado en Supabase Storage (incluidos buckets privados)
+        utilizando la clave de servicio del servidor.
+        """
+        if not settings.SUPABASE_URL or not settings.SUPABASE_SERVICE_ROLE_KEY:
+            raise RuntimeError("Supabase Storage no está configurado; no se puede descargar el documento.")
+
+        clean_path = file_path.lstrip("/")
+        url = f"{settings.SUPABASE_URL}/storage/v1/object/{bucket_name}/{clean_path}"
+        headers = {
+            "Authorization": f"Bearer {settings.SUPABASE_SERVICE_ROLE_KEY}",
+            "apikey": settings.SUPABASE_SERVICE_ROLE_KEY,
+        }
+
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            res = await client.get(url, headers=headers)
+            if res.status_code != 200:
+                raise RuntimeError(f"No se pudo descargar el documento desde Storage ({res.status_code}).")
+            data = res.content
+            if max_bytes is not None and len(data) > max_bytes:
+                raise ValueError("El archivo supera el tamaño máximo permitido.")
+            return data
+
+    @staticmethod
     async def list_documents(bucket_name: str, folder: str) -> Optional[list]:
         """Rutas de todos los objetos bajo una carpeta (incluye subcarpetas). None si no se pudo consultar."""
         if not settings.SUPABASE_URL or not settings.SUPABASE_SERVICE_ROLE_KEY:

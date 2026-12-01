@@ -29,4 +29,7 @@ export const graduateChatService = {
     form.append('file', file);
     return request('/documento', form, signal);
   },
+  readProfileDocument(cvId, signal) {
+    return request(`/documento/perfil/${encodeURIComponent(cvId)}`, {}, signal);
+  },
 };
