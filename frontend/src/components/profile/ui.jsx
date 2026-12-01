@@ -1,4 +1,5 @@
 import { useEffect, useId } from 'react';
+import { createPortal } from 'react-dom';
 
 const toneMap = {
   green: 'bg-green/10 text-green-dark',
@@ -108,12 +109,19 @@ export function Modal({ title, subtitle, onClose, children, footer, size = 'max-
     };
   }, [onClose]);
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby={titleId}>
+  const modalNode = (
+    <div
+      className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+    >
       <div className="fixed inset-0 bg-ink/65 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
-      <div className={`profile-modal relative flex max-h-[92vh] w-full ${size} flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-hero`}>
-        <div className="flex items-start justify-between gap-4 border-b border-line-soft px-6 py-5">
-          <div>
+      <div
+        className={`profile-modal relative z-10 flex max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] w-full ${size} flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-hero`}
+      >
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line-soft px-5 py-4 sm:px-6 sm:py-5">
+          <div className="min-w-0">
             <h2 id={titleId} className="m-0 font-display text-lg font-bold text-ink">{title}</h2>
             {subtitle && <p className="m-0 mt-1 text-xs text-body-muted">{subtitle}</p>}
           </div>
@@ -126,11 +134,20 @@ export function Modal({ title, subtitle, onClose, children, footer, size = 'max-
             <i className="bx bx-x text-2xl" aria-hidden="true" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
-        {footer && <div className="flex justify-end gap-2 border-t border-line-soft bg-page px-6 py-4">{footer}</div>}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6 sm:py-5">
+          {children}
+        </div>
+        {footer && (
+          <div className="flex shrink-0 justify-end gap-2 border-t border-line-soft bg-page px-5 py-3.5 sm:px-6 sm:py-4">
+            {footer}
+          </div>
+        )}
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') return modalNode;
+  return createPortal(modalNode, document.body);
 }
 
 export const inputClass =

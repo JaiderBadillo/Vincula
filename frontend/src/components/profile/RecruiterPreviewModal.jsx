@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { getInitials } from '../../hooks/useProfile.js';
 import { skillLevels } from '../../data/profile.js';
 import { formatApplicationDate } from '../../utils/formatters.js';
@@ -43,9 +44,9 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
     profile.openToWork &&
     (profile.openToWorkVisibility === 'all' || profile.openToWorkVisibility === 'recruiters');
 
-  return (
+  const modalNode = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6"
+      className="fixed inset-0 z-[80] flex items-center justify-center p-2 sm:p-4 md:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="recruiter-preview-title"
@@ -58,7 +59,7 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
       />
 
       {/* Main Preview Container */}
-      <div className="relative flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/20 bg-page shadow-hero">
+      <div className="relative z-10 flex max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/20 bg-page shadow-hero">
         
         {/* ─── Top Control Header (Perspective Bar) ─── */}
         <div className="relative z-10 border-b border-line bg-ink px-5 py-3.5 text-white sm:px-6">
@@ -602,4 +603,7 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') return modalNode;
+  return createPortal(modalNode, document.body);
 }
