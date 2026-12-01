@@ -21,6 +21,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, update, delete, func, desc, or_, and_, text
 
 from app.core.config import settings
+from app.modules.companies.media import public_image_url
 from app.modules.companies.models import Empresa, SedeEmpresa, ReclutadorEmpresa
 from app.modules.institutions.models import ProgramaAcademico
 from app.core.skills_taxonomy import normalize_text
@@ -99,7 +100,7 @@ class VacancyATSService:
             nombre_comercial=emp.nombre_comercial if emp else "Empresa Confidencial",
             sector_economico=emp.sector_economico if emp else "General",
             ciudad=emp.ciudad if emp else "Colombia",
-            url_logo=emp.url_logo if emp else None,
+            url_logo=public_image_url(emp.id, emp.url_logo, "logo") if emp else None,
             empresa_verificada=(emp.estado == "aprobado") if emp else False
         )
 

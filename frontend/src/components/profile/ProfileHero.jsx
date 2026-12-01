@@ -85,14 +85,26 @@ export default function ProfileHero({
         <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/25 to-transparent" aria-hidden="true" />
         <div className="hero-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
 
+        <div className="absolute right-4 top-4 flex flex-wrap justify-end gap-2 sm:right-6 sm:top-5">
+        {profile.cover && (
+          <button
+            type="button"
+            onClick={() => { updateProfile((p) => ({ ...p, cover: null })); notify('Se restableció la portada por defecto.'); }}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-ink/60 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-md transition-all hover:bg-white hover:text-ink cursor-pointer"
+          >
+            <i className="bx bx-reset text-base" aria-hidden="true" />
+            Quitar portada
+          </button>
+        )}
         <button
           type="button"
           onClick={() => coverInput.current?.click()}
-          className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-ink/60 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-md transition-all hover:bg-white hover:text-ink sm:right-6 sm:top-5 cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-ink/60 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-md transition-all hover:bg-white hover:text-ink cursor-pointer"
         >
           <i className="bx bx-image-add text-base" aria-hidden="true" />
           Cambiar portada
         </button>
+        </div>
         <input ref={coverInput} type="file" accept="image/*" className="sr-only" onChange={(e) => handleImage(e, 'cover', 1400)} aria-label="Subir imagen de portada" />
       </div>
 

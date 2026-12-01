@@ -12,6 +12,7 @@ from sqlalchemy import select, delete
 from sqlalchemy.orm import selectinload
 
 from app.modules.graduates.models import Egresado, AcademicoEgresado, ArchivoHojaVida
+from app.modules.companies.media import public_image_url
 from app.modules.institutions.models import ProgramaAcademico
 from app.integrations.supabase_storage import SupabaseStorageService
 from app.modules.vacancies_ats.models import (
@@ -184,7 +185,7 @@ class GraduateService:
             companyShort=emp.nombre_comercial if emp else "Empresa",
             companySlug=str(emp.id) if emp else None,
             companyLogoBg="bg-ink text-white",
-            companyCover=emp.url_portada if emp else None,
+            companyCover=public_image_url(emp.id, emp.url_portada, "portada") if emp else None,
             companySector=emp.sector_economico if emp else "Tecnología",
             partnershipType=None,
             location=f"{vac.sede.ciudad}, {vac.sede.departamento}" if (vac and vac.sede) else "Ubicación no especificada",

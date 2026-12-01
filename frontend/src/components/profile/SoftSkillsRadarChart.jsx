@@ -96,7 +96,7 @@ export default function SoftSkillsRadarChart({
     return {
       chart: {
         type: 'radar',
-        height: 290,
+        height: 240,
         toolbar: { show: false },
         fontFamily: 'inherit',
         parentHeightOffset: 0,
@@ -144,7 +144,7 @@ export default function SoftSkillsRadarChart({
       },
       plotOptions: {
         radar: {
-          size: 58,
+          size: 72,
           polygons: {
             strokeColors: '#e2e8f0',
             connectorColors: '#e2e8f0',
@@ -169,19 +169,19 @@ export default function SoftSkillsRadarChart({
   }, [chartItems]);
 
   return (
-    <div className={`rounded-2xl border border-line bg-gradient-to-br from-[#051F26]/[0.02] via-white to-panel/30 p-5 shadow-xs ${className}`}>
+    <div className={`@container rounded-2xl border border-line bg-gradient-to-br from-[#051F26]/[0.02] via-white to-panel/30 p-5 shadow-xs ${className}`}>
       {/* Encabezado del módulo de gráficas */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-line pb-4">
-        <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-xl bg-[#051F26]/10 text-[#051F26] text-xl shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+        <div className="flex min-w-0 flex-1 basis-64 items-center gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#051F26]/10 text-[#051F26] text-xl shadow-2xs">
             <i className="bx bx-radar" />
           </span>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <h3 className="m-0 font-display text-sm font-bold text-[#051F26]">
                 Matriz Radial de Competencias Blandas
               </h3>
-              <span className="rounded-full bg-[#051F26]/10 px-2.5 py-0.5 text-[0.65rem] font-bold text-[#051F26]">
+              <span className="whitespace-nowrap rounded-full bg-[#051F26]/10 px-2.5 py-0.5 text-[0.65rem] font-bold text-[#051F26]">
                 {softSkills.length} registradas
               </span>
             </div>
@@ -234,7 +234,7 @@ export default function SoftSkillsRadarChart({
           const top = rated.reduce((b, s) => (s.level > b.level ? s : b), rated[0]);
           const low = rated.reduce((b, s) => (s.level < b.level ? s : b), rated[0]);
           return (
-            <div className="mt-4 grid grid-cols-1 gap-2 text-xs sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-2 text-xs @sm:grid-cols-3">
               <div className="rounded-xl border border-line-soft bg-white px-3 py-2">
                 <p className="m-0 text-[0.65rem] font-bold uppercase tracking-wider text-secondary">Nivel promedio</p>
                 <p className="m-0 mt-0.5 font-display text-base font-bold text-[#051F26]">
@@ -257,15 +257,15 @@ export default function SoftSkillsRadarChart({
 
       {/* Contenedor principal de visualizaciones */}
       <div className={`mt-5 grid items-center gap-6 ${
-        viewMode === 'both' ? 'lg:grid-cols-12' : 'grid-cols-1'
+        viewMode === 'both' ? '@3xl:grid-cols-12' : 'grid-cols-1'
       }`}>
         {/* GRÁFICO 1: RADAR / SPIDER CHART CON APEXCHARTS */}
         {(viewMode === 'both' || viewMode === 'radar') && (
           <div className={`flex flex-col items-center justify-between rounded-xl border border-line-soft bg-white/95 p-3 sm:p-4 shadow-2xs ${
-            viewMode === 'both' ? 'lg:col-span-5 xl:col-span-5' : 'max-w-md mx-auto w-full'
+            viewMode === 'both' ? 'w-full max-w-md mx-auto @3xl:col-span-5 @3xl:max-w-none' : 'max-w-md mx-auto w-full'
           }`}>
             <div className="relative w-full flex items-center justify-center py-1">
-              <Chart options={radarOptions} series={radarSeries} type="radar" height={290} width="100%" />
+              <Chart options={radarOptions} series={radarSeries} type="radar" height={240} width="100%" />
 
               {softSkills.length === 0 && (
                 <div className="pointer-events-none absolute inset-0 grid place-items-center">
@@ -295,7 +295,7 @@ export default function SoftSkillsRadarChart({
         {/* GRÁFICO 2: BARRAS HORIZONTALES CON ESCALA DE COMPETENCIA */}
         {(viewMode === 'both' || viewMode === 'bars') && (
           <div className={`space-y-3 ${
-            viewMode === 'both' ? 'lg:col-span-7 xl:col-span-7' : 'w-full'
+            viewMode === 'both' ? '@3xl:col-span-7' : 'w-full'
           }`}>
             <div className="flex items-center justify-between pb-1">
               <span className="text-xs font-bold text-[#051F26] uppercase tracking-wider">
@@ -319,7 +319,8 @@ export default function SoftSkillsRadarChart({
                 </p>
               </div>
             ) : (
-              softSkills.map((s) => {
+              <div className="grid gap-2 @sm:grid-cols-2 @5xl:grid-cols-3">
+              {softSkills.map((s) => {
                 const currentLevel = s.level || 0;
                 const pct = (currentLevel / 4) * 100;
                 const levelName = skillLevels[currentLevel - 1];
@@ -327,18 +328,20 @@ export default function SoftSkillsRadarChart({
                 return (
                   <div
                     key={s.id}
-                    className="group rounded-xl border border-line-soft bg-white p-3 shadow-2xs hover:border-[#051F26]/40 transition-all"
+                    className="group rounded-xl border border-line-soft bg-white px-3 py-2.5 shadow-2xs hover:border-[#051F26]/40 transition-all"
                   >
-                    <div className="flex items-center justify-between gap-3 mb-2">
-                      <div className="flex items-center gap-2">
-                        <i className="bx bx-check-circle text-[#051F26] text-sm" />
-                        <span className="text-xs font-bold text-[#051F26]">{s.name}</span>
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <div className="flex min-w-0 items-start gap-1.5">
+                        <i className="bx bx-check-circle mt-px shrink-0 text-[#051F26] text-sm" />
+                        <span className="min-w-0">
+                          <span className="block text-xs font-bold text-[#051F26]">{s.name}</span>
+                          <span className="block text-[0.68rem] font-semibold text-secondary">
+                            {currentLevel ? `${levelName} · ${currentLevel}/4` : 'Sin nivel'}
+                          </span>
+                        </span>
                       </div>
 
-                      <div className="flex items-center gap-2">
-                        <span className="text-[0.7rem] font-bold text-[#051F26] bg-[#051F26]/10 px-2.5 py-0.5 rounded-md">
-                          {currentLevel ? `${levelName} (${currentLevel}/4)` : 'Sin nivel'}
-                        </span>
+                      <div className="flex shrink-0 items-center gap-1">
 
                         {!readOnly && onRemoveSkill && (
                           <button
@@ -385,7 +388,8 @@ export default function SoftSkillsRadarChart({
                     </div>
                   </div>
                 );
-              })
+              })}
+              </div>
             )}
 
             {/* Sugerencias rápidas para agregar al radar */}
