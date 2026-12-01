@@ -11,6 +11,7 @@ const OLD_STORAGE_KEY = 'vincula.savedJobs.v1';
 export function useSavedJobs() {
   const [savedIds, setSavedIds] = useState([]);
   const [jobs, setJobs] = useState([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     try {
@@ -29,12 +30,14 @@ export function useSavedJobs() {
           setSavedIds(list.map((v) => v.id));
           // La ficha necesita requisitos y competencias; la tarjeta, los campos del catálogo público.
           setJobs(list.map((v) => ({ ...mapVacancyDetail(v), ...mapPublicVacancy(v) })));
+          setLoaded(true);
         })
         .catch(() => {
           // Sin sesión de egresado o sin red: no se muestran favoritas de nadie.
           if (!active || request !== latest) return;
           setSavedIds([]);
           setJobs([]);
+          setLoaded(true);
         });
     }
     load();
@@ -72,6 +75,7 @@ export function useSavedJobs() {
     savedIds,
     savedJobs,
     savedCount: savedJobs.length,
+    savedLoaded: loaded,
     isSaved,
     toggleSave,
     removeSaved,

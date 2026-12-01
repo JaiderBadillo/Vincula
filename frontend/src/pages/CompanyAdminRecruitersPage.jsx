@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import CompanyPortalLayout from '../components/company/CompanyPortalLayout.jsx';
 import CompanyPageHero from '../components/company/CompanyPageHero.jsx';
 import RecruiterModal from '../components/company/RecruiterModal.jsx';
@@ -115,6 +116,7 @@ export default function CompanyAdminRecruitersPage() {
       <main className="w-full pb-20">
         <div className="mx-auto max-w-6xl px-5 pt-6 sm:px-8 lg:px-10">
           <CompanyPageHero
+            loading={loading}
             photo={companyPhotos.reclutadores}
             title="Reclutadores de la empresa"
             subtitle="Gestiona a tu equipo de reclutadores y las sedes en las que colabora cada persona."
@@ -181,7 +183,7 @@ export default function CompanyAdminRecruitersPage() {
           </div>
 
           <p className="m-0 mt-4 text-xs text-secondary">
-            Mostrando <strong className="font-bold text-ink">{filtered.length}</strong> de {plural(recruiters.length, 'reclutador', 'reclutadores')}
+            {loading ? <>Cargando reclutadores <LoadingDots /></> : <>Mostrando <strong className="font-bold text-ink">{filtered.length}</strong> de {plural(recruiters.length, 'reclutador', 'reclutadores')}</>}
           </p>
 
           {error && <p role="alert" className="mt-4 text-sm text-rose-600">{error}</p>}

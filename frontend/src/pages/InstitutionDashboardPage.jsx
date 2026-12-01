@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import { Link } from 'react-router-dom';
 import InstitutionPortalLayout from '../components/institution/InstitutionPortalLayout.jsx';
 import InstitutionPageHero from '../components/institution/InstitutionPageHero.jsx';
@@ -12,20 +13,24 @@ const loadPanel = () => institutionService.getPanel();
 
 export default function InstitutionDashboardPage() {
   const panel = useLoad(loadPanel);
-  const [pending, setPending] = useState({ items: [], total: 0 });
+  const [pending, setPending] = useState({ items: [], total: 0, loaded: false });
   const advisorName = authService.getCurrentUser()?.nombre || 'Coordinación IES';
   const p = panel.data;
 
   useEffect(() => {
     let alive = true;
     institutionService.getPendingGraduates({ estado: 'pendiente', limit: 5 }).then((res) => {
-      if (alive) setPending({ items: res.items || [], total: res.resumen_estados?.pendientes ?? res.total ?? 0 });
-    }).catch(() => {}); // la tarjeta muestra "sin pendientes" y el panel sigue funcionando
+      if (alive) setPending({ items: res.items || [], total: res.resumen_estados?.pendientes ?? res.total ?? 0, loaded: true });
+    }).catch(() => { if (alive) setPending({ items: [], total: 0, loaded: true, failed: true }); }); // la tarjeta muestra "sin pendientes" y el panel sigue funcionando
     return () => { alive = false; };
   }, []);
 
+  // Mientras no hay respuesta: puntos. Si falló: se dice, nunca un 0 inventado.
+  const fromPanel = (value) => (p ? value : panel.error ? 'No disponible' : <LoadingDots />);
+  const queue = !pending.loaded ? <LoadingDots /> : pending.failed ? 'No disponible' : pending.total;
+
   const modules = [
-    { to: '/institucion/estudiantes/solicitudes', icon: 'bx-user-check', title: 'Validar egresados', text: 'Aprobar o rechazar cuentas y diplomas.', badge: plural(pending.total, 'pendiente') },
+    { to: '/institucion/estudiantes/solicitudes', icon: 'bx-user-check', title: 'Validar egresados', text: 'Aprobar o rechazar cuentas y diplomas.', badge: pending.loaded && !pending.failed ? plural(pending.total, 'pendiente') : '' },
     { to: '/institucion/estudiantes/seguimiento', icon: 'bx-history', title: 'Seguimiento de egresados', text: 'Estado laboral y postulaciones de cada egresado.', badge: p ? `${p.resumen.egresados} egresados` : '' },
     { to: '/institucion/empresas/solicitudes', icon: 'bx-buildings', title: 'Convenios con empresas', text: 'Revisar solicitudes de convenio.', badge: p ? `${p.convenios_pendientes} en espera` : '' },
     { to: '/institucion/empresas/seguimiento', icon: 'bx-line-chart', title: 'Seguimiento a empresas', text: 'Vacantes para tus programas y su embudo.', badge: p ? `${p.vacantes_abiertas} vacantes abiertas` : '' },
@@ -42,15 +47,15 @@ export default function InstitutionDashboardPage() {
             subtitle="Supervisa la inserción laboral de los egresados, valida solicitudes en cola y revisa las empresas que contratan."
             photo={advisorPhotos.dashboard}
             stats={[
-              { value: p ? p.resumen.egresados.toLocaleString('es-CO') : '—', label: 'Egresados' },
-              { value: p ? pct(p.resumen.tasa) : '—', label: 'Vinculación' },
-              { value: p ? p.vacantes_abiertas : '—', label: 'Vacantes' },
-              { value: String(pending.total), label: 'En cola' },
+              { value: fromPanel(p?.resumen.egresados.toLocaleString('es-CO')), label: 'Egresados' },
+              { value: fromPanel(p && pct(p.resumen.tasa)), label: 'Vinculación' },
+              { value: fromPanel(p?.vacantes_abiertas), label: 'Vacantes' },
+              { value: queue, label: 'En cola' },
             ]}
             actions={
               <Link to="/institucion/estudiantes/solicitudes" data-tour="ies-atender-solicitudes"
                 className="inline-flex items-center gap-2 rounded-xl bg-lime px-4 py-2.5 text-xs font-bold text-ink no-underline shadow-xs hover:bg-lime/85">
-                <i className="bx bx-check-shield text-base" /><span>Atender solicitudes ({pending.total})</span>
+                <i className="bx bx-check-shield text-base" /><span>Atender solicitudes ({queue})</span>
               </Link>
             }
           />
@@ -80,8 +85,8 @@ export default function InstitutionDashboardPage() {
           </section>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <Card title="Validación de egresados" note="Cuentas y diplomas por revisar" action={<Link to="/institucion/estudiantes/solicitudes" className="text-xs font-bold text-green-dark no-underline hover:underline">Ver todas ({pending.total}) →</Link>}>
-              {pending.items.length === 0 ? <Empty>No hay egresados pendientes de validación.</Empty> : (
+            <Card title="Validación de egresados" note="Cuentas y diplomas por revisar" action={<Link to="/institucion/estudiantes/solicitudes" className="text-xs font-bold text-green-dark no-underline hover:underline">Ver todas ({queue}) →</Link>}>
+              {!pending.loaded ? <Empty>Cargando <LoadingDots /></Empty> : pending.items.length === 0 ? <Empty>No hay egresados pendientes de validación.</Empty> : (
                 <ul className="m-0 list-none divide-y divide-line-soft p-0">
                   {pending.items.map((r) => (
                     <li key={r.id_academico} className="flex items-center justify-between gap-3 py-3">
@@ -96,7 +101,7 @@ export default function InstitutionDashboardPage() {
               )}
             </Card>
 
-            <Card title="Convenios en cola" note="Solicitudes de empresas por revisar" action={<Link to="/institucion/empresas/solicitudes" className="text-xs font-bold text-green-dark no-underline hover:underline">Ver todas ({p?.convenios_pendientes ?? 0}) →</Link>}>
+            <Card title="Convenios en cola" note="Solicitudes de empresas por revisar" action={<Link to="/institucion/empresas/solicitudes" className="text-xs font-bold text-green-dark no-underline hover:underline">Ver todas ({fromPanel(p?.convenios_pendientes)}) →</Link>}>
               {!p?.convenios_recientes.length ? <Empty>No hay solicitudes de convenio pendientes.</Empty> : (
                 <ul className="m-0 list-none divide-y divide-line-soft p-0">
                   {p.convenios_recientes.map((s) => (

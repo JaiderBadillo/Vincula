@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import { Link } from 'react-router-dom';
 import CompanyPortalLayout from '../components/company/CompanyPortalLayout.jsx';
 import CompanyPageHero from '../components/company/CompanyPageHero.jsx';
@@ -18,7 +19,9 @@ import {
 export default function CompanyAdminActivityPage() {
   const { data, error, exportActivityReport } = useCompanyActivity();
   const metrics = data?.metrics;
-  const show = (value, suffix = '') => (value === null || value === undefined ? '—' : `${value}${suffix}`);
+  // Sin datos todavía: puntos; si la consulta falló o el indicador no aplica, se dice con palabras.
+  const show = (value, suffix = '') => (!data ? (error ? 'No disponible' : <LoadingDots />)
+    : value === null || value === undefined ? 'Sin datos' : `${value}${suffix}`);
 
   const [toast, setToast] = useState(null);
 

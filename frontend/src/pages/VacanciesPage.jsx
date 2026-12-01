@@ -1,4 +1,5 @@
 import { graduatePhotos } from '../data/graduateImages.js';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import GraduatePortalLayout from '../components/dashboard/GraduatePortalLayout.jsx';
@@ -43,7 +44,7 @@ const MATCH_OPTIONS = [
 
 export default function VacanciesPage() {
   const { profile } = useProfile();
-  const { savedIds, isSaved, toggleSave, savedCount } = useSavedJobs();
+  const { savedIds, isSaved, toggleSave, savedCount, savedLoaded } = useSavedJobs();
   const [jobs, setJobs] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [loadingJobs, setLoadingJobs] = useState(true);
@@ -469,7 +470,7 @@ export default function VacanciesPage() {
                 title="Mostrar únicamente vacantes guardadas en favoritos"
               >
                 <i className={`bx ${onlySaved ? 'bxs-bookmark-star' : 'bx-bookmark'} text-sm`} />
-                <span>Solo guardadas ({savedCount})</span>
+                <span>Solo guardadas ({savedLoaded ? savedCount : <LoadingDots />})</span>
               </button>
 
               {/* Limpiar todos los filtros */}
@@ -606,7 +607,7 @@ export default function VacanciesPage() {
             {/* Contador y Switch de Visualización */}
             <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-line-soft">
               <span className="text-xs text-secondary">
-                Mostrando <strong className="text-ink font-bold">{filteredJobs.length}</strong> {filteredJobs.length === 1 ? 'vacante' : 'vacantes'}
+                {loadingJobs ? <>Cargando vacantes <LoadingDots /></> : <>Mostrando <strong className="text-ink font-bold">{filteredJobs.length}</strong> {filteredJobs.length === 1 ? 'vacante' : 'vacantes'}</>}
               </span>
 
               <div className="flex items-center gap-2">

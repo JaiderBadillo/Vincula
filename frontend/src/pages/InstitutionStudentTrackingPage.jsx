@@ -34,11 +34,12 @@ export default function InstitutionStudentTrackingPage() {
       <main className="w-full pb-16">
         <div className="mx-auto max-w-7xl space-y-8 px-5 pt-8 sm:px-8 lg:px-10">
           <InstitutionPageHero
+            loading={loading}
             title="Seguimiento laboral de egresados"
             subtitle="Estado de inserción, empresa contratante y avance en los procesos de selección de cada egresado, según los registros de Vincula."
             photo={advisorPhotos.studentTracking}
             stats={[
-              { value: items.length ? pct(Math.round((1000 * employed) / items.length) / 10) : '—', label: 'Tasa de vinculación' },
+              { value: items.length ? pct(Math.round((1000 * employed) / items.length) / 10) : 'Sin datos', label: 'Tasa de vinculación' },
               { value: employed, label: 'Contratados' },
               { value: items.length - employed, label: 'En búsqueda' },
               { value: applications, label: 'Postulaciones' },

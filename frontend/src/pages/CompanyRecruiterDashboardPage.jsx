@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import CompanyPortalLayout from '../components/company/CompanyPortalLayout.jsx';
 import VacancyFunnel from '../components/company/VacancyFunnel.jsx';
 import CompanyPageHero from '../components/company/CompanyPageHero.jsx';
@@ -27,9 +28,9 @@ export default function CompanyRecruiterDashboardPage() {
           title={`Hola, ${(recruiter?.fullName || user?.nombre || 'reclutador').split(' ')[0]}`}
           subtitle="Aquí se muestran las vacantes que tienes asignadas y las postulaciones registradas en Vincula."
           stats={[
-            { value: loading || error ? '—' : String(assigned.length), label: 'Mis vacantes' },
-            { value: loading || error ? '—' : String(active.length), label: 'Vacantes abiertas' },
-            { value: loading || error ? '—' : String(applicants), label: 'Postulaciones recibidas' },
+            { value: loading ? <LoadingDots /> : error ? 'No disponible' : String(assigned.length), label: 'Mis vacantes' },
+            { value: loading ? <LoadingDots /> : error ? 'No disponible' : String(active.length), label: 'Vacantes abiertas' },
+            { value: loading ? <LoadingDots /> : error ? 'No disponible' : String(applicants), label: 'Postulaciones recibidas' },
           ]}
         />
         {loading && <p className="rounded-xl border border-sand-line bg-white p-5 text-sm" role="status">Consultando tus vacantes…</p>}

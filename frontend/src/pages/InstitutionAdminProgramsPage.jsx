@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import { Link } from 'react-router-dom';
 import InstitutionPortalLayout from '../components/institution/InstitutionPortalLayout.jsx';
 import InstitutionPageHero from '../components/institution/InstitutionPageHero.jsx';
@@ -18,8 +19,8 @@ const FACULTY_STATUS_TABS = [
 ];
 
 export default function InstitutionAdminProgramsPage() {
-  const { programs, error: programsError, refreshPrograms, addProgram, updateProgram, deleteProgram } = useInstitutionPrograms();
-  const { faculties, error: facultiesError, refreshFaculties, addFaculty, updateFaculty, deleteFaculty } = useInstitutionFaculties();
+  const { programs, loading: programsLoading, error: programsError, refreshPrograms, addProgram, updateProgram, deleteProgram } = useInstitutionPrograms();
+  const { faculties, loading: facultiesLoading, error: facultiesError, refreshFaculties, addFaculty, updateFaculty, deleteFaculty } = useInstitutionFaculties();
   const { campuses, error: campusesError, refreshCampuses, addCampus } = useInstitutionCampuses();
 
   // Vista principal: 'carreras' | 'facultades'
@@ -236,6 +237,7 @@ export default function InstitutionAdminProgramsPage() {
               ? 'Catálogo oficial de titulaciones de la institución, códigos SNIES y registros calificados.'
               : 'Facultades oficiales de la institución, códigos internos, sedes y vinculación curricular.'
           }
+          loading={activeView === 'carreras' ? programsLoading : facultiesLoading}
           stats={
             activeView === 'carreras'
               ? [
@@ -262,7 +264,7 @@ export default function InstitutionAdminProgramsPage() {
                   }`}
                 >
                   <i className="bx bxs-graduation text-sm text-terracotta" />
-                  <span>Carreras ({programs.length})</span>
+                  <span>Carreras ({programsLoading ? <LoadingDots /> : programs.length})</span>
                 </button>
                 <button
                   type="button"
@@ -274,7 +276,7 @@ export default function InstitutionAdminProgramsPage() {
                   }`}
                 >
                   <i className="bx bxs-institution text-sm text-terracotta" />
-                  <span>Facultades ({faculties.length})</span>
+                  <span>Facultades ({facultiesLoading ? <LoadingDots /> : faculties.length})</span>
                 </button>
               </div>
 
@@ -417,7 +419,7 @@ export default function InstitutionAdminProgramsPage() {
             </div>
 
             <p className="m-0 text-xs text-secondary">
-              Mostrando <strong className="font-bold text-ink">{filteredPrograms.length}</strong> de {plural(programs.length, 'carrera')}
+              {programsLoading ? <>Cargando carreras <LoadingDots /></> : <>Mostrando <strong className="font-bold text-ink">{filteredPrograms.length}</strong> de {plural(programs.length, 'carrera')}</>}
             </p>
 
             {/* Lista Rectangular de Carreras */}
@@ -585,7 +587,7 @@ export default function InstitutionAdminProgramsPage() {
             </div>
 
             <p className="m-0 text-xs text-secondary">
-              Mostrando <strong className="font-bold text-ink">{filteredFaculties.length}</strong> de {plural(faculties.length, 'facultad', 'facultades')}
+              {facultiesLoading ? <>Cargando facultades <LoadingDots /></> : <>Mostrando <strong className="font-bold text-ink">{filteredFaculties.length}</strong> de {plural(faculties.length, 'facultad', 'facultades')}</>}
             </p>
 
             {/* Lista Rectangular de Facultades */}

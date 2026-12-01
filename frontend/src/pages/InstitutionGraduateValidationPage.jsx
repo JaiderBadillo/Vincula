@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect } from 'react';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import { Link } from 'react-router-dom';
 import InstitutionPortalLayout from '../components/institution/InstitutionPortalLayout.jsx';
 import InstitutionPageHero from '../components/institution/InstitutionPageHero.jsx';
@@ -16,7 +17,7 @@ const tabs = [
 
 export default function InstitutionGraduateValidationPage() {
   const [requests, setRequests] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [backendCounts, setBackendCounts] = useState(null);
   const [tab, setTab] = useState('pending');
   const [query, setQuery] = useState('');
@@ -268,6 +269,7 @@ export default function InstitutionGraduateValidationPage() {
         <div className="max-w-7xl mx-auto px-5 pt-6 sm:px-8 lg:px-10 space-y-6">
           {/* ─── Hero Fotográfico con Identidad Asesor UTS ─── */}
           <InstitutionPageHero
+            loading={loading}
             photo={advisorPhotos.graduateValidation}
             title="Validar Egresados Institucionales"
             subtitle="Revisa la autenticidad académica, folios de acta y documentos oficiales para expedir el Sello Digital Institucional."
@@ -313,7 +315,7 @@ export default function InstitutionGraduateValidationPage() {
                           isActive ? 'bg-ink text-white' : 'bg-line text-secondary'
                         }`}
                       >
-                        {counts[t.id]}
+                        {loading ? <LoadingDots /> : counts[t.id]}
                       </span>
                     </button>
                   );
@@ -368,7 +370,7 @@ export default function InstitutionGraduateValidationPage() {
 
               <div className="flex items-center gap-3">
                 <span className="text-secondary font-medium">
-                  Mostrando <strong>{visible.length}</strong> {visible.length === 1 ? 'solicitud' : 'solicitudes'}
+                  {loading ? <>Cargando solicitudes <LoadingDots /></> : <>Mostrando <strong>{visible.length}</strong> {visible.length === 1 ? 'solicitud' : 'solicitudes'}</>}
                 </span>
 
                 {hasFilters && (

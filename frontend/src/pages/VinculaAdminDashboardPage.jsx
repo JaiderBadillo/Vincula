@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import { Link } from 'react-router-dom';
 import VinculaAdminLayout from '../components/admin/VinculaAdminLayout.jsx';
 import ExportExcelButton from '../components/common/ExportExcelButton.jsx';
@@ -46,10 +47,10 @@ export default function VinculaAdminDashboardPage() {
   const pendingInstitutions = institutions.filter((i) => i.status === 'pending');
 
   const heroStats = [
-    { label: 'Empresas activas', value: String(metrics.activeCompanies ?? '—') },
-    { label: 'IES en red', value: String(metrics.activeInstitutions ?? '—') },
-    { label: 'Solicitudes en cola', value: apiError ? '—' : String(metrics.totalPendingOverall) },
-    { label: 'Convenios registrados', value: String(metrics.activeAgreements ?? '—') },
+    { label: 'Empresas activas', value: String(metrics.activeCompanies ?? 'Sin datos') },
+    { label: 'IES en red', value: String(metrics.activeInstitutions ?? 'Sin datos') },
+    { label: 'Solicitudes en cola', value: apiError ? 'No disponible' : String(metrics.totalPendingOverall) },
+    { label: 'Convenios registrados', value: String(metrics.activeAgreements ?? 'Sin datos') },
   ];
 
   async function handleApproveCompany(id, notes) {
@@ -102,6 +103,7 @@ export default function VinculaAdminDashboardPage() {
           {/* ─── 1. Hero Showcase del Super Admin ─── */}
           <div data-tour="admin-kpis">
             <CompanyPageHero
+              loading={isLoading}
               photo={companyPhotos.actividad}
               title="Panel Central de Administración"
               subtitle="Supervisa el ecosistema de Vincula, valida la documentación legal de nuevas empresas y gestiona la acreditación de instituciones de educación superior para garantizar la seguridad de los egresados."
@@ -113,14 +115,14 @@ export default function VinculaAdminDashboardPage() {
                     className="inline-flex items-center gap-2 rounded-xl bg-ochre hover:bg-ochre-light text-cocoa font-bold px-4 py-2.5 text-xs shadow-xs transition-all no-underline cursor-pointer"
                   >
                     <i className="bx bx-buildings text-base" />
-                    <span>Aprobar Empresas ({metrics.pendingCompanies})</span>
+                    <span>Aprobar Empresas ({isLoading ? <LoadingDots /> : metrics.pendingCompanies})</span>
                   </Link>
                   <Link
                     to="/admin/instituciones"
                     className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-xs hover:bg-white/20 no-underline transition-colors cursor-pointer"
                   >
                     <i className="bx bxs-graduation text-sm" />
-                    <span>Aprobar IES ({metrics.pendingInstitutions})</span>
+                    <span>Aprobar IES ({isLoading ? <LoadingDots /> : metrics.pendingInstitutions})</span>
                   </Link>
                   <ExportExcelButton
                     variant="glass"
@@ -175,7 +177,7 @@ export default function VinculaAdminDashboardPage() {
               </div>
 
               <span className="text-xs font-bold text-cocoa bg-ochre/20 px-3 py-1 rounded-full border border-ochre/30 self-start sm:self-auto">
-                {plural(metrics.totalPendingOverall, 'solicitud pendiente', 'solicitudes pendientes')}
+                {isLoading ? <LoadingDots /> : plural(metrics.totalPendingOverall, 'solicitud pendiente', 'solicitudes pendientes')}
               </span>
             </div>
 
@@ -188,7 +190,7 @@ export default function VinculaAdminDashboardPage() {
                       <i className="bx bx-buildings" />
                     </span>
                     <h4 className="m-0 font-display text-xs font-bold text-ink">
-                      Empresas por Validar ({pendingCompanies.length})
+                      Empresas por Validar ({isLoading ? <LoadingDots /> : pendingCompanies.length})
                     </h4>
                   </div>
                   <Link
@@ -249,7 +251,7 @@ export default function VinculaAdminDashboardPage() {
                       <i className="bx bxs-graduation" />
                     </span>
                     <h4 className="m-0 font-display text-xs font-bold text-ink">
-                      Instituciones IES por Validar ({pendingInstitutions.length})
+                      Instituciones IES por Validar ({isLoading ? <LoadingDots /> : pendingInstitutions.length})
                     </h4>
                   </div>
                   <Link

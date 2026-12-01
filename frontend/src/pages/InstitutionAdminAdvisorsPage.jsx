@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import { useSearchParams } from 'react-router-dom';
 import InstitutionPortalLayout from '../components/institution/InstitutionPortalLayout.jsx';
 import InstitutionPageHero from '../components/institution/InstitutionPageHero.jsx';
@@ -71,10 +72,11 @@ export default function InstitutionAdminAdvisorsPage() {
   const [activeView, setActiveView] = useState(initialTab);
 
   // Campuses hook
-  const { campuses, addCampus, updateCampus, deleteCampus } = useInstitutionCampuses();
+  const { campuses, loading: campusesLoading, addCampus, updateCampus, deleteCampus } = useInstitutionCampuses();
 
   // Advisors state
   const [advisors, setAdvisors] = useState([]);
+  const [advisorsLoaded, setAdvisorsLoaded] = useState(false);
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'active' | 'inactive'
   const [campusFilter, setCampusFilter] = useState('all');
@@ -157,6 +159,8 @@ export default function InstitutionAdminAdvisorsPage() {
         }
       } catch {
         // Fallback local silencioso si no hay conexión o sesión no es IES
+      } finally {
+        if (isMounted) setAdvisorsLoaded(true);
       }
     }
     fetchAdvisorsFromBackend();
@@ -474,6 +478,7 @@ export default function InstitutionAdminAdvisorsPage() {
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
         {/* Banner Fotográfico con Métricas Esmeriladas */}
         <InstitutionPageHero
+          loading={!advisorsLoaded || campusesLoading}
           photo={activeView === 'sedes' ? institutionPhotos.sedes : institutionPhotos.asesores}
           title={activeView === 'asesores' ? 'Asesores por Sedes' : 'Sedes y Campus Institucionales'}
           subtitle={
@@ -507,7 +512,7 @@ export default function InstitutionAdminAdvisorsPage() {
                   }`}
                 >
                   <i className="bx bx-group text-sm text-terracotta" />
-                  <span>Asesores ({advisors.length})</span>
+                  <span>Asesores ({!advisorsLoaded ? <LoadingDots /> : advisors.length})</span>
                 </button>
                 <button
                   type="button"
@@ -520,7 +525,7 @@ export default function InstitutionAdminAdvisorsPage() {
                   }`}
                 >
                   <i className="bx bxs-map-pin text-sm text-terracotta" />
-                  <span>Sedes ({campuses.length})</span>
+                  <span>Sedes ({campusesLoading ? <LoadingDots /> : campuses.length})</span>
                 </button>
               </div>
 
@@ -575,7 +580,7 @@ export default function InstitutionAdminAdvisorsPage() {
                   onChange={(e) => setCampusFilter(e.target.value)}
                   className="w-full appearance-none rounded-xl border border-sand-line bg-white py-2.5 pl-3.5 pr-8 text-xs font-semibold text-ink focus:border-terracotta outline-none transition-colors cursor-pointer"
                 >
-                  <option value="all">Todas las sedes ({campuses.length})</option>
+                  <option value="all">Todas las sedes ({campusesLoading ? '…' : campuses.length})</option>
                   {campuses.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} ({c.city})
@@ -592,8 +597,8 @@ export default function InstitutionAdminAdvisorsPage() {
                   className="w-full appearance-none rounded-xl border border-sand-line bg-white py-2.5 pl-3.5 pr-8 text-xs font-semibold text-ink focus:border-terracotta outline-none transition-colors cursor-pointer"
                 >
                   <option value="all">Todos los estados</option>
-                  <option value="active">Activos ({advisors.filter((a) => a.status === 'active').length})</option>
-                  <option value="inactive">Suspendidos ({advisors.filter((a) => a.status === 'inactive').length})</option>
+                  <option value="active">Activos ({!advisorsLoaded ? '…' : advisors.filter((a) => a.status === 'active').length})</option>
+                  <option value="inactive">Suspendidos ({!advisorsLoaded ? '…' : advisors.filter((a) => a.status === 'inactive').length})</option>
                 </select>
                 <i className="bx bx-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-secondary pointer-events-none text-base" />
               </div>
@@ -615,7 +620,7 @@ export default function InstitutionAdminAdvisorsPage() {
             </div>
 
             <p className="m-0 text-xs text-secondary">
-              Mostrando <strong className="font-bold text-ink">{filteredAdvisors.length}</strong> de {plural(advisors.length, 'asesor', 'asesores')}
+              {!advisorsLoaded ? <>Cargando asesores <LoadingDots /></> : <>Mostrando <strong className="font-bold text-ink">{filteredAdvisors.length}</strong> de {plural(advisors.length, 'asesor', 'asesores')}</>}
             </p>
 
             {/* Lista Rectangular Descendente de Asesores */}
@@ -778,7 +783,7 @@ export default function InstitutionAdminAdvisorsPage() {
             </div>
 
             <p className="m-0 text-xs text-secondary">
-              Mostrando <strong className="font-bold text-ink">{filteredCampuses.length}</strong> de {plural(campuses.length, 'sede')}
+              {campusesLoading ? <>Cargando sedes <LoadingDots /></> : <>Mostrando <strong className="font-bold text-ink">{filteredCampuses.length}</strong> de {plural(campuses.length, 'sede')}</>}
             </p>
 
             {/* Lista Rectangular de Sedes */}

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import { useSearchParams, Link } from 'react-router-dom';
 import CompanyPortalLayout from '../components/company/CompanyPortalLayout.jsx';
 import CompanyPageHero from '../components/company/CompanyPageHero.jsx';
@@ -209,6 +210,7 @@ export default function CompanyRecruiterCandidatesPage() {
         <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-10 space-y-8">
           {/* ─── 1. Hero Showcase del Embudo ATS ─── */}
           <CompanyPageHero
+            loading={vacanciesLoading || recruitersLoading || candidatesLoading}
             photo={companyPhotos.talento || companyPhotos.reclutadores}
             title="Candidatos y Embudo de Selección"
             subtitle="Monitorea las postulaciones de egresados de universidades aliadas, califica su afinidad técnica y gestiona el flujo de avance por etapas."
@@ -404,7 +406,7 @@ export default function CompanyRecruiterCandidatesPage() {
                       : 'text-secondary hover:text-ink hover:bg-cream'
                   }`}
                 >
-                  Todas las Etapas ({candidatesForTabs.length})
+                  Todas las Etapas ({candidatesLoading ? <LoadingDots /> : candidatesForTabs.length})
                 </button>
 
                 {ATS_STAGES.map((st) => {
@@ -428,7 +430,7 @@ export default function CompanyRecruiterCandidatesPage() {
                           isActive ? 'bg-white/20 text-white' : 'bg-sand text-cocoa'
                         }`}
                       >
-                        {count}
+                        {candidatesLoading ? <LoadingDots /> : count}
                       </span>
                     </button>
                   );
@@ -493,7 +495,7 @@ export default function CompanyRecruiterCandidatesPage() {
                           </span>
                           <span className="inline-flex items-center gap-1 text-[0.68rem] font-bold text-cocoa bg-ochre/25 border border-ochre/40 px-2.5 py-0.5 rounded-full">
                             <i className="bx bx-user text-xs text-ochre-dark" />
-                            <span>{plural(candCount, 'candidato')}</span>
+                            <span>{candidatesLoading ? <LoadingDots /> : plural(candCount, 'candidato')}</span>
                           </span>
                         </div>
 
@@ -550,7 +552,7 @@ export default function CompanyRecruiterCandidatesPage() {
                     )}
                   </div>
                   <p className="m-0 text-xs text-secondary">
-                    {filteredCandidates.length} candidato{filteredCandidates.length === 1 ? '' : 's'} en este proceso de selección
+                    {candidatesLoading ? <>Cargando candidatos <LoadingDots /></> : <>{filteredCandidates.length} candidato{filteredCandidates.length === 1 ? '' : 's'} en este proceso de selección</>}
                   </p>
                 </div>
               </div>
@@ -603,7 +605,7 @@ export default function CompanyRecruiterCandidatesPage() {
                             </h3>
                           </div>
                           <span className="rounded-full bg-white px-2 py-0.5 text-[0.68rem] font-bold text-cocoa border border-sand-line shadow-2xs">
-                            {stageCandidates.length}
+                            {candidatesLoading ? <LoadingDots /> : stageCandidates.length}
                           </span>
                         </div>
 

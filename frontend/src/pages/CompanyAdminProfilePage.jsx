@@ -226,6 +226,7 @@ export default function CompanyAdminProfilePage() {
         {!loading && !loadError && (
         <form onSubmit={handleSave} noValidate className="mx-auto max-w-6xl px-5 pt-6 sm:px-8 lg:px-10">
           <CompanyPageHero
+            loading={loading}
             photo={companyPhotos.perfil}
             title="Datos de la empresa"
             subtitle="Esta información aparece en tus vacantes, en los convenios con instituciones y en el perfil que ven los egresados."

@@ -1,4 +1,5 @@
 import GraduatePageHero from '../components/dashboard/GraduatePageHero.jsx';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import { graduatePhotos } from '../data/graduateImages.js';
 import { useEffect, useMemo, useState } from 'react';
 import { applicationService } from '../services/applicationService.js';
@@ -14,8 +15,8 @@ import { useProfile, computeProfileStrength } from '../hooks/useProfile.js';
 import { authService } from '../services/authService.js';
 
 export default function GraduateDashboard() {
-  const { savedJobs, savedCount, isSaved, toggleSave } = useSavedJobs();
-  const { profile } = useProfile();
+  const { savedJobs, savedCount, savedLoaded, isSaved, toggleSave } = useSavedJobs();
+  const { profile, loading: profileLoading } = useProfile();
   const currentUser = authService.getCurrentUser();
   const rawName = profile?.fullName || currentUser?.nombre || '';
   const firstName = rawName.trim().split(' ')[0] || 'Egresado';
@@ -30,7 +31,7 @@ export default function GraduateDashboard() {
     let active = true;
     aiService.getRecommendedVacancies(50)
       .then((res) => active && setHighMatch((res?.vacantes || []).filter((v) => v.nivel_afinidad === 'alta').length))
-      .catch(() => {});
+      .catch(() => active && setHighMatch(undefined));
     applicationService.getMyApplications()
       .then((apps) => active && setAppliedJobs(new Set(apps.map((a) => a.jobId))))
       .catch(() => {});
@@ -71,9 +72,9 @@ export default function GraduateDashboard() {
     () => [
       {
         label: 'Perfil Completado',
-        value: `${profileScore}%`,
+        value: profileLoading ? <LoadingDots /> : `${profileScore}%`,
         icon: 'bx-user-check',
-        isProgress: true,
+        isProgress: !profileLoading,
         progressValue: profileScore,
         accent: 'green',
         onClick: () => handleScrollToSection('subir-cv'),
@@ -81,7 +82,7 @@ export default function GraduateDashboard() {
       },
       {
         label: 'Vacantes Guardadas',
-        value: String(savedCount),
+        value: savedLoaded ? String(savedCount) : <LoadingDots />,
         icon: 'bxs-bookmark-star',
         accent: 'amber',
         onClick: () => handleScrollToSection('vacantes-guardadas'),
@@ -89,14 +90,14 @@ export default function GraduateDashboard() {
       },
       {
         label: 'Vacantes con alto Match',
-        value: highMatch === null ? '—' : String(highMatch),
+        value: highMatch === null ? <LoadingDots /> : highMatch === undefined ? 'No disponible' : String(highMatch),
         icon: 'bx-target-lock',
         accent: 'blue',
         onClick: () => handleScrollToSection('oportunidades'),
         actionText: 'Bajar a vacantes',
       },
     ],
-    [profileScore, savedCount, highMatch]
+    [profileScore, profileLoading, savedCount, savedLoaded, highMatch]
   );
 
   return (

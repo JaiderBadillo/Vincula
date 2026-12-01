@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import VinculaAdminLayout from '../components/admin/VinculaAdminLayout.jsx';
 import CompanyPageHero from '../components/company/CompanyPageHero.jsx';
 import InstitutionVerificationDrawer from '../components/admin/InstitutionVerificationDrawer.jsx';
@@ -13,6 +14,7 @@ export default function VinculaAdminInstitutionsPage() {
     approveInstitution,
     requestInstitutionCorrection,
     rejectInstitution,
+    isLoading,
   } = useVinculaAdmin();
 
   const [activeTab, setActiveTab] = useState('pending'); // 'pending' | 'in_correction' | 'approved' | 'rejected' | 'all'
@@ -48,7 +50,7 @@ export default function VinculaAdminInstitutionsPage() {
   const heroStats = [
     { label: 'IES Pendientes', value: String(metrics.pendingInstitutions) },
     { label: 'IES Acreditadas Activas', value: String(metrics.approvedInstitutions) },
-    { label: 'Convenios Marco', value: String(metrics.activeAgreements ?? '—') },
+    { label: 'Convenios Marco', value: String(metrics.activeAgreements ?? 'Sin datos') },
     { label: 'Total en Plataforma', value: String(metrics.totalInstitutionsCount) },
   ];
 
@@ -87,6 +89,7 @@ export default function VinculaAdminInstitutionsPage() {
         <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-10 space-y-8">
           {/* ─── Hero Showcase ─── */}
           <CompanyPageHero
+            loading={isLoading}
             photo={companyPhotos.convenios}
             title="Acreditación de Instituciones de Educación Superior"
             subtitle="Valida el reconocimiento institucional del Ministerio de Educación Nacional (MEN), registros SNIES vigentes y actos de posesión rectoral para la suscripción de convenios marco de prácticas y empleo."
@@ -137,7 +140,7 @@ export default function VinculaAdminInstitutionsPage() {
                   >
                     <span>{tab.label}</span>
                     <span className={`rounded-full px-2 py-0.2 text-[0.65rem] font-bold ${isActive ? 'bg-white/20 text-white' : tab.color}`}>
-                      {tab.count}
+                      {isLoading ? <LoadingDots /> : tab.count}
                     </span>
                   </button>
                 );
