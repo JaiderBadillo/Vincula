@@ -104,12 +104,10 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
           {/* 1. Candidate Hero Header */}
           <div className="relative overflow-hidden rounded-2xl border border-line bg-white shadow-card">
             {/* Cover */}
-            <div className="relative h-36 sm:h-44 bg-gradient-to-r from-ink via-blue-muted to-ink">
-              <img
-                src={profile.cover || '/images/profile/cover-office.jpg'}
-                alt=""
-                className="size-full object-cover object-center opacity-45"
-              />
+            <div className="relative h-36 sm:h-44 bg-gradient-to-br from-ink to-green-dark">
+              {profile.cover && (
+                <img src={profile.cover} alt="" className="size-full object-cover object-center opacity-45" />
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               
               {profile.isVerified && (
