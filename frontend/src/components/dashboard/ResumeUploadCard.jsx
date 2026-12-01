@@ -11,7 +11,10 @@ export default function ResumeUploadCard() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
-  const saved = profile.cvs?.length || 0;
+  const cvs = profile.cvs || [];
+  const saved = cvs.length;
+  const primaryCv = cvs.find((cv) => cv.primary) || cvs[0] || null;
+  const hasSavedCv = saved > 0;
 
   async function handleFileChange(event) {
     const input = event.target;
@@ -37,6 +40,47 @@ export default function ResumeUploadCard() {
     } finally {
       setSaving(false);
     }
+  }
+
+  if (hasSavedCv && !uploaded) {
+    return (
+      <section
+        className="relative isolate overflow-hidden rounded-card border border-line bg-ink px-6 py-5 text-white shadow-card sm:px-8 sm:py-6 scroll-mt-24 transition-all duration-300"
+        id="subir-cv"
+        aria-labelledby="resume-card-title"
+      >
+        <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-4 min-w-0">
+            <div className="grid size-11 shrink-0 place-items-center rounded-xl border border-lime/25 bg-lime/10 text-2xl text-lime" aria-hidden="true">
+              <i className="bx bx-check-circle" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="m-0 font-display text-lg font-semibold leading-snug tracking-[-0.02em]" id="resume-card-title">
+                  Tu hoja de vida está lista
+                </h2>
+                <span className="inline-flex items-center rounded-full border border-lime/30 bg-lime/15 px-2.5 py-0.5 text-[0.68rem] font-semibold text-lime">
+                  {saved} {saved === 1 ? 'versión guardada' : 'versiones guardadas'}
+                </span>
+              </div>
+              <p className="m-0 mt-1 truncate text-sm text-white/75" title={primaryCv?.fileName || ''}>
+                {primaryCv?.fileName
+                  ? <>Principal: <strong className="font-semibold text-white">{primaryCv.fileName}</strong></>
+                  : 'Ya tienes una hoja de vida activa en tu perfil para postularte.'}
+              </p>
+            </div>
+          </div>
+
+          <Link
+            to="/dashboard/perfil#subir-cv"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-control border border-white/20 bg-white/10 px-4 py-2.5 font-display text-xs font-semibold text-white no-underline transition-colors hover:bg-white/20 sm:text-sm"
+          >
+            <span>Gestionar en Mi Perfil & CV</span>
+            <i className="bx bx-right-arrow-alt text-lg text-lime" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+    );
   }
 
   return (
