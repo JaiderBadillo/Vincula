@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import { useLocation, useNavigate } from 'react-router-dom';
 import CompanyPortalLayout from '../components/company/CompanyPortalLayout.jsx';
 import CompanyPageHero from '../components/company/CompanyPageHero.jsx';
@@ -43,7 +44,7 @@ function ClosingCell({ vacancy }) {
 export default function CompanyAdminVacanciesPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { vacancies, updateVacancy, deleteVacancy } = useCompanyVacancies();
+  const { vacancies, loading, updateVacancy, deleteVacancy } = useCompanyVacancies();
   const { recruiters } = useCompanyRecruiters();
   const { sites } = useCompanySites();
 
@@ -180,6 +181,7 @@ export default function CompanyAdminVacanciesPage() {
       <main className="w-full pb-20">
         <div className="mx-auto max-w-6xl px-5 pt-6 sm:px-8 lg:px-10">
           <CompanyPageHero
+            loading={loading}
             photo={companyPhotos.vacantes}
             title="Vacantes de la empresa"
             subtitle="Publica nuevas ofertas, sigue cada convocatoria y decide quién del equipo la lleva."
@@ -231,7 +233,7 @@ export default function CompanyAdminVacanciesPage() {
                 >
                   {VACANCY_STATUS[tab].plural}
                   <span className={`text-xs ${active ? 'text-terracotta' : 'text-secondary/70'}`}>
-                    {countsByTab[tab]}
+                    {loading ? <LoadingDots /> : countsByTab[tab]}
                   </span>
                 </button>
               );

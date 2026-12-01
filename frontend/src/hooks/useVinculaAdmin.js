@@ -189,7 +189,7 @@ export function useVinculaAdmin() {
   const [institutions, setInstitutions] = useState(() =>
     []
   );
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [apiError, setApiError] = useState(null);
   const [platformMetrics, setPlatformMetrics] = useState(null);
 

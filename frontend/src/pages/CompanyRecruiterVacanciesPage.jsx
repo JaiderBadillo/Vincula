@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import CompanyPortalLayout from '../components/company/CompanyPortalLayout.jsx';
 import CompanyPageHero from '../components/company/CompanyPageHero.jsx';
@@ -175,6 +176,7 @@ export default function CompanyRecruiterVacanciesPage() {
         <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-10 space-y-8">
           {/* ─── 1. Hero Showcase del Reclutador ─── */}
           <CompanyPageHero
+            loading={vacanciesLoading || recruitersLoading}
             photo={companyPhotos.vacantes}
             title="Mis Vacantes Asignadas"
             subtitle="Crea y gestiona tus convocatorias de empleo, monitorea el volumen de egresados que aplican y avanza candidatos hacia tu embudo ATS."
@@ -258,7 +260,7 @@ export default function CompanyRecruiterVacanciesPage() {
                         isActive ? 'bg-white/20 text-white' : 'bg-sand text-cocoa'
                       }`}
                     >
-                      {tab.count}
+                      {vacanciesLoading ? <LoadingDots /> : tab.count}
                     </span>
                   </button>
                 );
@@ -276,7 +278,7 @@ export default function CompanyRecruiterVacanciesPage() {
                     : 'text-secondary hover:text-ink'
                 }`}
               >
-                Mis Asignadas ({myVacancies.length})
+                Mis Asignadas ({vacanciesLoading || recruitersLoading ? <LoadingDots /> : myVacancies.length})
               </button>
               <button
                 type="button"
@@ -287,7 +289,7 @@ export default function CompanyRecruiterVacanciesPage() {
                     : 'text-secondary hover:text-ink'
                 }`}
               >
-                Toda la Empresa ({vacancies.length})
+                Toda la Empresa ({vacanciesLoading ? <LoadingDots /> : vacancies.length})
               </button>
             </div>
           </div>

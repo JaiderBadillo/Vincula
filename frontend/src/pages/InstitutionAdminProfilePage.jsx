@@ -228,6 +228,7 @@ export default function InstitutionAdminProfilePage() {
         {!loading && !loadError && (
         <form onSubmit={handleSave} noValidate className="mx-auto max-w-6xl px-5 pt-6 sm:px-8 lg:px-10">
           <InstitutionPageHero
+            loading={loading}
             photo={institutionPhotos.perfil}
             title="Datos de la Institución"
             subtitle="Esta información oficial identifica a la institución en convenios empresariales, títulos y auditorías curriculares."

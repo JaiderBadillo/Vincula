@@ -1,3 +1,4 @@
+import LoadingDots from '../common/LoadingDots.jsx';
 /**
  * Banner con fotografía para el encabezado de cada página del Administrador IES.
  * Comparte el mismo diseño cálido que CompanyPageHero.
@@ -9,6 +10,7 @@ export default function InstitutionPageHero({
   stats = [],
   actions = null,
   children = null,
+  loading = false, // mientras llegan los datos, puntos en vez de cifras
 }) {
   return (
     <section
@@ -40,7 +42,7 @@ export default function InstitutionPageHero({
               {stats.map((stat) => (
                 <div key={stat.label} className="px-4 py-2.5">
                   <dd className="m-0 font-display text-lg font-bold leading-none text-white">
-                    {stat.value}
+                    {loading ? <LoadingDots /> : stat.value}
                   </dd>
                   <dt className="mt-1 text-[0.65rem] font-medium text-white/70">{stat.label}</dt>
                 </div>

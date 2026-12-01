@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
+import LoadingDots from '../common/LoadingDots.jsx';
 import { useSavedJobs } from '../../hooks/useSavedJobs.js';
 import { formatClosingLabel } from '../../utils/formatters.js';
 
 export default function SavedVacanciesSection({ onOpenJob, onApplyJob, appliedJobIds = new Set() }) {
-  const { savedJobs, savedCount, removeSaved } = useSavedJobs();
+  const { savedJobs, savedCount, savedLoaded, removeSaved } = useSavedJobs();
 
   return (
     <section
@@ -22,7 +23,7 @@ export default function SavedVacanciesSection({ onOpenJob, onApplyJob, appliedJo
               Vacantes Guardadas
             </h2>
             <span className="rounded-full bg-lime/25 px-2.5 py-0.5 text-xs font-bold text-green-dark border border-lime/50">
-              {savedCount} {savedCount === 1 ? 'favorita' : 'favoritas'}
+              {savedLoaded ? `${savedCount} ${savedCount === 1 ? 'favorita' : 'favoritas'}` : <LoadingDots />}
             </span>
           </div>
           <p className="m-0 mt-1 text-xs sm:text-sm text-body-muted">
@@ -40,7 +41,9 @@ export default function SavedVacanciesSection({ onOpenJob, onApplyJob, appliedJo
       </div>
 
       {/* ─── Grid de Tarjetas de Vacantes Guardadas ─── */}
-      {savedJobs.length > 0 ? (
+      {!savedLoaded ? (
+        <p className="m-0 rounded-2xl border border-line bg-white p-6 text-center text-sm text-secondary">Cargando tus vacantes guardadas <LoadingDots /></p>
+      ) : savedJobs.length > 0 ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {savedJobs.map((job) => {
             const isApplied = appliedJobIds.has(job.id);

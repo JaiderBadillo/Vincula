@@ -120,6 +120,7 @@ export default function CompanyAdminSitesPage() {
         <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-10 space-y-8">
           {/* ─── 1. Hero Showcase de Sedes y Áreas ─── */}
           <CompanyPageHero
+            loading={loading}
             photo={companyPhotos.sedes}
             title="Sedes de la Empresa"
             subtitle="Gestiona las sedes físicas y plantas de operaciones donde opera tu organización."

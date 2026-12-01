@@ -1,4 +1,5 @@
 import GraduatePageHero from '../components/dashboard/GraduatePageHero.jsx';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import { graduatePhotos } from '../data/graduateImages.js';
 import { useEffect, useMemo, useState } from 'react';
 import GraduatePortalLayout from '../components/dashboard/GraduatePortalLayout.jsx';
@@ -16,7 +17,7 @@ const phaseOptions = [
 export default function MyApplicationsPage() {
   const [applications, setApplications] = useState(proposalApplications);
   const [interviews, setInterviews] = useState(proposalInterviews);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [phaseFilter, setPhaseFilter] = useState('all'); // 'all' | '1' | '2' | '3' | '4'
   const [keyword, setKeyword] = useState('');
@@ -164,7 +165,7 @@ export default function MyApplicationsPage() {
               <>
                 Mis Postulaciones{' '}
                 <span className="ml-1 align-middle rounded-full border border-white/30 bg-white/15 px-2.5 py-0.5 text-xs font-bold text-white">
-                  {plural(activeApplications.length, 'activa')}
+                  {loading ? <LoadingDots /> : plural(activeApplications.length, 'activa')}
                 </span>
               </>
             )}
@@ -195,7 +196,7 @@ export default function MyApplicationsPage() {
                         : 'bg-panel text-secondary group-hover:bg-sky-50 group-hover:text-sky-700'
                     }`}
                   >
-                    {inReviewCount}
+                    {loading ? <LoadingDots /> : inReviewCount}
                   </span>
                 </button>
 
@@ -225,7 +226,7 @@ export default function MyApplicationsPage() {
                         : 'bg-panel text-secondary group-hover:bg-purple-50 group-hover:text-purple-700'
                     }`}
                   >
-                    {interviewsCount}
+                    {loading ? <LoadingDots /> : interviewsCount}
                   </span>
                 </button>
 
@@ -250,7 +251,7 @@ export default function MyApplicationsPage() {
                         : 'bg-panel text-secondary group-hover:bg-emerald-50 group-hover:text-emerald-700'
                     }`}
                   >
-                    {offersCount}
+                    {loading ? <LoadingDots /> : offersCount}
                   </span>
                 </button>
               </nav>
@@ -353,7 +354,7 @@ export default function MyApplicationsPage() {
                             isSelected ? 'bg-white/25 text-white' : 'bg-panel text-secondary'
                           }`}
                         >
-                          {count}
+                          {loading ? <LoadingDots /> : count}
                         </span>
                       </button>
                     );

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import LoadingDots from '../components/common/LoadingDots.jsx';
 import VinculaAdminLayout from '../components/admin/VinculaAdminLayout.jsx';
 import CompanyPageHero from '../components/company/CompanyPageHero.jsx';
 import CompanyVerificationDrawer from '../components/admin/CompanyVerificationDrawer.jsx';
@@ -16,6 +17,7 @@ export default function VinculaAdminCompaniesPage() {
     approveCompany,
     requestCompanyCorrection,
     rejectCompany,
+    isLoading,
   } = useVinculaAdmin();
 
   const [activeTab, setActiveTab] = useState('pending'); // 'pending' | 'in_correction' | 'approved' | 'rejected' | 'all'
@@ -97,6 +99,7 @@ export default function VinculaAdminCompaniesPage() {
         <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-10 space-y-8">
           {/* ─── Hero Showcase ─── */}
           <CompanyPageHero
+            loading={isLoading}
             photo={companyPhotos.reclutadores}
             title="Acreditación y Validación de Empresas"
             subtitle="Inspecciona los expedientes mercantiles, certificados de existencia de Cámara de Comercio y antecedentes tributarios DIAN de nuevas empresas que solicitan vincularse a la red."
@@ -147,7 +150,7 @@ export default function VinculaAdminCompaniesPage() {
                   >
                     <span>{tab.label}</span>
                     <span className={`rounded-full px-2 py-0.2 text-[0.65rem] font-bold ${isActive ? 'bg-white/20 text-white' : tab.color}`}>
-                      {tab.count}
+                      {isLoading ? <LoadingDots /> : tab.count}
                     </span>
                   </button>
                 );
