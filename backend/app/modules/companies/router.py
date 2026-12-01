@@ -11,7 +11,7 @@ import base64
 import binascii
 import re
 import uuid
-from fastapi import APIRouter, Depends, Form, File, UploadFile, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Form, File, UploadFile, HTTPException, Query, Response, status
 from pydantic import BaseModel, Field, EmailStr
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -38,6 +38,7 @@ from app.modules.companies.schemas import (
 from app.modules.companies.activity import actividad, embudo
 from app.modules.companies.services import CompanyService
 from app.modules.companies.models import Empresa
+from app.modules.companies.media import decode_image
 
 router = APIRouter(prefix="/empresas", tags=["Empresas - Gestión, Sedes y Reclutadores"])
 
@@ -438,3 +439,16 @@ async def update_recruiter_status(
         raise HTTPException(status_code=403, detail='Solo el administrador de la empresa puede cambiar accesos.')
     company_id = _resolve_company_id(current_user, id_empresa)
     return await CompanyService.update_reclutador_status(db, company_id, reclutador_id, payload.estado)
+
+
+# Al final: rutas con parámetros genéricos no deben tapar a las específicas.
+@router.get("/imagen/{company_id}/{kind}", include_in_schema=False)
+async def company_image(company_id: uuid.UUID, kind: str, db: AsyncSession = Depends(get_db)):
+    """Logo o portada pública de la empresa. La URL lleva la versión: el navegador la guarda un día."""
+    column = {"logo": Empresa.url_logo, "portada": Empresa.url_portada}.get(kind)
+    if column is None:
+        raise HTTPException(status_code=404, detail="Recurso no encontrado.")
+    image = decode_image((await db.execute(select(column).where(Empresa.id == company_id))).scalar_one_or_none())
+    if not image:
+        raise HTTPException(status_code=404, detail="La empresa no tiene esa imagen.")
+    return Response(image[0], media_type=image[1], headers={"Cache-Control": "public, max-age=86400"})

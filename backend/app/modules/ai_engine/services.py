@@ -13,6 +13,7 @@ from sqlalchemy.orm import noload
 from fastapi import HTTPException, status
 
 from app.core.config import settings
+from app.modules.companies.media import public_image_url
 from app.modules.ai_engine import embeddings
 from app.modules.ai_engine.access import ensure_can_view_graduate
 from app.modules.convenios.visibility import puede_ver, visible_para
@@ -504,7 +505,7 @@ class TalentMatcherService:
                 codigo_vacante=vac.codigo_vacante,
                 titulo=vac.titulo,
                 empresa_nombre=vac.empresa.nombre_comercial or vac.empresa.razon_social if vac.empresa else "Empresa",
-                empresa_logo=vac.empresa.url_logo if vac.empresa else None,
+                empresa_logo=public_image_url(vac.empresa.id, vac.empresa.url_logo, "logo") if vac.empresa else None,
                 portada_version=(str(int(vac.actualizado_en.timestamp()))
                                  if vac.__dict__.get("tiene_portada") and vac.actualizado_en else None),
                 empresa_verificada=(vac.empresa.estado == "aprobado") if vac.empresa else False,

@@ -102,6 +102,44 @@ class PensumPDFExtractor:
             yield [(t.strip(), b[:, 0].min(), b[:, 1].min(), b[:, 0].max(), b[:, 1].max())
                    for t, b in zip(res.txts, res.boxes) if t.strip()]
 
+    @staticmethod
+    def _head_value(text: str) -> Optional[int]:
+        roman = text.strip(" .").upper()
+        if roman in ROMAN_TOKENS:
+            return ROMAN_MAP[roman]
+        m = re.search(r"\d+", text)
+        return int(m.group(0)) if m else None
+
+    @staticmethod
+    def _column_grid(centers: List[float], values: List[Optional[int]], card_cx: List[float]):
+        """Columnas de igual ancho a partir de los encabezados que el OCR sí leyó.
+
+        Rellena las que faltan entre ellos, corrige el número por mayoría (un "III" leído como "II")
+        y agrega columnas a los lados solo si allí hay tarjetas de asignatura. None si los
+        encabezados no forman una cuadrícula regular: se usan tal como vienen.
+        """
+        gaps = [b - a for a, b in zip(centers, centers[1:])]
+        sp = min(gaps) if gaps else 0
+        if sp <= 0 or any(abs(g / sp - round(g / sp)) > 0.2 for g in gaps):
+            return None
+        pos = [0]
+        for g in gaps:
+            pos.append(pos[-1] + round(g / sp))
+        offsets = [v - p for v, p in zip(values, pos) if v is not None]
+        if not offsets:
+            return None
+        first = max(set(offsets), key=offsets.count)  # número del semestre en la posición 0
+        if first < 1:
+            return None  # la numeración leída no cuadra con esa cuadrícula
+        cols = [centers[0] + k * sp for k in range(pos[-1] + 1)]
+        has_cards = lambda c: any(c - sp / 2 <= x < c + sp / 2 for x in card_cx)
+        while first > 1 and has_cards(cols[0] - sp):
+            cols.insert(0, cols[0] - sp)
+            first -= 1
+        while first + len(cols) <= 12 and has_cards(cols[-1] + sp):
+            cols.append(cols[-1] + sp)
+        return cols, [first + k for k in range(len(cols))]
+
     @classmethod
     def _extract_with_ocr(cls, pdf_bytes: bytes, program_name: str, pages: int) -> Optional[Dict[str, Any]]:
         """Mallas escaneadas/imagen: OCR local + agrupación por columnas de semestre. Nada sale del servidor."""
@@ -112,29 +150,47 @@ class PensumPDFExtractor:
 
         sems: Dict[int, List[Dict[str, Any]]] = {}
         found_name = None
+        # Lo que va en la cabecera de una tarjeta: tipo de curso y código ("Teórico-Práctico PIS801")
+        card_mark = re.compile(r"(?i)te[oóaá]rico|pr[aá]ctico|(?-i:\b[A-Z]{2,4}\d{2,4}\b)")  # señal de tarjeta de asignatura
+        card_head = re.compile(r"(?i)\bte[oóaá]rico\b-?|\bpr[aá]ctico\b|(?-i:\b[A-Z]{2,4}\d{2,4}\b|\b(?![IVX]+\b)[A-Z]{2,4}\b)")
         for items in ocr_pages:
             head_re = re.compile(r"^(periodo|nivel|semestre|ciclo)\b")
-            heads = [it for it in items if head_re.match(normalize_text(it[0]))]
+            # Encabezado de columna: "Semestre 3" o un romano suelto (I..XII), como en las mallas UTS
+            heads = [it for it in items if head_re.match(normalize_text(it[0])) or it[0].strip(" .").upper() in ROMAN_TOKENS]
             if len(heads) < 2:
                 continue
-            hy = sorted(h[2] for h in heads)[len(heads) // 2]
+            # La fila con más encabezados alineados: un romano suelto en otra parte no la desplaza
+            hy = max(sorted(h[2] for h in heads), key=lambda y: sum(abs(h[2] - y) < 15 for h in heads))
             heads = sorted((h for h in heads if abs(h[2] - hy) < 15), key=lambda h: h[1])
             if len(heads) < 2:
                 continue
             sp = sorted(b[1] - a[1] for a, b in zip(heads, heads[1:]))[len(heads) // 2 - 1 if len(heads) > 2 else 0]
             hh = heads[0][4] - heads[0][2]
-            lefts = [h[1] - 0.15 * sp for h in heads]
+            centers = [(h[1] + h[3]) / 2 for h in heads]
+            card_cx = [(it[1] + it[3]) / 2 for it in items if it[2] > hy and card_mark.search(it[0])]
+            # Prefijos de los códigos de la malla ("TSI" de TSI203): sueltos al inicio de un nombre son cabecera
+            prefixes = {m.group(1) for it in items for m in re.finditer(r"\b([A-Z]{2,4})\d{2,4}\b", it[0])}
+            grid = cls._column_grid(centers, [cls._head_value(h[0]) for h in heads], card_cx)
+            if grid:
+                centers, grid_nums = grid
+                sp = centers[1] - centers[0]
+            # Límites a mitad de camino entre encabezados: sirve si el título va centrado sobre la
+            # columna (romanos UTS) o alineado a la izquierda con las asignaturas ("SEMESTRE 1")
+            bounds = [centers[0] - sp / 2] + [(a + b) / 2 for a, b in zip(centers, centers[1:])] + [centers[-1] + sp / 2]
 
-            def col_of(it, lefts=lefts, sp=sp):
+            def col_of(it, bounds=bounds):
                 cx = (it[1] + it[3]) / 2
-                for i, l in enumerate(lefts):
-                    if l <= cx < l + sp:
+                for i in range(len(bounds) - 1):
+                    if bounds[i] <= cx < bounds[i + 1]:
                         return i
                 return None
 
             # número de semestre: el del texto/ítem vecino del encabezado; si no, su posición
-            nums = []
-            for i, h in enumerate(heads):
+            nums = list(grid_nums) if grid else []
+            for i, h in enumerate([] if grid else heads):
+                if h[0].strip(" .").upper() in ROMAN_TOKENS:
+                    nums.append(ROMAN_MAP[h[0].strip(" .").upper()])
+                    continue
                 m = re.search(r"\d+", h[0]) or next(
                     (re.search(r"\d+", it[0]) for it in items
                      if re.fullmatch(r"\d{1,2}", it[0]) and abs(it[2] - hy) < 15 and col_of(it) == i), None)
@@ -184,8 +240,10 @@ class PensumPDFExtractor:
                     names, code = [], None
 
                 for cy, row in lines:
-                    if names and prev_cy is not None and cy - prev_cy > big_gap:
-                        flush(None)  # tarjeta sin fila de créditos legible
+                    # Salto mayor que el de un nombre partido en dos renglones: empieza otra asignatura
+                    # (tarjeta sin créditos legibles o lista de una asignatura por renglón)
+                    if names and prev_cy is not None and (cy - prev_cy > big_gap or cy - prev_cy > 1.8 * h_med):
+                        flush(None)
                     prev_cy = cy
                     t = " ".join(x[0] for x in sorted(row, key=lambda x: x[1]))
                     if m := re.search(r"(\d+)\s*cr[eé]ditos?\b", t, re.I):
@@ -194,21 +252,51 @@ class PensumPDFExtractor:
                         toks = t.split()  # HT HP CRE; si el OCR perdió celdas, un solo número pequeño no es confiable
                         ok = len(toks) >= 2 or len(toks[0]) >= 3 or int(toks[0]) <= 4
                         flush(int(toks[-1][-1] if len(toks) == 1 and len(toks[0]) >= 3 else toks[-1]) if names and ok else None)
+                    elif card_head.search(t) and sum(ch.isalpha() for ch in card_head.sub("", t)) < 3:
+                        d = re.search(r"\b[A-Z]{2,4}\d{2,4}\b", t)  # cabecera de tarjeta: "Teórico DCB007"
+                        code = d.group(0) if d else code
+                    elif re.match(r"total\b", t, re.I):
+                        continue
                     elif m := re.match(r"c[oó]d(?:igo)?\b\.?\s*:?\s*(.*)$", t, re.I):
                         d = re.search(r"\d{3,}", m.group(1))
                         code = d.group(0) if d else None
-                    elif re.match(r"cr[eé]ditos\b|asignatura\b|ht\b|universidad\b|p[aá]gina\b|[aá]rea$", t, re.I):
+                    elif re.match(r"cr[eé]ditos\b|asignatura\b|ht[di]?\b|universidad\b|p[aá]gina\b|[aá]rea$", t, re.I):
                         continue  # totales y leyendas de la malla
                     else:
+                        # cabecera leída en la misma fila que el nombre: "Teórico- PIS ELECTIVA DE ..."
+                        if m := re.match(r"(?i:te[oóaá]rico[.\-]?\s*(?:pr[aá]ctico\s*)?)([A-Z]{2,4}\d{0,4}\s+)?(?=\S)", t):
+                            code = m.group(1).strip() if m.group(1) and any(ch.isdigit() for ch in m.group(1)) else code
+                            t = t[m.end():]
+                        first_tok, _, rest = t.partition(" ")
+                        if not names and rest and first_tok in prefixes:
+                            t = rest
                         names.append(t)
                 flush(None) if names and prev_cy is not None else None
 
-        if not sems:
-            return None
         generic = program_name in ("", "Programa Académico")
-        result = cls._build_result(sems, found_name if (generic and found_name) else program_name, pages)
+        name = found_name if (generic and found_name) else program_name
+        result = cls._build_result(sems, name, pages) if sems else None
+        # Plan en tabla o lista ("Código | Nombre | Créditos" bajo "Semestre VII"): renglones del OCR
+        # al mismo lector de listas que se usa con el texto del PDF
+        listed = cls._sequential_from_lines([l for items in ocr_pages for l in cls._ocr_lines(items)], name, pages)
+        if listed.get("total_semesters", 0) >= 2 and listed["total_subjects"] > (result or {}).get("total_subjects", 0):
+            result = listed
+        if not result or not result.get("total_subjects"):
+            return None
         result["source"] = "ocr"  # la UI debe pedir revisión antes de guardar
         return result
+
+    @staticmethod
+    def _ocr_lines(items) -> List[str]:
+        """Cajas del OCR a renglones de texto: misma altura = mismo renglón, en orden de izquierda a derecha."""
+        rows: List[list] = []  # [cy, alto, [ítems]]
+        for it in sorted(items, key=lambda it: it[2] + it[4]):
+            cy, h = (it[2] + it[4]) / 2, it[4] - it[2]
+            if rows and abs(cy - rows[-1][0]) < 0.5 * min(h, rows[-1][1]):
+                rows[-1][2].append(it)
+            else:
+                rows.append([cy, h, [it]])
+        return [" ".join(x[0] for x in sorted(r[2], key=lambda x: x[1])) for r in rows]
 
     @classmethod
     def extract_from_file_path(cls, file_path: str, program_hint: str = "") -> Dict[str, Any]:
@@ -441,6 +529,10 @@ class PensumPDFExtractor:
     def _extract_sequential_layout(cls, reader: pypdf.PdfReader, program_name: str) -> Dict[str, Any]:
         """Lista secuencial: el encabezado de semestre manda; el código solo infiere si no hay encabezados."""
         lines = [l.strip() for page in reader.pages for l in (page.extract_text() or "").splitlines() if l.strip()]
+        return cls._sequential_from_lines(lines, program_name, len(reader.pages))
+
+    @classmethod
+    def _sequential_from_lines(cls, lines: List[str], program_name: str, pages: int) -> Dict[str, Any]:
         sems: Dict[int, List[Dict[str, Any]]] = {}
         current, seen_header, idx = 1, False, 1
 
@@ -457,7 +549,7 @@ class PensumPDFExtractor:
                 sems.setdefault(sem, []).append(cand)
                 idx += 1
 
-        return cls._build_result(sems, program_name, len(reader.pages))
+        return cls._build_result(sems, program_name, pages)
 
     @classmethod
     def _detect_semester(cls, line: str) -> Optional[int]:
