@@ -146,10 +146,10 @@ def build_message(kind, data):
              ("Hora", _clean(data.get("franja"))), ("Respuesta", "Confirmada" if data.get("accion") == "confirmo" else "Solicita reprogramar")]),
         "convenio_propuesta": ("Propuesta de convenio · Vincula", "Propuesta de convenio", "CONVENIOS",
             f"{_clean(data.get('contraparte'), 'Una entidad')} te propone un convenio",
-            f"{_clean(data.get('contraparte'), 'Una entidad')} te propone un convenio de {_clean(data.get('tipo'))} con {_clean(data.get('vacantes'))} vacante(s) proyectadas "
+            f"{_clean(data.get('contraparte'), 'Una entidad')} te propone el convenio «{_clean(data.get('convenio'), 'sin nombre')}» de {_clean(data.get('tipo'))} con {_clean(data.get('vacantes'))} vacante(s) proyectadas "
             f"y duración de {_clean(data.get('anos'))} año(s)." + (f" Mensaje: {_clean(data.get('mensaje'))}." if data.get("mensaje") else "")
             + " Ingresa a Vincula para aceptarla o rechazarla.",
-            [("Propone", _clean(data.get("contraparte"))), ("Tipo", _clean(data.get("tipo"))), ("Vacantes proyectadas", _clean(data.get("vacantes"))),
+            [("Convenio", _clean(data.get("convenio"))), ("Propone", _clean(data.get("contraparte"))), ("Tipo", _clean(data.get("tipo"))), ("Vacantes proyectadas", _clean(data.get("vacantes"))),
              ("Duración", f"{_clean(data.get('anos'))} año(s)")]),
         "convenio_respuesta": ("Respuesta a tu propuesta de convenio · Vincula", "Respuesta de convenio", "CONVENIOS",
             f"{_clean(data.get('contraparte'), 'La otra parte')} " + ("aceptó tu propuesta de convenio" if data.get("accion") == "aceptar" else "rechazó tu propuesta de convenio"),

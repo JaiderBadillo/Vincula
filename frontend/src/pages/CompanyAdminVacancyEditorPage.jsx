@@ -9,6 +9,7 @@ import { authService } from '../services/authService.js';
 import { convenioService } from '../services/convenioService.js';
 import { suggestTechnicalSkills } from '../utils/vacancySkillSuggestions.js';
 import { useCompanyVacancies } from '../hooks/useCompanyVacancies.js';
+import { resizeImage } from '../hooks/useProfile.js';
 import { useCompanySites } from '../hooks/useCompanySites.js';
 import {
   CUSTOM_CATEGORY_VALUE,
@@ -81,8 +82,7 @@ function buildInitialForm(vacancy, recruiters, isRecruiter = false) {
       skillsTech: [...defaultTech],
       skillsSoft: [...defaultSoft],
       requirements: [...(vacancy.requirements || [])],
-      salaryMin: vacancy.salaryMin ? String(vacancy.salaryMin) : '',
-      salaryMax: vacancy.salaryMax ? String(vacancy.salaryMax) : '',
+      salaryMin: vacancy.salaryMin ? String(vacancy.salaryMin) : '', // una sola cifra; los rangos antiguos muestran el mínimo
       salaryConfidential: Boolean(vacancy.salaryConfidential),
       workSchedule: vacancy.workSchedule || WORK_SCHEDULE_SUGGESTIONS[0],
       languages: vacancy.languages || LANGUAGE_OPTIONS[0],
@@ -90,6 +90,7 @@ function buildInitialForm(vacancy, recruiters, isRecruiter = false) {
       closingDate: vacancy.closingDate || '',
       agreementId: vacancy.agreementId || '',
       ownerRecruiterId: vacancy.ownerRecruiterId || '',
+      coverImage: vacancy.coverImage || null,
     };
   }
 
@@ -110,7 +111,6 @@ function buildInitialForm(vacancy, recruiters, isRecruiter = false) {
     skillsSoft: [],
     requirements: [],
     salaryMin: '',
-    salaryMax: '',
     salaryConfidential: false,
     workSchedule: WORK_SCHEDULE_SUGGESTIONS[0],
     languages: LANGUAGE_OPTIONS[0],
@@ -118,6 +118,7 @@ function buildInitialForm(vacancy, recruiters, isRecruiter = false) {
     closingDate: '',
     agreementId: '',
     ownerRecruiterId: '',
+    coverImage: null,
   };
 }
 
@@ -151,11 +152,7 @@ function validateStep(stepIndex, form) {
     }
   }
   if (stepIndex === 2) {
-    const min = Number(form.salaryMin) || 0;
-    const max = Number(form.salaryMax) || 0;
-    if (min < 0 || max < 0) e.salary = 'El salario no puede ser negativo.';
-    else if (max && !min) e.salary = 'Escribe también el salario mínimo.';
-    else if (max && max < min) e.salary = 'El máximo no puede ser menor que el mínimo.';
+    if ((Number(form.salaryMin) || 0) < 0) e.salary = 'El salario no puede ser negativo.';
     if (!form.closingDate) e.closingDate = 'Define hasta cuándo recibirás hojas de vida.';
     else if (form.closingDate < todayISO()) e.closingDate = 'La fecha de cierre no puede estar en el pasado.';
   }
@@ -204,6 +201,49 @@ function Segmented({ options, value, onChange, label }) {
   );
 }
 
+/** Foto de fondo de la oferta. Se reduce en el navegador para que no pese en el catálogo. */
+function CoverPicker({ value, onChange }) {
+  const [error, setError] = useState('');
+
+  async function pick(event) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return setError('Usa una imagen JPG, PNG o WebP.');
+    try {
+      let image = await resizeImage(file, 1200, 0.8);
+      if (image.length > 650000) image = await resizeImage(file, 900, 0.7);
+      if (image.length > 650000) return setError('La imagen es demasiado pesada. Prueba con otra.');
+      setError('');
+      onChange(image);
+    } catch {
+      setError('No se pudo leer la imagen.');
+    }
+  }
+
+  return (
+    <div>
+      <p className="m-0 mb-1.5 text-sm font-semibold text-ink">Foto de la oferta <span className="font-normal text-secondary">(opcional)</span></p>
+      <div className="flex flex-wrap items-center gap-3">
+        {value ? (
+          <img src={value} alt="Foto elegida para la oferta" className="h-20 w-36 rounded-xl border border-sand-line object-cover" />
+        ) : (
+          <span className="grid h-20 w-36 place-items-center rounded-xl border border-dashed border-sand-line text-center text-[0.68rem] text-secondary">Sin foto: se usa el logo</span>
+        )}
+        <label className="cursor-pointer rounded-xl border border-sand-line bg-white px-3.5 py-2 text-xs font-bold text-cocoa hover:bg-sand">
+          {value ? 'Cambiar foto' : 'Subir foto'}
+          <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={pick} />
+        </label>
+        {value && (
+          <button type="button" onClick={() => onChange(null)} className="cursor-pointer text-xs font-bold text-rose-600 hover:underline">Quitar</button>
+        )}
+      </div>
+      <p className="m-0 mt-1 text-xs text-secondary">Aparece de fondo en la tarjeta que ven los egresados. Horizontal, JPG, PNG o WebP.</p>
+      {error && <p className="m-0 mt-1 text-xs font-semibold text-rose-600" role="alert">{error}</p>}
+    </div>
+  );
+}
+
 /** Vista previa de la vacante tal como la vería un egresado o candidato */
 function GraduatePreview({ form, companyProfile, site }) {
   const days = daysUntil(form.closingDate);
@@ -214,6 +254,9 @@ function GraduatePreview({ form, companyProfile, site }) {
         Así la verán los candidatos y egresados
       </p>
       <article className="overflow-hidden rounded-card border border-sand-line bg-white shadow-card">
+        {(form.coverImage || companyProfile.logo) && (
+          <img src={form.coverImage || companyProfile.logo} alt="" className="h-28 w-full object-cover" />
+        )}
         {/* Cabecera */}
         <div className="flex items-start gap-3 border-b border-sand-line p-5">
           <CompanyLogo profile={companyProfile} size="size-12" />
@@ -271,7 +314,7 @@ function GraduatePreview({ form, companyProfile, site }) {
           </div>
           <div>
             <dt className="text-secondary">Salario</dt>
-            <dd className="m-0 mt-0.5 font-semibold text-ink">{formatSalary(form.salaryMin, form.salaryMax, form.salaryConfidential) || 'A convenir'}</dd>
+            <dd className="m-0 mt-0.5 font-semibold text-ink">{formatSalary(form.salaryMin, form.salaryMin, form.salaryConfidential) || 'A convenir'}</dd>
           </div>
           <div className="col-span-2">
             <dt className="text-secondary">Jornada</dt>
@@ -384,8 +427,8 @@ export default function CompanyAdminVacancyEditorPage({ role = 'admin' }) {
 
   const [form, setForm] = useState(() => buildInitialForm(editing, recruiters, isRecruiter));
   const technicalSuggestions = useMemo(
-    () => suggestTechnicalSkills(form.title, form.category === CUSTOM_CATEGORY_VALUE ? form.customCategory : form.category),
-    [form.title, form.category, form.customCategory]
+    () => suggestTechnicalSkills(form.title, form.category === CUSTOM_CATEGORY_VALUE ? form.customCategory : form.category, form.targetPrograms),
+    [form.title, form.category, form.customCategory, form.targetPrograms]
   );
   const [step, setStep] = useState(0);
 
@@ -645,7 +688,7 @@ export default function CompanyAdminVacancyEditorPage({ role = 'admin' }) {
       openSpots: Number(source.openSpots) || 1,
       description: source.description.trim(),
       salaryMin: Number(source.salaryMin) || null,
-      salaryMax: Number(source.salaryMax) || null,
+      salaryMax: Number(source.salaryMin) || null, // una sola cifra: mínimo y máximo iguales
       ownerRecruiterId: source.ownerRecruiterId || null,
       agreementId: source.agreementId || null,
       skills: combinedSkills,
@@ -797,6 +840,8 @@ export default function CompanyAdminVacancyEditorPage({ role = 'admin' }) {
                       autoFocus
                     />
                   </Field>
+
+                  <CoverPicker value={form.coverImage} onChange={(value) => update('coverImage', value)} />
 
                   <div className="grid gap-5 sm:grid-cols-3">
                     <Field id="vac-category" label="Área de la vacante" error={errors.category || errors.customCategory}>
@@ -1126,10 +1171,10 @@ export default function CompanyAdminVacancyEditorPage({ role = 'admin' }) {
                         onTechnical={toggleTechSkill} onSoft={toggleSoftSkill} />
                       {technicalSuggestions.suggestions.length > 0 && (
                         <p className="m-0 w-full text-xs text-secondary">
-                          Sugerencias según {technicalSuggestions.source === "cargo" ? "el cargo" : "el área"}; elige solo las que apliquen.
+                          Sugerencias según {technicalSuggestions.source}; elige solo las que apliquen.
                         </p>
                       )}
-                      {technicalSuggestions.suggestions.filter((s) => !form.skillsTech.some((selected) => selected.toLowerCase() === s.toLowerCase())).slice(0, 8).map((s) => (
+                      {technicalSuggestions.suggestions.filter((s) => !form.skillsTech.some((selected) => selected.toLowerCase() === s.toLowerCase())).slice(0, 12).map((s) => (
                         <button
                           key={s}
                           type="button"
@@ -1289,23 +1334,17 @@ export default function CompanyAdminVacancyEditorPage({ role = 'admin' }) {
                       error={errors.salary}
                       hint="Déjalo vacío para mostrar «A convenir»."
                     >
-                      <div className="flex gap-2">
-                        {[['salaryMin', 'Desde', 'vac-salary'], ['salaryMax', 'Hasta', 'vac-salary-max']].map(([field, label, id]) => (
-                          <input
-                            key={field}
-                            id={id}
-                            type="number"
-                            min="0"
-                            step="1000"
-                            inputMode="numeric"
-                            aria-label={`Salario ${label.toLowerCase()}`}
-                            placeholder={label}
-                            className={inputClass}
-                            value={form[field]}
-                            onChange={(e) => { update(field, e.target.value); setErrors((prev) => ({ ...prev, salary: undefined })); }}
-                          />
-                        ))}
-                      </div>
+                      <input
+                        id="vac-salary"
+                        type="number"
+                        min="0"
+                        step="1000"
+                        inputMode="numeric"
+                        placeholder="Ej: 2500000"
+                        className={inputClass}
+                        value={form.salaryMin}
+                        onChange={(e) => { update('salaryMin', e.target.value); setErrors((prev) => ({ ...prev, salary: undefined })); }}
+                      />
                       <label className="mt-2 flex cursor-pointer items-center gap-2 text-xs text-ink">
                         <input
                           type="checkbox"
@@ -1351,7 +1390,7 @@ export default function CompanyAdminVacancyEditorPage({ role = 'admin' }) {
                       >
                         <option value="">Todos los egresados (vacante pública)</option>
                         {agreements.map((a) => (
-                          <option key={a.id} value={a.id}>Solo egresados de {a.institucion}</option>
+                          <option key={a.id} value={a.id}>Solo egresados de {a.institucion}{a.nombre ? ` · ${a.nombre}` : ''}</option>
                         ))}
                       </select>
                     </Field>
@@ -1581,7 +1620,7 @@ export default function CompanyAdminVacancyEditorPage({ role = 'admin' }) {
 
                       <dt className="text-secondary">Salario & Cierre</dt>
                       <dd className="m-0 text-ink">
-                        {formatSalary(form.salaryMin, form.salaryMax, form.salaryConfidential) || 'A convenir'} · {form.closingDate ? formatApplicationDate(form.closingDate) : 'Sin fecha'}
+                        {formatSalary(form.salaryMin, form.salaryMin, form.salaryConfidential) || 'A convenir'} · {form.closingDate ? formatApplicationDate(form.closingDate) : 'Sin fecha'}
                       </dd>
 
                       <dt className="text-secondary">Responsable</dt>

@@ -190,7 +190,7 @@ export function resolveExperienceValue(experienceLevel, customExperience = '') {
 export function formatSalary(min, max, confidential = false) {
   if (confidential) return 'Confidencial';
   const money = (value) => `$${Number(value).toLocaleString('es-CO')}`;
-  if (Number(min) && Number(max)) return `${money(min)} - ${money(max)}`;
+  if (Number(min) && Number(max)) return Number(min) === Number(max) ? money(min) : `${money(min)} - ${money(max)}`;
   return Number(min) ? `Desde ${money(min)}` : '';
 }
 

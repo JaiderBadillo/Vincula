@@ -31,10 +31,10 @@ export function mapPublicVacancy(v) {
   const expText = experienceLabel(v.nivel_experiencia);
   const salaryText = v.salario_es_confidencial
     ? 'Salario confidencial'
-    : v.salario_minimo && v.salario_maximo
+    : v.salario_minimo && v.salario_maximo && Number(v.salario_minimo) !== Number(v.salario_maximo)
       ? `$${Number(v.salario_minimo).toLocaleString('es-CO')} - $${Number(v.salario_maximo).toLocaleString('es-CO')} COP`
       : v.salario_minimo
-        ? `Desde $${Number(v.salario_minimo).toLocaleString('es-CO')} COP`
+        ? `$${Number(v.salario_minimo).toLocaleString('es-CO')} COP`
         : 'A convenir';
 
   return {

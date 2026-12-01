@@ -20,6 +20,7 @@ from app.modules.institutions.router import router as institutions_router
 from app.modules.graduates.router import router as graduates_router
 from app.modules.vacancies_ats.router import router as vacancies_router
 from app.modules.vacancies_ats.interview_response import router as interview_response_router
+from app.modules.vacancies_ats.interview_calendar import router as interview_calendar_router
 from app.modules.convenios.router import router as convenios_router
 from app.modules.convenios.services import vigilar_vencimientos
 from app.modules.ai_engine.router import router as ai_engine_router
@@ -98,6 +99,7 @@ app.include_router(institutions_router, prefix="/api/v1")
 app.include_router(graduates_router, prefix="/api/v1")
 app.include_router(vacancies_router, prefix="/api/v1")
 app.include_router(interview_response_router, prefix="/api/v1")
+app.include_router(interview_calendar_router, prefix="/api/v1")
 app.include_router(convenios_router, prefix="/api/v1")
 app.include_router(ai_engine_router, prefix="/api/v1")
 

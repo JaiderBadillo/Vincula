@@ -37,6 +37,9 @@ class Session:
     async def rollback(self): pass
 
 
+NOMBRE = {"nombre": "  Convenio   Ingenieros de Sistemas "}
+
+
 class SideTests(unittest.TestCase):
     def test_lado_segun_el_rol(self):
         self.assertEqual(svc.side_of({"rol": "admin_empresa", "id_entidad": EMP}), ("empresa", EMP))
@@ -65,19 +68,30 @@ class ProponerTests(unittest.IsolatedAsyncioTestCase):
             await svc.proponer(Session(("aprobado", "pendiente")), "empresa", EMP, IES, "Pasantía", 1, 1, [], None)
         self.assertEqual(e.exception.status_code, 422)
 
-    async def test_no_se_propone_si_ya_hay_convenio_vigente(self):
+    async def test_nombre_obligatorio_y_varios_convenios_con_nombres_distintos(self):
         with self.assertRaises(HTTPException) as e:
-            await svc.proponer(Session(("aprobado", "aprobado"), (1,)), "ies", IES, EMP, "Laboral", 2, 1, [], None)
+            await svc.proponer(Session(("aprobado", "aprobado")), "ies", IES, EMP, "Laboral", 2, 1, [], None, {"nombre": " ab "})
+        self.assertEqual(e.exception.status_code, 422)
+        with self.assertRaises(HTTPException) as e:  # mismo nombre que uno vigente
+            await svc.proponer(Session(("aprobado", "aprobado"), (1,)), "ies", IES, EMP, "Laboral", 2, 1, [], None, NOMBRE)
         self.assertEqual(e.exception.status_code, 409)
+        s = Session(("aprobado", "aprobado"), None, uuid.uuid4(), ("UTS", "x", "UTS"), ("a@acme.co", "Ana", "Acme"))
+        with patch.object(svc, "send_vincula_email", new_callable=AsyncMock, return_value=True):
+            out = await svc.proponer(s, "ies", IES, EMP, "Laboral", 2, 1, [], None,
+                                     {**NOMBRE, "beneficios_empresa": " Vacantes exclusivas para nuestros egresados. "})
+        self.assertEqual(out["estado"], "pendiente")
+        self.assertEqual(s.sql[1][1]["n"], "Convenio Ingenieros de Sistemas")  # el choque se busca por nombre, no por pareja
+        self.assertEqual((s.sql[2][1]["nombre"], s.sql[2][1]["ben"]), ("Convenio Ingenieros de Sistemas", "Vacantes exclusivas para nuestros egresados."))
 
     async def test_propone_y_avisa_a_la_otra_parte(self):
         with patch.object(svc, "send_vincula_email", new_callable=AsyncMock, return_value=True) as correo:
             # la empresa propone: el aviso va a la IES (primero se consulta el nombre de quien propone, luego el contacto de la IES)
             s = Session(("aprobado", "aprobado"), None, uuid.uuid4(), ("Acme", "x", "Acme"), ("rector@uts.co", "Rector", "UTS"))
-            out = await svc.proponer(s, "empresa", EMP, IES, "Pasantía", 5, 2, ["Ingeniería"], " Hola ")
+            out = await svc.proponer(s, "empresa", EMP, IES, "Pasantía", 5, 2, ["Ingeniería"], " Hola ", NOMBRE)
         self.assertEqual(out["estado"], "pendiente")
         self.assertEqual(correo.call_args.args[:2], ("convenio_propuesta", "rector@uts.co"))
         self.assertEqual(correo.call_args.kwargs["contraparte"], "Acme")
+        self.assertEqual(correo.call_args.kwargs["convenio"], "Convenio Ingenieros de Sistemas")
 
 
 class BuscarContrapartesTests(unittest.IsolatedAsyncioTestCase):
@@ -110,7 +124,7 @@ class CondicionesTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_guarda_las_condiciones_sin_repetir_compromisos(self):
         s = self.sesion()
-        detalle = {"modalidad": "hibrido", "remuneracion": "con_auxilio", "compromisos": ["ferias_visitas", "ferias_visitas", "charlas_empleabilidad"],
+        detalle = {**NOMBRE, "modalidad": "hibrido", "remuneracion": "con_auxilio", "compromisos": ["ferias_visitas", "ferias_visitas", "charlas_empleabilidad"],
                    "responsable_nombre": "  Ana Ruiz ", "responsable_contacto": "ana@acme.co"}
         with patch.object(svc, "send_vincula_email", new_callable=AsyncMock, return_value=True):
             await svc.proponer(s, "empresa", EMP, IES, "Pasantía", 2, 1, [], None, detalle)
@@ -120,7 +134,7 @@ class CondicionesTests(unittest.IsolatedAsyncioTestCase):
     async def test_condiciones_son_opcionales(self):
         s = self.sesion()
         with patch.object(svc, "send_vincula_email", new_callable=AsyncMock, return_value=True):
-            await svc.proponer(s, "empresa", EMP, IES, "Pasantía", 2, 1, [], None)
+            await svc.proponer(s, "empresa", EMP, IES, "Pasantía", 2, 1, [], None, NOMBRE)
         p = s.sql[2][1]
         self.assertEqual((p["mod"], p["rem"], p["comp"], p["rn"], p["rc"]), (None, None, [], None, None))
 
@@ -133,7 +147,7 @@ class CondicionesTests(unittest.IsolatedAsyncioTestCase):
 
 class ResponderTests(unittest.IsolatedAsyncioTestCase):
     def propuesta(self, estado="pendiente", iniciada_por="empresa"):
-        return (uuid.UUID(EMP), uuid.UUID(IES), estado, iniciada_por, "Pasantía", 2)
+        return (uuid.UUID(EMP), uuid.UUID(IES), estado, iniciada_por, "Pasantía", 2, "Convenio Sistemas", "Vacantes exclusivas")
 
     async def test_rechazar_exige_motivo(self):
         for notas in (None, "", "  "):
@@ -167,7 +181,8 @@ class ResponderTests(unittest.IsolatedAsyncioTestCase):
         with patch.object(svc, "send_vincula_email", new_callable=AsyncMock, return_value=True) as correo:
             out = await svc.responder(s, "ies", IES, str(uuid.uuid4()), "aceptar", None)
         self.assertEqual((out["estado"], out["id_convenio"]), ("aprobada", str(id_conv)))
-        self.assertTrue(any("INSERT INTO convenios_interinstitucionales" in q for q, _ in s.sql))
+        insert = next(p for q, p in s.sql if "INSERT INTO convenios_interinstitucionales" in q)
+        self.assertEqual((insert["n"], insert["b"]), ("Convenio Sistemas", "Vacantes exclusivas"))  # el convenio conserva nombre y beneficios
         self.assertEqual(correo.call_args.args[:2], ("convenio_respuesta", "acme@x.co"))
 
     async def test_retirar_la_propia_propuesta_no_crea_convenio_ni_avisa(self):

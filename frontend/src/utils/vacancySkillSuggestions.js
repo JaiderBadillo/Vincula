@@ -18,6 +18,10 @@ const SKILLS = {
   agriculture: ['Buenas prácticas agrícolas', 'Control de calidad', 'Manejo de cultivos', 'Seguridad alimentaria', 'Trazabilidad de producción', 'Manejo de maquinaria', 'Gestión de insumos', 'Normatividad agropecuaria'],
   quality: ['Control de calidad', 'Gestión de procesos', 'Indicadores de calidad', 'Auditorías internas', 'Acciones correctivas', 'Normas ISO', 'Mejora continua', 'Documentación de procesos'],
   procurement: ['Gestión de proveedores', 'Órdenes de compra', 'Negociación', 'Control de inventarios', 'Análisis de costos', 'Abastecimiento', 'Manejo de ERP', 'Evaluación de proveedores'],
+  industrial: ['Estudio de tiempos y movimientos', 'Control de la producción', 'Lean manufacturing', 'Indicadores de gestión', 'Excel avanzado', 'Mejora de procesos', 'Planeación de la producción', 'Costos de producción'],
+  electronics: ['Electrónica analógica y digital', 'Programación de PLC', 'Instrumentación industrial', 'Microcontroladores', 'Lectura de planos eléctricos', 'Mantenimiento electrónico', 'Automatización', 'Redes industriales'],
+  fashion: ['Patronaje', 'Confección', 'Fichas técnicas', 'Escalado de tallas', 'Ilustración de moda', 'Control de calidad textil', 'Selección de materiales', 'Desarrollo de colección'],
+  social: ['Intervención social', 'Diagnóstico comunitario', 'Atención psicosocial', 'Formulación de proyectos sociales', 'Rutas de atención', 'Elaboración de informes', 'Trabajo con comunidades', 'Enfoque diferencial'],
   marketing: ['Investigación de mercados', 'Gestión de campañas', 'Redacción de contenidos', 'Analítica digital', 'Redes sociales', 'SEO', 'Diseño de piezas', 'Métricas de conversión'],
 };
 
@@ -40,7 +44,34 @@ const TITLE_RULES = [
   { key: 'commercial', pattern: /comercial|vendedor|ventas|servicio al cliente|asesor de servicio/ },
   { key: 'administrative', pattern: /administrativ|secretari|asistente de gerencia|gestion empresarial/ },
   { key: 'data', pattern: /analista de datos|cientific[oa] de datos|inteligencia de negocios|analitica|business intelligence|\bbi\b/ },
-  { key: 'software', pattern: /software|sistemas|desarrollador|programador|frontend|backend|full.?stack|devops|ciberseguridad/ },
+  { key: 'software', pattern: /software|sistemas informatic|ingenieri?[ao]? de sistemas|analista de sistemas|desarrollador|programador|frontend|backend|full.?stack|devops|ciberseguridad/ },
+  { key: 'electronics', pattern: /electronic|automatizacion|instrumentacion|mecatronic/ },
+  { key: 'fashion', pattern: /modas?\b|textil|confeccion|patronaje/ },
+  { key: 'social', pattern: /trabajo social|trabajador social|psicolog|gestor social|desarrollo comunitario/ },
+];
+
+// Carreras (programas a los que va dirigida la vacante): mismo vocabulario, nombres de programa.
+const PROGRAM_RULES = [
+  { key: 'software', pattern: /sistemas|software|informatic|programacion|desarrollo de aplicaciones/ },
+  { key: 'data', pattern: /datos|estadistic|analitica/ },
+  { key: 'electronics', pattern: /electronic|telecomunicacion|mecatronic|automatizacion/ },
+  { key: 'industrial', pattern: /industrial|produccion/ },
+  { key: 'finance', pattern: /contadur|contab|financ|banca/ },
+  { key: 'administrative', pattern: /administracion|gestion empresarial|negocios/ },
+  { key: 'marketing', pattern: /mercadeo|marketing|publicidad|comunicacion/ },
+  { key: 'logistics', pattern: /logistic|comercio exterior|transporte/ },
+  { key: 'construction', pattern: /civil|construccion|topograf|arquitect/ },
+  { key: 'environment', pattern: /ambiental|recursos naturales/ },
+  { key: 'safety', pattern: /seguridad y salud|salud ocupacional|\bsst\b/ },
+  { key: 'healthcare', pattern: /enfermer|medicina|salud|fisioterap|odontolog|bacteriolog|nutricion/ },
+  { key: 'education', pattern: /licenciatura|pedagog|educacion/ },
+  { key: 'legal', pattern: /derecho|juridic/ },
+  { key: 'design', pattern: /diseno grafico|artes|diseno visual|multimedia/ },
+  { key: 'fashion', pattern: /modas?\b|textil/ },
+  { key: 'social', pattern: /trabajo social|psicolog/ },
+  { key: 'agriculture', pattern: /agro|agricol|zootecn|veterinari/ },
+  { key: 'maintenance', pattern: /mecanic|electromecan|electricidad|mantenimiento/ },
+  { key: 'hr', pattern: /talento humano|recursos humanos/ },
 ];
 
 const CATEGORY_SKILLS = {
@@ -73,12 +104,23 @@ const CATEGORY_SKILLS = {
   'Tecnología, sistemas y datos': 'data',
 };
 
-export function suggestTechnicalSkills(title = '', category = '') {
-  const normalizedTitle = title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const matched = TITLE_RULES.find(({ pattern }) => pattern.test(normalizedTitle));
-  const key = matched?.key || CATEGORY_SKILLS[category];
-  return {
-    suggestions: key ? SKILLS[key] : [],
-    source: matched ? 'cargo' : key ? 'área' : null,
-  };
+const plain = (text) => String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/**
+ * Sugerencias a la medida: primero lo que pide el cargo, luego lo propio de cada carrera a la que va dirigida
+ * y, si nada de eso dice el oficio, el área. Sin duplicados y como máximo 12.
+ */
+export function suggestTechnicalSkills(title = '', category = '', programs = []) {
+  const fromTitle = TITLE_RULES.find(({ pattern }) => pattern.test(plain(title)))?.key;
+  const fromPrograms = programs.map((name) => PROGRAM_RULES.find(({ pattern }) => pattern.test(plain(name)))?.key).filter(Boolean);
+  const keys = [...new Set([fromTitle, ...fromPrograms].filter(Boolean))];
+  if (!keys.length && CATEGORY_SKILLS[category]) keys.push(CATEGORY_SKILLS[category]);
+  const source = [fromTitle && 'el cargo', fromPrograms.length && 'las carreras'].filter(Boolean).join(' y ') || (keys.length ? 'el área' : null);
+  // Se alternan los grupos para que cada carrera aporte algo aunque el cargo tenga muchas sugerencias.
+  const lists = keys.map((key) => SKILLS[key]);
+  const merged = [];
+  for (let i = 0; merged.length < 12 && lists.some((list) => i < list.length); i += 1) {
+    lists.forEach((list) => { if (list[i] && !merged.includes(list[i]) && merged.length < 12) merged.push(list[i]); });
+  }
+  return { suggestions: merged, source };
 }

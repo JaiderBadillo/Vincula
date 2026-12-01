@@ -16,6 +16,8 @@ TODOS = require_role(list(svc.ROLES_EMPRESA + svc.ROLES_IES))
 
 class PropuestaRequest(BaseModel):
     id_contraparte: str = Field(..., min_length=36, max_length=36)
+    nombre: str = Field(..., min_length=5, max_length=120)
+    beneficios_empresa: str = Field(..., min_length=20, max_length=2000)
     tipo: Literal["Pasantía", "Aprendizaje", "Laboral"]
     vacantes_proyectadas: int = Field(1, ge=1, le=500)
     duracion_anos: int = Field(1, ge=1, le=5)
@@ -62,7 +64,8 @@ async def filtros_contrapartes(user: Dict[str, Any] = Depends(TODOS), db: AsyncS
 async def proponer(payload: PropuestaRequest, user: Dict[str, Any] = Depends(TODOS), db: AsyncSession = Depends(get_db)):
     lado, entidad = svc.side_of(user)
     programas = [p.strip()[:150] for p in payload.programas if p.strip()]
-    detalle = payload.model_dump(include={"modalidad", "remuneracion", "compromisos", "responsable_nombre", "responsable_contacto"})
+    detalle = payload.model_dump(include={"modalidad", "remuneracion", "compromisos", "responsable_nombre", "responsable_contacto",
+                                          "nombre", "beneficios_empresa"})
     return await svc.proponer(db, lado, entidad, payload.id_contraparte, payload.tipo, payload.vacantes_proyectadas,
                               payload.duracion_anos, programas, payload.mensaje, detalle)
 

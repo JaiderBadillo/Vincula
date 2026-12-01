@@ -505,6 +505,8 @@ class TalentMatcherService:
                 titulo=vac.titulo,
                 empresa_nombre=vac.empresa.nombre_comercial or vac.empresa.razon_social if vac.empresa else "Empresa",
                 empresa_logo=vac.empresa.url_logo if vac.empresa else None,
+                portada_version=(str(int(vac.actualizado_en.timestamp()))
+                                 if vac.__dict__.get("tiene_portada") and vac.actualizado_en else None),
                 empresa_verificada=(vac.empresa.estado == "aprobado") if vac.empresa else False,
                 departamento=departamento,
                 ciudad=ciudad,

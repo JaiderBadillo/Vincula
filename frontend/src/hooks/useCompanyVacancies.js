@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { vacancyCoverUrl } from '../utils/vacancyDetail.js';
 import { vacancyService } from '../services/vacancyService.js';
 import { authService } from '../services/authService.js';
 import { formatSalary } from '../data/companyVacanciesData.js';
@@ -75,6 +76,7 @@ function mapApiVacancyToLocal(v) {
     languages: (v.idiomas_requeridos || []).join(', ') || 'No requerido',
     closingDate: v.fecha_cierre,
     agreementId: v.id_convenio || null,
+    coverImage: vacancyCoverUrl(v) || null,
     publishedAt: v.publicado_en ? v.publicado_en.slice(0, 10) : null,
     applicantsCount: v.total_postulantes || 0,
     source: 'api',
@@ -180,6 +182,8 @@ export function useCompanyVacancies() {
         estado: data.status === 'open' ? 'abierta' : 'borrador',
         programas_afines_nombres: data.targetPrograms || [],
         id_convenio: data.agreementId || null,
+        // Solo una foto recién elegida: al duplicar, la URL de la original no se reenvía.
+        portada: data.coverImage?.startsWith('data:') ? data.coverImage : null,
         competencias: toCompetencias(data.skills, data.skillsSoft),
       };
 
@@ -203,7 +207,7 @@ export function useCompanyVacancies() {
       salaryConfidential: 'salario_es_confidencial',
       workSchedule: 'jornada_laboral', openSpots: 'cupos_disponibles', description: 'descripcion',
       responsibilities: 'responsabilidades', requirements: 'requisitos', benefits: 'beneficios',
-      closingDate: 'fecha_cierre', agreementId: 'id_convenio',
+      closingDate: 'fecha_cierre', agreementId: 'id_convenio', coverImage: 'portada',
     };
     Object.entries(fields).forEach(([source, target]) => {
       if (Object.prototype.hasOwnProperty.call(changes, source)) patch[target] = changes[source];

@@ -83,7 +83,7 @@ async def listar(session: AsyncSession, lado: str, entidad: str) -> Dict[str, An
     props = (await session.execute(text(f"""
         SELECT s.id, s.estado, s.iniciada_por, s.tipo_convenio, s.vacantes_proyectadas, s.duracion_anos, s.programas_objetivo,
                s.mensaje, s.notas_evaluador, s.solicitado_en, s.revisado_en,
-               s.modalidad_trabajo, s.remuneracion, s.compromisos, s.responsable_nombre, s.responsable_contacto,
+               s.modalidad_trabajo, s.remuneracion, s.compromisos, s.responsable_nombre, s.responsable_contacto, s.nombre, s.beneficios_empresa,
                e.id AS id_empresa, COALESCE(e.nombre_comercial, e.razon_social) AS nombre_empresa, e.nit, e.sector_economico AS sector,
                e.ciudad AS ciudad_empresa, e.persona_contacto, i.id AS id_ies, i.nombre_oficial AS nombre_ies, i.ciudad AS ciudad_ies
         FROM solicitudes_convenio_ies s JOIN empresas e ON e.id = s.id_empresa JOIN instituciones i ON i.id = s.id_institucion
@@ -91,7 +91,7 @@ async def listar(session: AsyncSession, lado: str, entidad: str) -> Dict[str, An
     hoy = date.today()
     convs = (await session.execute(text(f"""
         SELECT c.id, c.codigo_convenio, c.modalidad::text AS tipo, c.fecha_inicio, c.fecha_vencimiento, c.estado::text AS estado,
-               e.id AS id_empresa, COALESCE(e.nombre_comercial, e.razon_social) AS nombre_empresa, e.nit, e.sector_economico AS sector,
+               c.nombre, c.beneficios_empresa, e.id AS id_empresa, COALESCE(e.nombre_comercial, e.razon_social) AS nombre_empresa, e.nit, e.sector_economico AS sector,
                e.ciudad AS ciudad_empresa, e.persona_contacto, i.id AS id_ies, i.nombre_oficial AS nombre_ies, i.ciudad AS ciudad_ies,
                (SELECT COUNT(*) FROM vacantes v WHERE v.id_convenio = c.id) AS vacantes
         FROM convenios_interinstitucionales c JOIN empresas e ON e.id = c.id_empresa JOIN instituciones i ON i.id = c.id_institucion
@@ -106,9 +106,11 @@ async def listar(session: AsyncSession, lado: str, entidad: str) -> Dict[str, An
             "modalidad": r["modalidad_trabajo"], "remuneracion": r["remuneracion"], "compromisos": list(r["compromisos"] or []),
             "responsable": {"nombre": r["responsable_nombre"], "contacto": r["responsable_contacto"]} if r["responsable_nombre"] or r["responsable_contacto"] else None,
             "creada_en": r["solicitado_en"], "respondida_en": r["revisado_en"], "contraparte": _contraparte(lado, r),
+            "nombre": r["nombre"], "beneficios_empresa": r["beneficios_empresa"],
         } for r in props],
         "convenios": [{
             "id": str(r["id"]), "codigo": r["codigo_convenio"], "tipo": r["tipo"], "inicio": r["fecha_inicio"], "vence": r["fecha_vencimiento"],
+            "nombre": r["nombre"], "beneficios_empresa": r["beneficios_empresa"],
             # vigente solo si está activo y no venció, la misma regla que usan las vacantes exclusivas
             "vigente": r["estado"] == "activo" and r["fecha_vencimiento"] >= hoy, "vacantes": r["vacantes"],
             "por_vencer": r["estado"] == "activo" and aviso_de_vencimiento(r["fecha_vencimiento"], hoy) == "convenio_por_vencer",
@@ -188,7 +190,7 @@ async def _correo_y_nombre(session: AsyncSession, lado: str, entidad: uuid.UUID)
 async def _avisar(session: AsyncSession, receptor: str, id_receptor: uuid.UUID, kind: str, **data) -> None:
     quien = data.get("contraparte") or "La otra parte"
     if kind == "convenio_propuesta":
-        titulo, mensaje = "Nueva propuesta de convenio", f"{quien} te propone un convenio de {data.get('tipo')}."
+        titulo, mensaje = "Nueva propuesta de convenio", f"{quien} te propone el convenio «{data.get('convenio')}» ({data.get('tipo')})."
     else:
         resultado = "aceptó" if data.get("accion") == "aceptar" else "rechazó"
         titulo, mensaje = f"Tu propuesta de convenio fue {'aceptada' if resultado == 'aceptó' else 'rechazada'}", f"{quien} {resultado} tu propuesta de convenio."
@@ -269,6 +271,10 @@ async def proponer(session: AsyncSession, lado: str, entidad: str, id_contrapart
     if (modalidad and modalidad not in MODALIDADES) or (remuneracion and remuneracion not in REMUNERACIONES) \
             or any(c not in COMPROMISOS for c in compromisos):
         raise HTTPException(status_code=422, detail="Las condiciones del convenio no son válidas.")
+    nombre = " ".join((d.get("nombre") or "").split())[:120]
+    if len(nombre) < 5:
+        raise HTTPException(status_code=422, detail="Ponle un nombre al convenio, por ejemplo «Convenio Ingenieros de Sistemas».")
+    beneficios = (d.get("beneficios_empresa") or "").strip()[:2000] or None
     responsable_nombre = (d.get("responsable_nombre") or "").strip()[:150] or None
     responsable_contacto = (d.get("responsable_contacto") or "").strip()[:200] or None
     mia, otra = _uuid(entidad), _uuid(id_contraparte)
@@ -279,27 +285,30 @@ async def proponer(session: AsyncSession, lado: str, entidad: str, id_contrapart
         {"e": id_empresa, "i": id_ies})).one()
     if ok[0] != "aprobado" or ok[1] != "aprobado":
         raise HTTPException(status_code=422, detail="Solo se pueden proponer convenios entre empresas e instituciones con cuenta aprobada.")
+    # Una empresa y una IES pueden tener varios convenios (uno por programa, por ejemplo), pero con nombres distintos.
     vigente = (await session.execute(text("""
         SELECT 1 FROM convenios_interinstitucionales WHERE id_empresa = :e AND id_institucion = :i
-        AND estado = 'activo' AND fecha_vencimiento >= CURRENT_DATE"""), {"e": id_empresa, "i": id_ies})).first()
+        AND estado = 'activo' AND fecha_vencimiento >= CURRENT_DATE AND lower(nombre) = lower(:n)"""),
+        {"e": id_empresa, "i": id_ies, "n": nombre})).first()
     if vigente:
-        raise HTTPException(status_code=409, detail="Ya existe un convenio vigente entre estas dos partes.")
+        raise HTTPException(status_code=409, detail="Ya tienen un convenio vigente con ese nombre. Usa otro nombre.")
 
     try:
         nueva = (await session.execute(text("""
             INSERT INTO solicitudes_convenio_ies (id_empresa, id_institucion, tipo_convenio, vacantes_proyectadas, duracion_anos,
                                                   programas_objetivo, mensaje, iniciada_por, estado, modalidad_trabajo, remuneracion,
-                                                  compromisos, responsable_nombre, responsable_contacto)
-            VALUES (:e, :i, :t, :v, :a, :p, :m, :lado, 'pendiente', :mod, :rem, :comp, :rn, :rc) RETURNING id"""),
+                                                  compromisos, responsable_nombre, responsable_contacto, nombre, beneficios_empresa)
+            VALUES (:e, :i, :t, :v, :a, :p, :m, :lado, 'pendiente', :mod, :rem, :comp, :rn, :rc, :nombre, :ben) RETURNING id"""),
             {"e": id_empresa, "i": id_ies, "t": tipo, "v": vacantes, "a": anos, "p": programas, "m": (mensaje or "").strip() or None, "lado": lado,
-             "mod": modalidad, "rem": remuneracion, "comp": compromisos, "rn": responsable_nombre, "rc": responsable_contacto})).scalar()
+             "mod": modalidad, "rem": remuneracion, "comp": compromisos, "rn": responsable_nombre, "rc": responsable_contacto,
+             "nombre": nombre, "ben": beneficios})).scalar()
         await session.commit()
     except IntegrityError:
         await session.rollback()
-        raise HTTPException(status_code=409, detail="Ya hay una propuesta abierta entre estas dos partes. Espera su respuesta o retírala.") from None
+        raise HTTPException(status_code=409, detail="Ya hay una propuesta abierta con ese nombre entre estas dos partes.") from None
 
     _, _, mi_nombre = await _correo_y_nombre(session, lado, mia)
-    await _avisar(session, "ies" if lado == "empresa" else "empresa", otra, "convenio_propuesta", contraparte=mi_nombre, tipo=tipo,
+    await _avisar(session, "ies" if lado == "empresa" else "empresa", otra, "convenio_propuesta", contraparte=mi_nombre, tipo=tipo, convenio=nombre,
                   vacantes=vacantes, anos=anos, mensaje=(mensaje or "").strip())
     return {"id": str(nueva), "estado": "pendiente"}
 
@@ -314,7 +323,7 @@ async def responder(session: AsyncSession, lado: str, entidad: str, id_propuesta
     mia, pid = _uuid(entidad), _uuid(id_propuesta)
     columna = "id_empresa" if lado == "empresa" else "id_institucion"
     p = (await session.execute(text(f"""
-        SELECT id_empresa, id_institucion, estado, iniciada_por, tipo_convenio, duracion_anos FROM solicitudes_convenio_ies
+        SELECT id_empresa, id_institucion, estado, iniciada_por, tipo_convenio, duracion_anos, nombre, beneficios_empresa FROM solicitudes_convenio_ies
         WHERE id = :p AND {columna} = :m FOR UPDATE"""), {"p": pid, "m": mia})).one_or_none()
     if p is None:
         raise HTTPException(status_code=404, detail="Propuesta no encontrada.")
@@ -331,10 +340,11 @@ async def responder(session: AsyncSession, lado: str, entidad: str, id_propuesta
     if accion == "aceptar":
         hoy = date.today()
         id_convenio = (await session.execute(text("""
-            INSERT INTO convenios_interinstitucionales (id_empresa, id_institucion, codigo_convenio, modalidad, fecha_inicio, fecha_vencimiento, estado)
-            VALUES (:e, :i, :c, CAST(:m AS modalidad_convenio_enum), :ini, :fin, 'activo') RETURNING id"""),
+            INSERT INTO convenios_interinstitucionales (id_empresa, id_institucion, codigo_convenio, modalidad, fecha_inicio, fecha_vencimiento,
+                                                        estado, nombre, beneficios_empresa)
+            VALUES (:e, :i, :c, CAST(:m AS modalidad_convenio_enum), :ini, :fin, 'activo', :n, :b) RETURNING id"""),
             {"e": p[0], "i": p[1], "c": f"CONV-{hoy.year}-{uuid.uuid4().hex[:6].upper()}", "m": p[4], "ini": hoy,
-             "fin": hoy + timedelta(days=365 * max(1, p[5] or 1))})).scalar()
+             "fin": hoy + timedelta(days=365 * max(1, p[5] or 1)), "n": p[6], "b": p[7]})).scalar()
     await session.execute(text("""UPDATE solicitudes_convenio_ies SET estado = :e, notas_evaluador = :n, revisado_en = now(), id_convenio = :c
                                   WHERE id = :p"""), {"e": nuevo, "n": notas, "c": id_convenio, "p": pid})
     await session.commit()
@@ -349,10 +359,10 @@ async def responder(session: AsyncSession, lado: str, entidad: str, id_propuesta
 async def convenios_vigentes_de_empresa(session: AsyncSession, id_empresa: str) -> List[Dict[str, Any]]:
     """Convenios vigentes con los que una empresa puede publicar vacantes exclusivas."""
     rows = (await session.execute(text("""
-        SELECT c.id, i.nombre_oficial, c.fecha_vencimiento FROM convenios_interinstitucionales c JOIN instituciones i ON i.id = c.id_institucion
+        SELECT c.id, i.nombre_oficial, c.fecha_vencimiento, c.nombre FROM convenios_interinstitucionales c JOIN instituciones i ON i.id = c.id_institucion
         WHERE c.id_empresa = :e AND c.estado = 'activo' AND c.fecha_vencimiento >= CURRENT_DATE ORDER BY i.nombre_oficial"""),
         {"e": _uuid(id_empresa)})).fetchall()
-    return [{"id": str(r[0]), "institucion": r[1], "vence": r[2]} for r in rows]
+    return [{"id": str(r[0]), "institucion": r[1], "vence": r[2], "nombre": r[3]} for r in rows]
 
 
 async def validar_convenio_de_empresa(session: AsyncSession, id_empresa: uuid.UUID, id_convenio: Optional[str]) -> uuid.UUID:
