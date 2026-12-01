@@ -14,7 +14,13 @@ from reportlab.pdfgen import canvas
 from app.core.dependencies import get_current_user
 
 chat = importlib.import_module("app.modules.ai_engine.chat")
-from app.modules.ai_engine.career_retrieval import knowledge, rank_vacancy_docs, retrieve
+from app.modules.ai_engine.career_retrieval import (
+    is_interview_query,
+    knowledge,
+    rank_vacancy_docs,
+    retrieve,
+    retrieve_graduate_profile,
+)
 
 
 class VacancyRetrievalTests(unittest.TestCase):
@@ -31,6 +37,17 @@ class VacancyRetrievalTests(unittest.TestCase):
 
     def test_consulta_ajena_no_arrastra_vacantes(self):
         self.assertEqual(rank_vacancy_docs("mejora la ortografía de mi hoja de vida", self.DOCS), [])
+
+    def test_modo_entrevista_generico_recupera_vacantes_afines_como_contexto(self):
+        query = "Ayúdame a practicar una entrevista laboral. Hazme una pregunta a la vez."
+        self.assertTrue(is_interview_query(query))
+        docs = rank_vacancy_docs(query, self.DOCS, limit=2, fallback_top=is_interview_query(query))
+        self.assertEqual([d["id"] for d in docs], ["vac_1", "vac_2"])
+
+    def test_system_prompt_exige_contexto_de_empresa_y_carrera_en_entrevista(self):
+        self.assertIn("Contexto de la entrevista:", chat.SYSTEM_PROMPT)
+        self.assertIn("concordancia", chat.SYSTEM_PROMPT)
+        self.assertIn("carrera", chat.SYSTEM_PROMPT)
 
     def test_corpus_tiene_guias_sustantivas(self):
         docs = knowledge()
@@ -282,6 +299,36 @@ class ProfileCvChatTests(unittest.TestCase):
 
         res = self.client.post(f"/chat/documento/perfil/{cv_id}")
         self.assertEqual(res.status_code, 404)
+
+
+class GraduateProfileRetrievalTests(unittest.IsolatedAsyncioTestCase):
+    async def test_retrieve_graduate_profile_includes_career_and_skills_without_pii(self):
+        import uuid
+        from types import SimpleNamespace
+
+        grad_id = uuid.uuid4()
+        row = (
+            grad_id,
+            "2026-12-01",
+            "Desarrolladora Backend Junior",
+            "Bucaramanga",
+            "Ingeniería de Sistemas",
+            "Profesional",
+            2025,
+            "Unidades Tecnológicas de Santander",
+            ["Python", "FastAPI", "PostgreSQL"],
+        )
+
+        class FakeSession:
+            async def execute(self, _stmt, _params):
+                return SimpleNamespace(fetchone=lambda: row)
+
+        docs = await retrieve_graduate_profile(FakeSession(), {"sub": str(uuid.uuid4())})
+        self.assertEqual(len(docs), 1)
+        self.assertIn("Ingeniería de Sistemas", docs[0]["text"])
+        self.assertIn("Unidades Tecnológicas de Santander", docs[0]["text"])
+        self.assertIn("FastAPI", docs[0]["text"])
+        self.assertEqual(docs[0]["tipo"], "perfil")
 
 
 if __name__ == "__main__":
