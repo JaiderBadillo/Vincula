@@ -16,6 +16,16 @@ from app.integrations.meetings import is_valid_meeting_url
 _FRANJA = re.compile(r"(0?[1-9]|1[0-2]):[0-5]\d (AM|PM) - (0?[1-9]|1[0-2]):[0-5]\d (AM|PM)")
 
 
+COVER_MAX_CHARS = 700_000  # ≈ 500 KB; la web la reduce antes de enviarla
+_COVER = re.compile(r"data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*")
+
+
+def check_cover(value):
+    if value is not None and (len(value) > COVER_MAX_CHARS or not _COVER.fullmatch(value)):
+        raise ValueError("La foto debe ser JPG, PNG o WebP de máximo 500 KB.")
+    return value
+
+
 class CompetenciaItem(BaseModel):
     nombre: str = Field(..., min_length=2, max_length=120)
     categoria: Optional[str] = Field("tecnica", description="'tecnica' o 'blanda'")
@@ -73,6 +83,12 @@ class VacanteCreateRequest(BaseModel):
     programas_afines_nombres: Optional[List[str]] = Field(default_factory=list)  # se resuelven a programas registrados
     publicar_inmediatamente: Optional[bool] = True  # compatibilidad
     id_convenio: Optional[str] = Field(None, description="Convenio vigente: la vacante será exclusiva de los egresados de esa IES")
+    portada: Optional[str] = Field(None, description="Foto de fondo de la tarjeta (data URI)")
+
+    @field_validator("portada")
+    @classmethod
+    def _portada_valida(cls, value):
+        return check_cover(value)
 
 
 class VacanteUpdateRequest(BaseModel):
@@ -100,6 +116,12 @@ class VacanteUpdateRequest(BaseModel):
     programas_afines_ids: Optional[List[str]] = None
     programas_afines_nombres: Optional[List[str]] = None
     id_convenio: Optional[str] = None  # con valor: exclusiva del convenio; null explícito: abierta a todos
+    portada: Optional[str] = None  # null explícito: quitar la foto
+
+    @field_validator("portada")
+    @classmethod
+    def _portada_valida(cls, value):
+        return check_cover(value)
 
 
 class VacanteStatusUpdateRequest(BaseModel):
@@ -139,6 +161,7 @@ class VacanteResponse(BaseModel):
     programas_afines_ids: List[str] = Field(default_factory=list)
     programas_afines_nombres: List[str] = Field(default_factory=list)
     id_convenio: Optional[str] = None  # exclusiva de un convenio (solo la ven egresados de esa IES)
+    portada_version: Optional[str] = None  # con valor hay foto propia: GET /vacantes/{id}/portada?v=<versión>
 
     # Campos de compatibilidad directa con Frontend React
     empresa_nombre: str

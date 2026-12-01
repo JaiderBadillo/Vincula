@@ -59,6 +59,7 @@ export const recruiterNavSections = [
         badgeColor: 'bg-ochre/25 text-cocoa font-bold',
         ready: true,
       },
+      { id: 'recruiter-entrevistas', label: 'Mis Entrevistas', icon: 'bx-calendar', to: '/empresa/reclutador/entrevistas', ready: true },
     ],
   },
 ];

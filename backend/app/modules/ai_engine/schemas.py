@@ -40,6 +40,7 @@ class RecommendedVacancyItem(BaseModel):
     titulo: str
     empresa_nombre: str
     empresa_logo: Optional[str] = None
+    portada_version: Optional[str] = None  # foto propia de la vacante
     empresa_verificada: bool = True
     departamento: str
     ciudad: str

@@ -107,8 +107,8 @@ export default function CompanyRecruiterCandidatesPage() {
     ];
   }, [candidates]);
 
-  // Filtrado de candidatos
-  const filteredCandidates = useMemo(() => {
+  // Filtrado de candidatos. Las pestañas de etapa cuentan con los mismos filtros, sin el de etapa.
+  const candidatesForTabs = useMemo(() => {
     const q = query.trim().toLowerCase();
     return candidates.filter((c) => {
       // Filtro por Vacante
@@ -123,11 +123,6 @@ export default function CompanyRecruiterCandidatesPage() {
         if (c.matchPercentage == null || c.matchPercentage < min) return false;
       }
 
-      // Filtro por Etapa (en vista de lista)
-      if (viewMode === 'list' && selectedStageTab !== 'all' && c.stage !== selectedStageTab) {
-        return false;
-      }
-
       if (!q) return true;
 
       const inName = c.candidateName.toLowerCase().includes(q);
@@ -139,15 +134,14 @@ export default function CompanyRecruiterCandidatesPage() {
 
       return inName || inEmail || inProgram || inInstitution || inVacancy || inSkills;
     });
-  }, [
-    candidates,
-    query,
-    selectedVacancyFilter,
-    selectedSiteFilter,
-    minMatchFilter,
-    viewMode,
-    selectedStageTab,
-  ]);
+  }, [candidates, query, selectedVacancyFilter, selectedSiteFilter, minMatchFilter]);
+
+  const filteredCandidates = useMemo(
+    () => (viewMode === 'list' && selectedStageTab !== 'all'
+      ? candidatesForTabs.filter((c) => c.stage === selectedStageTab)
+      : candidatesForTabs),
+    [candidatesForTabs, viewMode, selectedStageTab],
+  );
 
   // Candidatos agrupados por etapa para el Tablero Kanban
   const candidatesByStage = useMemo(() => {
@@ -410,11 +404,11 @@ export default function CompanyRecruiterCandidatesPage() {
                       : 'text-secondary hover:text-ink hover:bg-cream'
                   }`}
                 >
-                  Todas las Etapas ({candidates.length})
+                  Todas las Etapas ({candidatesForTabs.length})
                 </button>
 
                 {ATS_STAGES.map((st) => {
-                  const count = candidates.filter((c) => c.stage === st.id).length;
+                  const count = candidatesForTabs.filter((c) => c.stage === st.id).length;
                   const isActive = selectedStageTab === st.id;
                   return (
                     <button

@@ -165,6 +165,9 @@ class VacancyATSService:
             programas_afines_ids=programas_ids,
             programas_afines_nombres=programas_nombres,
             id_convenio=str(vacante.id_convenio) if vacante.id_convenio else None,
+            # __dict__: no dispara una consulta si el atributo no se cargó
+            portada_version=(str(int(vacante.actualizado_en.timestamp()))
+                             if vacante.__dict__.get("tiene_portada") and vacante.actualizado_en else None),
             empresa_nombre=emp_response.nombre_comercial,
             empresa_logo=emp_response.url_logo,
             empresa_verificada=emp_response.empresa_verificada,
@@ -502,6 +505,7 @@ class VacancyATSService:
         nueva_vacante = Vacante(
             id_empresa=val_comp,
             id_convenio=id_convenio,
+            portada=payload.portada,
             id_sede=val_sede,
             id_reclutador_responsable=rec_uuid,
             codigo_vacante=codigo_vacante,
@@ -780,6 +784,8 @@ class VacancyATSService:
                     raise HTTPException(status_code=409, detail={"codigo": "VACANTE_CON_POSTULANTES",
                                         "mensaje": "La vacante ya tiene postulantes: no se puede volver exclusiva de un convenio."})
                 vacante.id_convenio = await validar_convenio_de_empresa(session, val_comp, payload.id_convenio)
+        if "portada" in payload.model_fields_set:
+            vacante.portada = payload.portada
         if payload.programas_afines_nombres is not None:
             await session.execute(delete(ProgramaAfinVacante).where(ProgramaAfinVacante.id_vacante == vacante.id))
             await cls._link_programs_by_name(session, vacante.id, payload.programas_afines_nombres, set())

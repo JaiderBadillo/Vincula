@@ -1,6 +1,13 @@
 import { experienceLabel, formatSalary } from '../data/companyVacanciesData.js';
 import { daysUntil } from './formatters.js';
 
+const API_BASE_URL = import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
+
+/** Foto propia de la vacante; sin ella, cadena vacía. La versión cambia cuando se edita la vacante. */
+export function vacancyCoverUrl(v) {
+  return v?.portada_version ? `${API_BASE_URL}/vacantes/${v.id}/portada?v=${v.portada_version}` : '';
+}
+
 /** Vacante del servidor con todo lo que muestra la ficha de detalle. */
 export function mapVacancyDetail(v) {
   const stack = Array.isArray(v.competencias) && v.competencias.length > 0
@@ -35,7 +42,7 @@ export function mapVacancyDetail(v) {
     companySize: '',
     companyFounded: '',
     companyWebsite: v.empresa?.sitio_web || '',
-    companyCover: v.empresa_logo || '',
+    companyCover: vacancyCoverUrl(v) || v.empresa_logo || '',
     companyLogoBg: 'bg-ink',
     workplacePhotos: [],
     companyAbout: v.empresa?.descripcion || '',

@@ -3,6 +3,8 @@ import ProtectedRoute from './components/auth/ProtectedRoute.jsx';
 import CompanyAdminActivityPage from './pages/CompanyAdminActivityPage.jsx';
 import CompanyAdminAgreementsPage from './pages/CompanyAdminAgreementsPage.jsx';
 import CompanyRecruiterDashboardPage from './pages/CompanyRecruiterDashboardPage.jsx';
+import CompanyInterviewsPage from './pages/CompanyInterviewsPage.jsx';
+import GraduateInterviewsPage from './pages/GraduateInterviewsPage.jsx';
 import CompanyRecruiterCandidatesPage from './pages/CompanyRecruiterCandidatesPage.jsx';
 import CompanyRecruiterVacanciesPage from './pages/CompanyRecruiterVacanciesPage.jsx';
 import CompanyAdminProfilePage from './pages/CompanyAdminProfilePage.jsx';
@@ -63,6 +65,7 @@ export default function App() {
         <Route element={<ProtectedRoute allowedRoles={['egresado', 'superadmin_vincula']} />}>
           <Route path="/dashboard" element={<GraduateDashboard />} />
           <Route path="/dashboard/postulaciones" element={<MyApplicationsPage />} />
+          <Route path="/dashboard/entrevistas" element={<GraduateInterviewsPage />} />
           <Route path="/dashboard/postulaciones-propuesta" element={<MyApplicationsProposalPage />} />
           <Route path="/dashboard/vacantes" element={<VacanciesPage />} />
           <Route path="/dashboard/vacantes-propuesta" element={<VacanciesProposalPage />} />
@@ -135,6 +138,7 @@ export default function App() {
           <Route path="/empresa/reclutador" element={<Navigate to="/empresa/reclutador/dashboard" replace />} />
           <Route path="/empresa/reclutador/dashboard" element={<CompanyRecruiterDashboardPage />} />
           <Route path="/empresa/reclutador/candidatos" element={<CompanyRecruiterCandidatesPage />} />
+          <Route path="/empresa/reclutador/entrevistas" element={<CompanyInterviewsPage />} />
           <Route path="/empresa/reclutador/vacantes" element={<CompanyRecruiterVacanciesPage />} />
           <Route
             path="/empresa/reclutador/vacantes/nueva"

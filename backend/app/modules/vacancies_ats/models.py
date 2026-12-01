@@ -25,7 +25,7 @@ from sqlalchemy import (
     table,
 )
 from sqlalchemy.dialects.postgresql import UUID, ARRAY as PG_ARRAY, ENUM as PG_ENUM
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import column_property, deferred, relationship
 
 from app.core.database import Base
 from app.modules.graduates.models import ArchivoHojaVida
@@ -134,6 +134,9 @@ class Vacante(Base):
     beneficios = Column(PG_ARRAY(String), nullable=True)
     estado = Column(EstadoVacanteEnum, default="abierta", nullable=False, index=True)
     id_convenio = Column(UUID(as_uuid=True), nullable=True)  # exclusiva de los egresados de la IES de ese convenio
+    # La foto puede pesar cientos de KB: no se carga en los listados, solo se indica si existe.
+    portada = deferred(Column(Text, nullable=True))
+    tiene_portada = column_property(portada.expression.isnot(None))
     publicado_en = Column(DateTime(timezone=True), server_default=func.now(), nullable=False, index=True)
     fecha_cierre = Column(SQLDate, nullable=False)
     creado_en = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
@@ -216,6 +219,9 @@ class EntrevistaPostulacion(Base):
     objetivo = Column(Text, nullable=False)
     estado = Column(EstadoEntrevistaEnum, default="programada", nullable=False)
     creado_en = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    nota = Column(Text, nullable=True)
+    nota_autor = Column(String(20), nullable=True)
+    nota_actualizada_en = Column(DateTime(timezone=True), nullable=True)
 
     postulacion = relationship("Postulacion", back_populates="entrevistas")
     reclutador = relationship("app.modules.companies.models.ReclutadorEmpresa", lazy="selectin")

@@ -16,7 +16,9 @@ const COMPROMISO = {
   ferias_visitas: 'Visitas y ferias de empleo',
   seguimiento_conjunto: 'Seguimiento conjunto de los practicantes',
 };
-const RELACION = { vigente: 'Ya tienen un convenio vigente', propuesta: 'Hay una propuesta en curso' };
+const RELACION = { vigente: 'Ya tienen un convenio vigente; pueden firmar otro con otro nombre', propuesta: 'Hay una propuesta en curso con ellos' };
+// Lo que todo convenio vigente habilita en la plataforma, además de lo que acuerden las partes.
+const BENEFICIO_PLATAFORMA = 'Con el convenio vigente, la empresa puede publicar vacantes exclusivas para los egresados de la institución.';
 
 function Block({ title, hint, children }) {
   return (
@@ -38,8 +40,8 @@ function Candidate({ o, lado, onPick }) {
     : [o.vacantes_abiertas > 0 ? `${o.vacantes_abiertas} vacante${o.vacantes_abiertas > 1 ? 's' : ''} abierta${o.vacantes_abiertas > 1 ? 's' : ''}` : 'Sin vacantes abiertas'];
   return (
     <li>
-      <button type="button" disabled={Boolean(o.relacion)} onClick={() => onPick(o)}
-        className="block w-full cursor-pointer px-4 py-3 text-left transition-colors hover:bg-page disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent">
+      <button type="button" onClick={() => onPick(o)}
+        className="block w-full cursor-pointer px-4 py-3 text-left transition-colors hover:bg-page">
         <span className="block text-sm font-semibold text-ink">{o.nombre}</span>
         <span className="block text-xs text-secondary">{o.detalle}{stats.filter(Boolean).length > 0 && ` · ${stats.filter(Boolean).join(' · ')}`}</span>
         {o.relacion && <span className="mt-0.5 block text-xs font-semibold text-amber-800">{RELACION[o.relacion]}</span>}
@@ -58,7 +60,7 @@ function ProposalModal({ lado, onClose, onSent, accent }) {
   const [results, setResults] = useState(null);
   const [target, setTarget] = useState(null);
   const [form, setForm] = useState({
-    tipo: 'Pasantía', vacantes_proyectadas: 1, duracion_anos: 1, programas: '', mensaje: '', modalidad: '', remuneracion: '',
+    nombre: '', beneficios_empresa: '', tipo: 'Pasantía', vacantes_proyectadas: 1, duracion_anos: 1, programas: '', mensaje: '', modalidad: '', remuneracion: '',
     compromisos: [], responsable_nombre: user?.nombre || '', responsable_contacto: user?.correo || '',
   });
   const [busy, setBusy] = useState(false);
@@ -82,11 +84,13 @@ function ProposalModal({ lado, onClose, onSent, accent }) {
   async function submit(event) {
     event.preventDefault();
     if (!target) { setError(`Elige la ${other} a la que le propones el convenio.`); setStep(1); return; }
+    if (form.nombre.trim().length < 5) { setError('Ponle un nombre al convenio, por ejemplo «Convenio Ingenieros de Sistemas».'); return; }
+    if (form.beneficios_empresa.trim().length < 20) { setError('Explica en al menos una frase qué beneficios tendrá la empresa.'); return; }
     setBusy(true);
     setError('');
     try {
       await convenioService.propose({
-        id_contraparte: target.id, tipo: form.tipo, vacantes_proyectadas: Number(form.vacantes_proyectadas) || 1,
+        id_contraparte: target.id, nombre: form.nombre.trim(), beneficios_empresa: form.beneficios_empresa.trim(), tipo: form.tipo, vacantes_proyectadas: Number(form.vacantes_proyectadas) || 1,
         duracion_anos: Number(form.duracion_anos) || 1, programas: form.programas.split(',').map((p) => p.trim()).filter(Boolean),
         mensaje: form.mensaje.trim() || null, modalidad: form.modalidad || null, remuneracion: form.remuneracion || null,
         compromisos: form.compromisos, responsable_nombre: form.responsable_nombre.trim() || null, responsable_contacto: form.responsable_contacto.trim() || null,
@@ -159,6 +163,17 @@ function ProposalModal({ lado, onClose, onSent, accent }) {
               <button type="button" onClick={() => setStep(1)} className="shrink-0 cursor-pointer border-none bg-transparent p-0 text-xs font-semibold text-green-dark hover:underline">Cambiar</button>
             </div>
 
+            <div><label className={label} htmlFor="cv-nombre">Nombre del convenio</label>
+              <input id="cv-nombre" value={form.nombre} onChange={set('nombre')} maxLength={120} required
+                placeholder="Ej. Convenio Ingenieros de Sistemas 2027" className={field} />
+              <p className="m-0 mt-1 text-xs text-secondary">Con la misma {other} pueden tener varios convenios: uno por programa o propósito.</p></div>
+
+            <div><label className={label} htmlFor="cv-ben">Beneficios para la empresa</label>
+              <textarea id="cv-ben" rows={3} maxLength={2000} value={form.beneficios_empresa} onChange={set('beneficios_empresa')} required
+                placeholder="Ej. Acceso prioritario a practicantes de últimos semestres, apoyo de la oficina de egresados en la selección, espacio en la feria de empleo."
+                className={field} />
+              <p className="m-0 mt-1 text-xs text-secondary">{BENEFICIO_PLATAFORMA}</p></div>
+
             <div className="grid gap-3 sm:grid-cols-3">
               <div><label className={label} htmlFor="cv-tipo">Tipo de convenio</label>
                 <select id="cv-tipo" value={form.tipo} onChange={set('tipo')} className={field}>{['Pasantía', 'Aprendizaje', 'Laboral'].map((t) => <option key={t}>{t}</option>)}</select></div>
@@ -175,7 +190,7 @@ function ProposalModal({ lado, onClose, onSent, accent }) {
                 <select id="cv-rem" value={form.remuneracion} onChange={set('remuneracion')} className={field}>
                   <option value="">Sin definir</option>{Object.entries(REMUNERACION).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
             </div>
-            <div><label className={label} htmlFor="cv-prog">Programas o áreas de interés (opcional)</label>
+            <div><label className={label} htmlFor="cv-prog">Programas o carreras que cubre (opcional)</label>
               <input id="cv-prog" value={form.programas} onChange={set('programas')} placeholder="Ej. Ingeniería de Sistemas, Ingeniería Industrial" className={field} /></div>
 
             <fieldset className="border-none p-0">
@@ -220,6 +235,8 @@ function Terms({ p }) {
   const extra = [p.modalidad && `Modalidad ${MODALIDAD[p.modalidad]?.toLowerCase()}`, p.remuneracion && REMUNERACION[p.remuneracion]].filter(Boolean);
   return (
     <div className="space-y-0.5 text-xs text-secondary">
+      {p.nombre && <p className="m-0 text-sm font-bold text-ink">{p.nombre}</p>}
+      {p.beneficios_empresa && <p className="m-0 whitespace-pre-line text-ink">Beneficios para la empresa: {p.beneficios_empresa}</p>}
       <p className="m-0">{p.tipo} · {plural(p.vacantes_proyectadas, 'vacante')} · {plural(p.duracion_anos, 'año')}{p.programas.length > 0 && <> · {p.programas.join(', ')}</>}</p>
       {extra.length > 0 && <p className="m-0">{extra.join(' · ')}</p>}
       {p.compromisos?.length > 0 && <p className="m-0">Compromisos: {p.compromisos.map((c) => COMPROMISO[c] || c).join('; ')}.</p>}
@@ -320,11 +337,16 @@ export default function ConveniosPanel({ lado, accent = 'bg-green-dark hover:bg-
             {data.convenios.map((c) => (
               <div key={c.id} className="rounded-2xl border border-line bg-white p-5 shadow-2xs">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="m-0 font-display text-sm font-bold text-ink">{c.contraparte.nombre}</h3>
+                  <div>
+                    <h3 className="m-0 font-display text-sm font-bold text-ink">{c.nombre || `Convenio de ${c.tipo.toLowerCase()}`}</h3>
+                    <p className="m-0 text-xs text-secondary">Con {c.contraparte.nombre}</p>
+                  </div>
                   <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[0.65rem] font-bold ${c.por_vencer ? 'border-amber-300 bg-amber-50 text-amber-900' : c.vigente ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-line bg-page text-secondary'}`}>{c.por_vencer ? 'Por vencer' : c.vigente ? 'Vigente' : 'Vencido'}</span>
                 </div>
                 <p className="m-0 mt-0.5 text-xs text-secondary">{c.tipo} · {c.codigo}</p>
                 <p className="m-0 mt-3 text-xs text-secondary">Vence el <strong className="text-ink">{date(c.vence)}</strong> · <strong className="text-ink">{c.vacantes}</strong> {c.vacantes === 1 ? 'vacante exclusiva' : 'vacantes exclusivas'}</p>
+                {c.beneficios_empresa && <p className="m-0 mt-2 whitespace-pre-line text-xs text-ink"><strong>Beneficios para la empresa:</strong> {c.beneficios_empresa}</p>}
+                {c.vigente && <p className="m-0 mt-1 text-xs text-secondary">{BENEFICIO_PLATAFORMA}</p>}
               </div>
             ))}
           </div>
@@ -350,7 +372,7 @@ export default function ConveniosPanel({ lado, accent = 'bg-green-dark hover:bg-
           <ul className="m-0 list-none divide-y divide-line-soft rounded-2xl border border-line bg-white p-0">
             {history.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-sm">
-                <span><strong className="text-ink">{p.contraparte.nombre}</strong> <span className="text-xs text-secondary">· {p.direccion === 'enviada' ? 'enviada' : 'recibida'} · {date(p.respondida_en || p.creada_en)}</span>
+                <span><strong className="text-ink">{p.nombre ? `${p.nombre} · ` : ''}{p.contraparte.nombre}</strong> <span className="text-xs text-secondary">· {p.direccion === 'enviada' ? 'enviada' : 'recibida'} · {date(p.respondida_en || p.creada_en)}</span>
                   {p.respuesta && <span className="block text-xs text-secondary">«{p.respuesta}»</span>}</span>
                 <span className={`text-xs font-bold ${p.estado === 'aprobada' ? 'text-emerald-700' : 'text-secondary'}`}>{ESTADO[p.estado] || p.estado}</span>
               </li>

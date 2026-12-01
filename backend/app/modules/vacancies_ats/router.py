@@ -7,9 +7,12 @@ Endpoints oficiales bajo /api/v1/vacantes y /api/v1/reclutador:
 - Tablero ATS Kanban y transición de fases.
 """
 
+import base64
+import re
 import uuid
 from typing import List, Dict, Any, Optional
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
@@ -33,6 +36,7 @@ from app.modules.vacancies_ats.schemas import (
     ProgramarEntrevistaRequest,
     EntrevistaResponse,
 )
+from app.modules.vacancies_ats.models import Vacante
 from app.modules.vacancies_ats.services import VacancyATSService
 from app.modules.vacancies_ats.candidate_profile import candidate_cv_url_async, candidate_profile_async
 
@@ -444,3 +448,14 @@ async def remove_my_favorite(vacancy_id: uuid.UUID, current_user: Dict[str, Any]
 async def record_vacancy_view(vacancy_id: uuid.UUID, current_user: Dict[str, Any] = Depends(require_role(["egresado"])),
                               db: AsyncSession = Depends(get_db)):
     await VacancyATSService.record_view(db, vacancy_id, current_user)
+
+
+@router.get("/vacantes/{vacancy_id}/portada", include_in_schema=False)
+async def vacancy_cover(vacancy_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    """Foto de fondo de la vacante. La URL lleva la versión, así que el navegador puede guardarla un día."""
+    data = (await db.execute(select(Vacante.portada).where(Vacante.id == vacancy_id))).scalar_one_or_none()
+    match = re.fullmatch(r"data:(image/(?:jpeg|png|webp));base64,(.+)", data or "", re.S)
+    if not match:
+        raise HTTPException(status_code=404, detail="La vacante no tiene foto.")
+    return Response(base64.b64decode(match.group(2)), media_type=match.group(1),
+                    headers={"Cache-Control": "public, max-age=86400"})

@@ -445,7 +445,9 @@ CREATE TABLE convenios_interinstitucionales (
     puntuacion_satisfaccion NUMERIC(3,2) DEFAULT 0.00,
     url_documento_soporte TEXT,
     persona_contacto_ies VARCHAR(150),
-    creado_en TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL
+    creado_en TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    nombre VARCHAR(120),                 -- copiado de la propuesta aceptada
+    beneficios_empresa TEXT
 );
 
 CREATE INDEX idx_convenios_estado ON convenios_interinstitucionales(estado);
@@ -471,11 +473,13 @@ CREATE TABLE solicitudes_convenio_ies (
     remuneracion VARCHAR(30),            -- 'a_convenir', 'remunerada', 'con_auxilio', 'sin_remuneracion'
     compromisos TEXT[] NOT NULL DEFAULT '{}',
     responsable_nombre VARCHAR(150),
-    responsable_contacto VARCHAR(200)
+    responsable_contacto VARCHAR(200),
+    nombre VARCHAR(120),                 -- p. ej. «Convenio Ingenieros de Sistemas»; una pareja puede tener varios
+    beneficios_empresa TEXT              -- qué gana la empresa, explicado por quien propone
 );
 
--- Una sola propuesta abierta por pareja empresa-IES
-CREATE UNIQUE INDEX uq_solicitud_convenio_abierta ON solicitudes_convenio_ies (id_empresa, id_institucion) WHERE estado IN ('pendiente', 'en_revision');
+-- Varias propuestas abiertas por pareja empresa-IES, pero no dos con el mismo nombre
+CREATE UNIQUE INDEX uq_solicitud_convenio_abierta ON solicitudes_convenio_ies (id_empresa, id_institucion, lower(nombre)) WHERE estado IN ('pendiente', 'en_revision');
 CREATE INDEX ix_solicitudes_convenio_institucion ON solicitudes_convenio_ies (id_institucion, estado);
 CREATE INDEX ix_solicitudes_convenio_empresa ON solicitudes_convenio_ies (id_empresa, estado);
 
@@ -634,6 +638,7 @@ CREATE TABLE vacantes (
     beneficios TEXT[],
     estado estado_vacante_enum DEFAULT 'abierta' NOT NULL,
     id_convenio UUID REFERENCES convenios_interinstitucionales(id) ON DELETE SET NULL, -- vacante exclusiva de los egresados de la IES del convenio
+    portada TEXT, -- foto de fondo de la tarjeta (data URI JPEG, PNG o WebP); sin ella se usa el logo
     publicado_en TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
     fecha_cierre DATE NOT NULL,
     creado_en TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
@@ -734,7 +739,10 @@ CREATE TABLE entrevistas_postulacion (
     url_reunion TEXT, -- Enlace Google Meet / Microsoft Teams o dirección física
     objetivo TEXT NOT NULL, -- 'Entrevista técnica sobre proyectos en React y SQL'
     estado estado_entrevista_enum DEFAULT 'programada' NOT NULL,
-    creado_en TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL
+    creado_en TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    nota TEXT,                       -- nota compartida (p. ej. enlace de Zoom); la ven el egresado y la empresa
+    nota_autor VARCHAR(20),          -- 'egresado' | 'empresa'
+    nota_actualizada_en TIMESTAMPTZ
 );
 
 CREATE INDEX idx_entrevistas_fecha ON entrevistas_postulacion(fecha_entrevista);
