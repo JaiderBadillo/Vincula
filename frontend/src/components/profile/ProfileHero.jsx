@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { getInitials, resizeImage } from '../../hooks/useProfile.js';
 import { applicationService } from '../../services/applicationService.js';
+import LoadingDots from '../common/LoadingDots.jsx';
 
-const DEFAULT_COVER = '/images/profile/cover-office.jpg';
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 export default function ProfileHero({
@@ -58,14 +58,14 @@ export default function ProfileHero({
     let active = true;
     applicationService.getMyApplications()
       .then((list) => active && setApplications(list))
-      .catch(() => {});
+      .catch(() => active && setApplications(undefined));
     return () => {
       active = false;
     };
   }, []);
 
   const today = new Date().toLocaleDateString('en-CA'); // AAAA-MM-DD en hora local
-  const count = (test) => (applications ? String(applications.filter(test).length) : '—');
+  const count = (test) => (applications ? String(applications.filter(test).length) : applications === undefined ? 'No disponible' : <LoadingDots />);
   const stats = [
     { icon: 'bx-send', value: count((a) => !['contratado', 'descartados'].includes(a.fase_actual)), label: 'Postulaciones activas' },
     { icon: 'bx-calendar-event', value: count((a) => a.interview?.isUpcoming && a.interview.date >= today), label: 'Entrevistas próximas' },
@@ -75,13 +75,16 @@ export default function ProfileHero({
   return (
     <section className="relative isolate" aria-label="Encabezado del perfil">
       {/* ─── Cover ─── */}
-      <div className="group/cover relative h-48 overflow-hidden bg-ink sm:h-56 lg:h-64">
-        <img
-          src={profile.cover || DEFAULT_COVER}
-          alt=""
-          className="profile-cover-img size-full object-cover object-[center_35%]"
-          decoding="async"
-        />
+      {/* Sin portada propia: fondo liso de la marca, sin fotos de personas */}
+      <div className="group/cover relative h-48 overflow-hidden bg-gradient-to-br from-ink to-green-dark sm:h-56 lg:h-64">
+        {profile.cover && (
+          <img
+            src={profile.cover}
+            alt=""
+            className="profile-cover-img size-full object-cover object-[center_35%]"
+            decoding="async"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/25 to-transparent" aria-hidden="true" />
         <div className="hero-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
 
