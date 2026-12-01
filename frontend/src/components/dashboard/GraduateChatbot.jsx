@@ -85,12 +85,19 @@ function AssistantMessage({ content }) {
   return <div className="graduate-chat__text">{blocks}</div>;
 }
 
-const SUGGESTIONS = [
-  { icon: 'bx-file', title: 'Revisar mi hoja de vida', text: 'Quiero evaluar mi hoja de vida. ¿Cómo podemos empezar?' },
-  { icon: 'bx-conversation', title: 'Practicar una entrevista', text: 'Ayúdame a practicar una entrevista laboral. Hazme una pregunta a la vez.' },
-  { icon: 'bx-user', title: 'Mejorar mi perfil', text: 'Quiero escribir un mejor perfil profesional. ¿Qué necesitas saber de mí?' },
-  { icon: 'bx-compass', title: 'Explorar Víncula', text: '¿Cómo encuentro vacantes y reviso mis postulaciones en Víncula?' },
-];
+function buildSuggestions(program) {
+  const careerHint = program ? ` orientada a mi carrera (${program})` : ' orientada a mi carrera';
+  return [
+    { icon: 'bx-file', title: 'Revisar mi hoja de vida', text: 'Quiero evaluar mi hoja de vida. ¿Cómo podemos empezar?' },
+    {
+      icon: 'bx-conversation',
+      title: 'Practicar una entrevista',
+      text: `Ayúdame a practicar una entrevista laboral${careerHint}. Preséntame primero el contexto de la empresa, el cargo y el caso a evaluar, y hazme una pregunta a la vez.`,
+    },
+    { icon: 'bx-user', title: 'Mejorar mi perfil', text: 'Quiero escribir un mejor perfil profesional. ¿Qué necesitas saber de mí?' },
+    { icon: 'bx-compass', title: 'Explorar Víncula', text: '¿Cómo encuentro vacantes y reviso mis postulaciones en Víncula?' },
+  ];
+}
 
 // Solo vive dentro del portal del egresado. Cambiar de cuenta destruye su estado.
 // Lo citado se separa de lo que solo se consultó; cada fragmento se puede abrir para comprobarlo.
@@ -124,6 +131,7 @@ export default function GraduateChatbot() {
 function ChatPanel() {
   const { profile } = useProfile();
   const savedCvs = profile?.cvs || [];
+  const suggestions = buildSuggestions(profile?.program);
 
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -351,7 +359,7 @@ function ChatPanel() {
             </div>
             {!messages.length && !document && (
               <div className="graduate-chat__suggestions">
-                {SUGGESTIONS.map((item) => <button type="button" key={item.title} disabled={!!busy} onClick={() => send(item.text)}>
+                {suggestions.map((item) => <button type="button" key={item.title} disabled={!!busy} onClick={() => send(item.text)}>
                   <ChatIcon name={item.icon} /><span>{item.title}</span><ChatIcon name="bx-chevron-right" />
                 </button>)}
               </div>

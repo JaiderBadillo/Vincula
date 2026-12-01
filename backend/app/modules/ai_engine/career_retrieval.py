@@ -1,5 +1,5 @@
-"""Recuperación para el Copiloto de Carrera: guías curadas, fragmentos del CV
-y vacantes reales abiertas en Víncula afines a los programas del egresado."""
+"""Recuperación para el Copiloto de Carrera: perfil académico del egresado,
+guías curadas, fragmentos del CV y vacantes reales abiertas en Víncula."""
 
 import hashlib
 import json
@@ -16,6 +16,15 @@ from app.core.text_similarity import TfidfIndex
 from app.modules.convenios.visibility import SQL_VISIBLE_PARA_EG
 
 STOP = frozenset("a al como con de del el en es la las lo los mi mis para por que se su sus tu un una unas unos y yo quiero puedes ayuda dame hacer sobre este esta cual cómo".split())
+INTERVIEW_PATTERN = re.compile(
+    r"\b(entrevista|entrevistador|entrevistas|simula\w*|practic\w*\s+(?:una\s+)?entrevista|caso\s+pr[aá]ctico)\b",
+    re.IGNORECASE,
+)
+
+
+def is_interview_query(query: str) -> bool:
+    """Indica si la consulta corresponde a una práctica o simulación de entrevista."""
+    return bool(INTERVIEW_PATTERN.search(query or ""))
 
 
 def tokens(value: str) -> list[str]:
@@ -60,16 +69,47 @@ def describe(doc: dict) -> dict:
     return {**doc, "stable_id": f"guia:{doc['id']}@{doc.get('version')}", "tipo": "guia"}
 
 
-def rank_vacancy_docs(query: str, docs: list[dict], limit: int = 2, min_similarity: float = 0.1) -> list[dict]:
-    """Las vacantes más parecidas a la consulta (TF-IDF + coseno); ninguna si la consulta no las toca."""
+def rank_vacancy_docs(
+    query: str,
+    docs: list[dict],
+    limit: int = 2,
+    min_similarity: float = 0.1,
+    fallback_top: bool = False,
+) -> list[dict]:
+    """Las vacantes más parecidas a la consulta (TF-IDF + coseno).
+    En modo entrevista (fallback_top=True), si el usuario no nombró una vacante
+    específica, entrega las vacantes afines a su carrera para contextualizar la simulación."""
     if not docs:
         return []
     index = TfidfIndex([d["title"] + " " + d["text"] for d in docs])
-    return [docs[i] for i, _ in index.best_matches(query, limit=limit, min_similarity=min_similarity)]
+    matched = [docs[i] for i, _ in index.best_matches(query, limit=limit, min_similarity=min_similarity)]
+    if not matched and fallback_top:
+        return docs[:limit]
+    return matched
+
+
+PERFIL_EGRESADO_SQL = """
+    SELECT eg.id, eg.actualizado_en, eg.titular_profesional, eg.ciudad_residencia,
+           pa.nombre AS programa, ae.nivel_formacion, ae.ano_graduacion,
+           inst.nombre_oficial AS institucion,
+           array_remove(array_agg(DISTINCT tc.nombre), NULL) AS competencias
+    FROM egresados eg
+    LEFT JOIN academicos_egresado ae ON ae.id_egresado = eg.id
+    LEFT JOIN programas_academicos pa ON pa.id = ae.id_programa
+    LEFT JOIN instituciones inst ON inst.id = ae.id_institucion
+    LEFT JOIN competencias_egresado ce ON ce.id_egresado = eg.id
+    LEFT JOIN taxonomia_competencias tc ON tc.id = ce.id_competencia
+    WHERE eg.id = CAST(:eid AS uuid) OR eg.id_usuario = CAST(:uid AS uuid)
+    GROUP BY eg.id, pa.nombre, ae.nivel_formacion, ae.ano_graduacion, inst.nombre_oficial
+    ORDER BY ae.ano_graduacion DESC NULLS LAST
+    LIMIT 1
+"""
 
 
 VACANTES_AFINES_SQL = """
     SELECT v.id, v.actualizado_en, v.titulo, COALESCE(e.nombre_comercial, e.razon_social) AS empresa,
+           e.sector_economico, e.tamano_empresa, e.ciudad AS ciudad_empresa,
+           COALESCE(NULLIF(TRIM(e.descripcion_corporativa), ''), e.descripcion_ciiu) AS contexto_empresa,
            v.modalidad::text, v.nivel_experiencia, v.descripcion, v.requisitos,
            array_remove(array_agg(DISTINCT tc.nombre || CASE WHEN cev.es_obligatoria THEN ' (obligatoria)' ELSE '' END), NULL) AS competencias
     FROM vacantes v
@@ -82,29 +122,79 @@ VACANTES_AFINES_SQL = """
     WHERE v.estado = 'abierta' AND (eg.id = CAST(:eid AS uuid) OR eg.id_usuario = CAST(:uid AS uuid))
       AND {visible}
     GROUP BY v.id, e.id
+    ORDER BY v.actualizado_en DESC NULLS LAST
     LIMIT 12
 """.replace("{visible}", SQL_VISIBLE_PARA_EG)  # las vacantes exclusivas de convenio solo para su IES
 
 
+async def retrieve_graduate_profile(session, current_user: dict) -> list[dict]:
+    """Recupera carrera, institución, titular y competencias del egresado (sin PII de contacto)."""
+    eid = str(current_user.get("id_entidad") or "00000000-0000-0000-0000-000000000000")
+    uid = str(current_user.get("sub") or current_user.get("id") or "00000000-0000-0000-0000-000000000000")
+    row = (await session.execute(sql(PERFIL_EGRESADO_SQL), {"eid": eid, "uid": uid})).fetchone()
+    if not row:
+        return []
+    eg_id, actualizado, titular, ciudad, programa, nivel, ano_grado, institucion, competencias = row
+    partes = []
+    if programa:
+        grado = f" ({nivel})" if nivel else ""
+        inst_str = f" — {institucion}" if institucion else ""
+        ano_str = f", cohorte {ano_grado}" if ano_grado else ""
+        partes.append(f"Carrera / programa académico: {programa}{grado}{inst_str}{ano_str}.")
+    if titular:
+        partes.append(f"Titular profesional: {titular}.")
+    if ciudad:
+        partes.append(f"Ciudad de residencia: {ciudad}.")
+    if competencias:
+        partes.append("Competencias registradas en el perfil: " + ", ".join(competencias[:12]) + ".")
+    if not partes:
+        return []
+    return [{
+        "id": "perfil_egresado",
+        "title": f"Perfil académico del egresado · {programa or 'Víncula'}",
+        "text": "\n".join(partes),
+        "stable_id": f"perfil:{eg_id}",
+        "tipo": "perfil",
+        "version": str(actualizado or "actual"),
+        "procedencia": "Perfil académico registrado en Víncula",
+        "permiso": "Del propio egresado; solo formación y competencias (sin datos de contacto)",
+    }]
+
+
 async def retrieve_vacancies(session, current_user: dict, query: str, limit: int = 2) -> list[dict]:
-    """Vacantes reales afines al egresado, como fuentes citables del copiloto."""
+    """Vacantes reales afines al egresado, incluyendo sector y contexto de la empresa."""
     eid = str(current_user.get("id_entidad") or "00000000-0000-0000-0000-000000000000")
     uid = str(current_user.get("sub") or current_user.get("id") or "00000000-0000-0000-0000-000000000000")
     rows = (await session.execute(sql(VACANTES_AFINES_SQL), {"eid": eid, "uid": uid})).fetchall()
     docs = []
-    for vacante_id, actualizada, titulo, empresa, modalidad, nivel, descripcion, requisitos, competencias in rows:
-        partes = [f"Vacante abierta en Víncula: {titulo} — {empresa} ({modalidad}, nivel {nivel})."]
+    for (
+        vacante_id, actualizada, titulo, empresa,
+        sector_economico, tamano_empresa, ciudad_empresa, contexto_empresa,
+        modalidad, nivel, descripcion, requisitos, competencias,
+    ) in rows:
+        meta_empresa = ", ".join(p for p in [
+            f"sector {sector_economico}" if sector_economico else "",
+            f"tamaño {tamano_empresa}" if tamano_empresa else "",
+            ciudad_empresa or "",
+        ] if p)
+        partes = [
+            f"Vacante abierta en Víncula: {titulo} — {empresa}"
+            + (f" ({meta_empresa})" if meta_empresa else "")
+            + f" · Modalidad {modalidad}, nivel {nivel}."
+        ]
+        if contexto_empresa:
+            partes.append(f"Contexto de la empresa: {str(contexto_empresa)[:400]}")
         if descripcion:
-            partes.append(descripcion[:600])
+            partes.append(f"Descripción del cargo: {descripcion[:550]}")
         if requisitos:
             partes.append("Requisitos: " + "; ".join(str(r) for r in requisitos[:6]))
         if competencias:
             partes.append("Competencias exigidas: " + ", ".join(competencias[:10]))
-        docs.append({"id": f"vac_{len(docs) + 1}", "title": f"Vacante en Víncula · {titulo}", "text": "\n".join(partes),
+        docs.append({"id": f"vac_{len(docs) + 1}", "title": f"Vacante en Víncula · {titulo} ({empresa})", "text": "\n".join(partes),
                      "stable_id": f"vac:{vacante_id}", "tipo": "vacante", "version": str(actualizada),
                      "procedencia": f"Vacante publicada en Víncula por {empresa}",
                      "permiso": "Oferta abierta visible para este egresado"})
-    return rank_vacancy_docs(query, docs, limit=limit)
+    return rank_vacancy_docs(query, docs, limit=limit, fallback_top=is_interview_query(query))
 
 
 def retrieve(query: str, cv_text: str = "", limit: int = 5) -> list[dict]:
