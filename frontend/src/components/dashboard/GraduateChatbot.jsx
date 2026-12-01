@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { normalizeRole } from '../auth/ProtectedRoute.jsx';
+import { useProfile } from '../../hooks/useProfile.js';
 import { authService } from '../../services/authService.js';
 import { graduateChatService } from '../../services/graduateChatService.js';
 import './GraduateChatbot.css';
+
+function formatCvSize(bytes) {
+  if (!bytes || typeof bytes !== 'number') return '';
+  return bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
+}
 
 function ChatIcon({ name }) {
   const paths = {
@@ -16,6 +22,10 @@ function ChatIcon({ name }) {
     'bx-bot': 'M5 7h14a2 2 0 0 1 2 2v10H3V9a2 2 0 0 1 2-2Z M12 7V3 M8 12v2 M16 12v2 M9 17h6 M1 11v5 M23 11v5',
     'bx-reset': 'M3 10a9 9 0 1 1 1 7 M3 4v6h6',
     'bx-minus': 'M5 12h14',
+    'bx-expand': 'M15 3h6v6 M9 21H3v-6 M21 3l-7 7 M3 21l7-7',
+    'bx-collapse': 'M4 14h6v6 M20 10h-6V4 M14 10l7-7 M3 21l7-7',
+    'bx-upload': 'M12 16V4 M7 9l5-5 5 5 M4 20h16',
+    'bx-check': 'M5 12l5 5L20 7',
     'bx-chevron-right': 'm9 5 7 7-7 7',
     'bx-chevron-down': 'm5 9 7 7 7-7',
     'bx-x': 'm6 6 12 12 M6 18 18 6',
@@ -112,7 +122,12 @@ export default function GraduateChatbot() {
 }
 
 function ChatPanel() {
+  const { profile } = useProfile();
+  const savedCvs = profile?.cvs || [];
+
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [attachMenuOpen, setAttachMenuOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState('');
   const [document, setDocument] = useState(null);
@@ -122,6 +137,7 @@ function ChatPanel() {
   const launcher = useRef(null);
   const input = useRef(null);
   const fileInput = useRef(null);
+  const attachWrap = useRef(null);
   const log = useRef(null);
   const pending = useRef(null);
   const requestVersion = useRef(0);
@@ -133,13 +149,25 @@ function ChatPanel() {
 
   useEffect(() => {
     if (open) input.current?.focus();
-  }, [open]);
+  }, [open, expanded]);
 
   useEffect(() => {
     if (open && log.current) log.current.scrollTop = log.current.scrollHeight;
-  }, [open, messages, busy, error]);
+  }, [open, expanded, messages, busy, error]);
+
+  useEffect(() => {
+    if (!attachMenuOpen) return undefined;
+    function handleOutsideClick(event) {
+      if (attachWrap.current && !attachWrap.current.contains(event.target)) {
+        setAttachMenuOpen(false);
+      }
+    }
+    window.addEventListener('mousedown', handleOutsideClick);
+    return () => window.removeEventListener('mousedown', handleOutsideClick);
+  }, [attachMenuOpen]);
 
   function close() {
+    setAttachMenuOpen(false);
     setOpen(false);
     launcher.current?.focus();
   }
@@ -148,6 +176,7 @@ function ChatPanel() {
     requestVersion.current += 1;
     pending.current?.abort();
     pending.current = null;
+    setAttachMenuOpen(false);
     setBusy('');
     setMessages([]);
     setDraft('');
@@ -160,6 +189,7 @@ function ChatPanel() {
   async function send(text = draft) {
     const message = text.trim();
     if (!message || pending.current || message.length > 4000) return;
+    setAttachMenuOpen(false);
     const controller = new AbortController();
     pending.current = controller;
     const version = ++requestVersion.current;
@@ -201,6 +231,7 @@ function ChatPanel() {
   async function attach(event) {
     const file = event.target.files?.[0];
     event.target.value = '';
+    setAttachMenuOpen(false);
     if (!file || pending.current) return;
     setError('');
     setFailedMessage('');
@@ -233,17 +264,81 @@ function ChatPanel() {
     }
   }
 
+  async function attachProfileCv(cv) {
+    setAttachMenuOpen(false);
+    if (!cv?.id || pending.current) return;
+    setError('');
+    setFailedMessage('');
+    const controller = new AbortController();
+    pending.current = controller;
+    const version = ++requestVersion.current;
+    const timeout = setTimeout(() => controller.abort(), 30000);
+    setBusy('file');
+    try {
+      const data = await graduateChatService.readProfileDocument(cv.id, controller.signal);
+      if (version !== requestVersion.current) return;
+      if (!data.text) throw new Error('No se pudo leer el contenido de esa hoja de vida.');
+      setMessages([]);
+      setDocument({ id: cv.id, name: data.name || cv.fileName || 'Hoja de vida.pdf', text: data.text, fromProfile: true });
+      setDraft('Evalúa mi hoja de vida: identifica fortalezas, aspectos por mejorar y tres acciones prioritarias.');
+      input.current?.focus();
+    } catch (err) {
+      if (version === requestVersion.current) setError(err.name === 'AbortError'
+        ? 'La lectura tardó demasiado. Intenta nuevamente.'
+        : err instanceof TypeError ? 'No hay conexión para leer la hoja de vida. Intenta nuevamente.' : err.message);
+    } finally {
+      clearTimeout(timeout);
+      if (version === requestVersion.current) {
+        pending.current = null;
+        setBusy('');
+      }
+    }
+  }
+
   const practicing = messages.some((item) => item.role === 'user' && /entrevista/i.test(item.content))
     && messages.at(-1)?.role === 'assistant' && !/^Terminemos la práctica/.test(messages.at(-2)?.content || '');
 
   return (
     <div className="graduate-chat">
+      {open && expanded && (
+        <div
+          className="graduate-chat__backdrop"
+          aria-hidden="true"
+          onClick={() => setExpanded(false)}
+        />
+      )}
       {open && (
-        <section className="graduate-chat__panel" role="dialog" aria-label="Asistente Víncula"
-          onKeyDown={(event) => { if (event.key === 'Escape') { event.stopPropagation(); close(); } }}>
+        <section
+          className={`graduate-chat__panel${expanded ? ' graduate-chat__panel--expanded' : ''}`}
+          role="dialog"
+          aria-modal={expanded || undefined}
+          aria-label="Asistente Víncula"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              event.stopPropagation();
+              if (attachMenuOpen) {
+                setAttachMenuOpen(false);
+              } else if (expanded) {
+                setExpanded(false);
+              } else {
+                close();
+              }
+            }
+          }}
+        >
           <header className="graduate-chat__header">
             <span className="graduate-chat__avatar" aria-hidden="true"><ChatIcon name="bx-bot" /></span>
             <div className="graduate-chat__heading"><h2>Asistente Víncula</h2><p>Tu próximo paso empieza aquí</p></div>
+            <button
+              type="button"
+              className="graduate-chat__icon"
+              onClick={() => setExpanded((prev) => !prev)}
+              title={expanded ? 'Reducir vista' : 'Agrandar vista'}
+              aria-label={expanded ? 'Reducir vista del chat' : 'Agrandar vista del chat'}
+              aria-pressed={expanded}
+            >
+              <ChatIcon name={expanded ? 'bx-collapse' : 'bx-expand'} />
+            </button>
             <button type="button" className="graduate-chat__icon" onClick={reset} title="Nueva conversación" aria-label="Nueva conversación"><ChatIcon name="bx-reset" /></button>
             <button type="button" className="graduate-chat__icon" onClick={close} title="Minimizar chat" aria-label="Minimizar chat"><ChatIcon name="bx-minus" /></button>
           </header>
@@ -281,12 +376,14 @@ function ChatPanel() {
 
           <div className="graduate-chat__composer">
             {document && <div className="graduate-chat__document">
-              <ChatIcon name="bxs-file-pdf" /><span title={document.name}>{document.name}</span>
+              <ChatIcon name="bxs-file-pdf" />
+              <span title={document.name}>{document.name}</span>
+              {document.fromProfile && <em className="graduate-chat__doc-tag">De tu perfil</em>}
               <button type="button" disabled={!!busy} onClick={reset} aria-label="Quitar documento e iniciar nueva conversación" title="Quitar documento e iniciar nueva conversación"><ChatIcon name="bx-x" /></button>
             </div>}
             <form onSubmit={(event) => { event.preventDefault(); send(); }}>
               <label className="graduate-chat__sr-only" htmlFor="graduate-chat-input">Escribe tu pregunta</label>
-              <textarea id="graduate-chat-input" ref={input} value={draft} rows={2} maxLength={4000}
+              <textarea id="graduate-chat-input" ref={input} value={draft} rows={expanded ? 3 : 2} maxLength={4000}
                 placeholder="Escribe tu pregunta…" disabled={!!busy}
                 onChange={(event) => setDraft(event.target.value)}
                 onKeyDown={(event) => {
@@ -296,9 +393,78 @@ function ChatPanel() {
                 }} />
               <div className="graduate-chat__tools">
                 <input type="file" accept=".pdf,application/pdf" ref={fileInput} onChange={attach} hidden />
-                <button type="button" className="graduate-chat__attach" disabled={!!busy} onClick={() => fileInput.current?.click()} title="PDF con texto, máximo 5 MB y 15 páginas. Un nuevo archivo inicia otra conversación.">
-                  <ChatIcon name="bx-paperclip" /> Adjuntar CV
-                </button>
+                <div className="graduate-chat__attach-wrap" ref={attachWrap}>
+                  {attachMenuOpen && (
+                    <div className="graduate-chat__attach-menu" role="menu" aria-label="Seleccionar hoja de vida">
+                      <div className="graduate-chat__attach-section">
+                        <p className="graduate-chat__attach-title">
+                          Hojas de vida en tu perfil ({savedCvs.length})
+                        </p>
+                        {savedCvs.length > 0 ? (
+                          <ul className="graduate-chat__cv-list">
+                            {savedCvs.map((cv) => {
+                              const isSelected = document?.id === cv.id;
+                              const sizeLabel = formatCvSize(cv.size);
+                              return (
+                                <li key={cv.id}>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    disabled={!!busy}
+                                    className={`graduate-chat__cv-item${isSelected ? ' graduate-chat__cv-item--active' : ''}`}
+                                    onClick={() => attachProfileCv(cv)}
+                                  >
+                                    <ChatIcon name="bxs-file-pdf" />
+                                    <span className="graduate-chat__cv-info">
+                                      <strong title={cv.fileName}>{cv.fileName}</strong>
+                                      <small>
+                                        {cv.primary ? 'Principal' : 'Guardada'}
+                                        {sizeLabel ? ` · ${sizeLabel}` : ''}
+                                      </small>
+                                    </span>
+                                    {isSelected && <ChatIcon name="bx-check" />}
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        ) : (
+                          <p className="graduate-chat__cv-empty">
+                            No tienes hojas de vida guardadas en tu perfil todavía.
+                          </p>
+                        )}
+                      </div>
+                      <div className="graduate-chat__attach-footer">
+                        <button
+                          type="button"
+                          role="menuitem"
+                          disabled={!!busy}
+                          className="graduate-chat__upload-btn"
+                          onClick={() => {
+                            setAttachMenuOpen(false);
+                            fileInput.current?.click();
+                          }}
+                        >
+                          <ChatIcon name="bx-upload" />
+                          <span>Subir otro PDF desde mi equipo</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    className="graduate-chat__attach"
+                    disabled={!!busy}
+                    aria-expanded={attachMenuOpen}
+                    aria-haspopup="menu"
+                    onClick={() => setAttachMenuOpen((prev) => !prev)}
+                    title="Elige una hoja de vida de tu perfil o sube un PDF (máximo 5 MB y 15 páginas)."
+                  >
+                    <ChatIcon name="bx-paperclip" />
+                    <span>Adjuntar CV</span>
+                    {savedCvs.length > 0 && <span className="graduate-chat__attach-count">{savedCvs.length}</span>}
+                  </button>
+                </div>
                 <span className="graduate-chat__count">{draft.length}/4000</span>
                 <button type="submit" className="graduate-chat__send" disabled={!!busy || !draft.trim()} aria-label="Enviar mensaje"><ChatIcon name="bx-up-arrow-alt" /></button>
               </div>
