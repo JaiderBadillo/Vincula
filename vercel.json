@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/v1/:path*",
-      "destination": "https://vincula-api.onrender.com/api/v1/:path*"
+      "destination": "https://vincula-api-virginia.onrender.com/api/v1/:path*"
     },
     {
       "source": "/(.*)",
