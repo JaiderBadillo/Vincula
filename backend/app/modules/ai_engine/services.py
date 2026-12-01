@@ -286,20 +286,20 @@ class TalentMatcherService:
                 ("admin", ["administrac", "gestion", "gerencia", "comercial", "negocios"]),
                 ("logist", ["logistic", "suministro", "operaciones", "almacen"]),
                 ("electr", ["electron", "automatiz", "control", "instrumentac"]),
-                ("ambient", ["ambient", "sst", "sostenib", "hseq"])
+                ("ambient", ["ambient", "sst", "sostenib", "hseq"]),
+                ("industrial", ["industrial", "produccion", "procesos", "calidad", "manufactur", "planta",
+                                "operaciones", "logistic", "suministro"]),
             ]
+            familias_carrera = {raiz for raiz, sin in palabras_clave_area if any(s in clean_carrera for s in sin)}
+            familias_vacante = {raiz for raiz, sin in palabras_clave_area if any(s in clean_vac_cat for s in sin)}
 
-            es_afin_por_texto = False
-            for raiz, sinonimos in palabras_clave_area:
-                if any(s in clean_carrera for s in sinonimos) and any(s in clean_vac_cat for s in sinonimos):
-                    es_afin_por_texto = True
-                    break
-
-            if es_afin_por_texto:
+            if familias_carrera & familias_vacante:
                 score_academico = 22.0
                 afinidad_academica = True
+            elif familias_carrera and familias_vacante:
+                score_academico = 5.0  # se sabe el área de las dos y no coinciden (industrial frente a software)
             else:
-                score_academico = 15.0
+                score_academico = 15.0  # no se reconoce el área de alguna: sin premio ni castigo
 
         # Bonus por Sello Digital IES (+3 puntos hasta máx 25 en factor académico)
         if tiene_sello:

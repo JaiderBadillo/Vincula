@@ -7,6 +7,7 @@ import logging
 from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
 from typing import Dict, Any, List
 import json
+import re
 import uuid
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -79,6 +80,9 @@ async def update_my_profile(
             allowed = {"photo", "cover", "links", "skills", "languages", "experience", "otherEducation", "preferences", "privacy", "alerts", "thesis"}
             if value is None or set(value) - allowed or len(json.dumps(value, ensure_ascii=False)) > 750_000:
                 raise HTTPException(status_code=422, detail="El perfil adicional contiene datos no permitidos o supera el tamaño máximo.")
+            bad = _experience_error(value.get("experience"), (graduate.perfil_adicional or {}).get("experience"))
+            if bad:
+                raise HTTPException(status_code=422, detail=bad)
             for image_key in ("photo", "cover"):
                 image = value.get(image_key)
                 if image is not None and (not isinstance(image, str) or len(image) > 350_000 or not (image.startswith("data:image/jpeg;base64,") or image.startswith("https://"))):
@@ -90,6 +94,33 @@ async def update_my_profile(
         setattr(graduate, fields[key], value)
     await db.commit()
     return await GraduateService.get_profile_async(db, str(user_id))
+
+
+def _experience_error(items: Any, stored: Any) -> str:
+    """Motivo de rechazo de la experiencia laboral, o '' si está bien.
+
+    Fechas en formato AAAA-MM (el del formulario). Lo que ya estaba guardado no se vuelve a juzgar:
+    un dato viejo no debe impedir que la persona guarde el resto de su perfil.
+    """
+    if items is None:
+        return ""
+    if not isinstance(items, list):
+        return "La experiencia laboral debe ser una lista."
+    previous = stored if isinstance(stored, list) else []
+    for item in items:
+        if not isinstance(item, dict) or item in previous:
+            continue
+        start, end = str(item.get("start") or ""), str(item.get("end") or "")
+        month = r"\d{4}-(0[1-9]|1[0-2])"
+        if not re.fullmatch(month, start):
+            return "Cada experiencia necesita un mes de inicio válido (AAAA-MM)."
+        if item.get("current"):
+            continue
+        if not re.fullmatch(month, end):
+            return "Indica el mes de fin de la experiencia o márcala como actual."
+        if end < start:
+            return f"La experiencia en «{item.get('role') or item.get('company') or 'tu cargo'}» termina antes de empezar."
+    return ""
 
 
 async def _own_graduate(db: AsyncSession, current_user: Dict[str, Any]) -> Egresado:
