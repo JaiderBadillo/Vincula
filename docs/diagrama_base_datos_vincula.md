@@ -599,9 +599,9 @@ erDiagram
 
 ## 8. Cómo mantener el SQL y el diagrama iguales a la base de datos desplegada
 
-La fuente de verdad es la base de datos desplegada; el SQL del repositorio es su copia legible. Cada vez que se aplique una migración (`database/*.sql`):
+La fuente de verdad es la base de datos desplegada; `database/schema_vincula_completo.sql` es el único archivo SQL y crea la base completa desde cero. Cada vez que cambie el modelo:
 
-1. Reflejar el cambio en `schema_vincula_completo.sql` (y en este documento si cambian tablas o relaciones).
+1. Editar `schema_vincula_completo.sql`, aplicar en la base existente solo la diferencia (ALTER) y actualizar este documento si cambian tablas o relaciones.
 2. Verificar que no haya deriva, desde `backend/`:
 
 ```bash

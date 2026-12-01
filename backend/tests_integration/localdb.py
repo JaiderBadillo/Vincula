@@ -2,7 +2,7 @@
 Base PostgreSQL local y desechable para las pruebas integradas. Nunca usa el .env ni la base de producción.
 
 Requiere un servidor local (variables PGTEST_HOST/PGTEST_PORT/PGTEST_BIN). Cada ejecución recrea la base
-`vincula_it` con el esquema del repositorio y las migraciones, y deja datos exclusivamente sintéticos.
+`vincula_it` con el esquema único del repositorio (database/schema_vincula_completo.sql), y deja datos exclusivamente sintéticos.
 """
 
 import os
@@ -15,12 +15,6 @@ PORT = os.getenv("PGTEST_PORT", "54329")
 BIN = Path(os.getenv("PGTEST_BIN", r"C:\Program Files\PostgreSQL\17\bin"))
 NAME = "vincula_it"
 ROOT = Path(__file__).resolve().parents[2] / "database"
-SCRIPTS = ("notificaciones notificaciones_historial convenios convenios_detalle hiring_phase moderation "
-           "password_reset document_upload_provenance advisor_profile_notifications_access advisor_google_link "
-           "pensum_subject_tools program_previous_cycle programa_sedes "
-           "migrations/20261116_graduate_profile_additional migrations/20261129_auditoria_sesiones_titular "
-           "migrations/20261129_vacantes_favoritas "
-           "migrations/20261129_visitas_vacante").split()
 
 assert HOST in ("127.0.0.1", "localhost"), "Las pruebas integradas solo corren contra una base local."
 
@@ -55,8 +49,3 @@ def recreate():
         local = Path(folder) / "schema.sql"
         local.write_text(schema, encoding="utf-8")
         _psql(NAME, "-v", "ON_ERROR_STOP=1", "-f", str(local))
-    for name in SCRIPTS:
-        # password_reset.sql referencia roles de Supabase que no existen en local: no se detiene por eso.
-        _psql(NAME, "-v", f"ON_ERROR_STOP={0 if name == 'password_reset' else 1}", "-f", str(ROOT / f"{name}.sql"))
-    # La migración otorgó permisos antes de que existieran todas las tablas de este montaje.
-    _psql(NAME, "-v", "ON_ERROR_STOP=1", "-f", str(ROOT / "migrations/20261129_auditoria_sesiones_titular.sql"))
