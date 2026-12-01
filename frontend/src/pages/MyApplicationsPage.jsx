@@ -3,9 +3,52 @@ import LoadingDots from '../components/common/LoadingDots.jsx';
 import { graduatePhotos } from '../data/graduateImages.js';
 import { useEffect, useMemo, useState } from 'react';
 import GraduatePortalLayout from '../components/dashboard/GraduatePortalLayout.jsx';
-import { phaseDefinitions, proposalApplications, proposalInterviews } from '../data/proposalApplications.js';
+import { phaseDefinitions } from '../data/proposalApplications.js';
 import { applicationService } from '../services/applicationService.js';
 import { isPastInterview, plural } from '../utils/formatters.js';
+
+const API_BASE_URL = import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
+const API_ORIGIN = API_BASE_URL.replace(/\/api\/v1\/?$/, '');
+
+function resolveApiMediaUrl(url) {
+  if (!url || typeof url !== 'string') return null;
+  if (/^(https?:|data:|blob:)/i.test(url)) return url;
+  if (url.startsWith('/api/')) return `${API_ORIGIN}${url}`;
+  return url;
+}
+
+function CompanyLogoBadge({ app, sizeClass = 'size-9', roundedClass = 'rounded-xl', borderClass = 'border border-line' }) {
+  const [failed, setFailed] = useState(false);
+  const logoSrc = resolveApiMediaUrl(app?.companyLogo);
+  const shortCode = (app?.companyShort || app?.companyName || 'EM').slice(0, 3).toUpperCase();
+
+  useEffect(() => {
+    setFailed(false);
+  }, [logoSrc]);
+
+  if (logoSrc && !failed) {
+    return (
+      <span
+        className={`grid ${sizeClass} shrink-0 place-items-center overflow-hidden ${roundedClass} bg-white p-1 shadow-2xs ${borderClass}`}
+      >
+        <img
+          src={logoSrc}
+          alt={app?.companyName || 'Logo de empresa'}
+          className="size-full object-contain"
+          onError={() => setFailed(true)}
+        />
+      </span>
+    );
+  }
+
+  return (
+    <span
+      className={`grid ${sizeClass} shrink-0 place-items-center ${roundedClass} text-xs font-bold font-display shadow-2xs ${borderClass} ${app?.companyLogoBg || 'bg-ink text-white'}`}
+    >
+      {shortCode}
+    </span>
+  );
+}
 
 const phaseOptions = [
   { value: '1', label: 'Fase 1: Postulación recibida', shortLabel: 'Fase 1', dot: 'bg-amber-500' },
@@ -15,13 +58,14 @@ const phaseOptions = [
 ];
 
 export default function MyApplicationsPage() {
-  const [applications, setApplications] = useState(proposalApplications);
-  const [interviews, setInterviews] = useState(proposalInterviews);
+  const [applications, setApplications] = useState([]);
+  const [interviews, setInterviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [phaseFilter, setPhaseFilter] = useState('all'); // 'all' | '1' | '2' | '3' | '4'
   const [keyword, setKeyword] = useState('');
-  const [selectedAppId, setSelectedAppId] = useState(proposalApplications[0]?.id || null);
+  const [selectedAppId, setSelectedAppId] = useState(null);
+  const [coverErrorId, setCoverErrorId] = useState(null);
   const [inspectingPhase, setInspectingPhase] = useState(null);
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [withdrawnApps, setWithdrawnApps] = useState(new Set());
@@ -39,9 +83,9 @@ export default function MyApplicationsPage() {
       try {
         setLoading(true);
         const data = await applicationService.getMyApplications();
-        if (isMounted && Array.isArray(data) && data.length > 0) {
+        if (isMounted && Array.isArray(data)) {
           setApplications(data);
-          setSelectedAppId((prev) => (data.some((d) => d.id === prev) ? prev : data[0].id));
+          setSelectedAppId((prev) => (data.some((d) => d.id === prev) ? prev : (data[0]?.id || null)));
 
           // Extraer entrevistas en vivo asociadas a las postulaciones
           const liveInterviews = data
@@ -52,9 +96,7 @@ export default function MyApplicationsPage() {
               vacancyTitle: d.vacancyTitle,
               ...d.interview,
             }));
-          if (liveInterviews.length > 0) {
-            setInterviews(liveInterviews);
-          }
+          setInterviews(liveInterviews);
         }
       } catch (err) {
         if (isMounted) setLoadError(err.message || 'No pudimos cargar tus postulaciones.');
@@ -404,7 +446,13 @@ export default function MyApplicationsPage() {
           {loadError && (
             <p className="my-4 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800" role="alert">{loadError}</p>
           )}
-          {filteredApplications.length === 0 ? (
+          {loading ? (
+            <div className="rounded-2xl border border-line bg-white p-12 text-center my-6">
+              <p className="m-0 text-sm font-medium text-secondary">
+                Cargando tus postulaciones <LoadingDots />
+              </p>
+            </div>
+          ) : filteredApplications.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-line bg-white p-12 text-center my-6">
               <div className="grid size-14 place-items-center rounded-2xl bg-panel text-2xl text-secondary mx-auto mb-3">
                 <i className="bx bx-search-alt" />
@@ -437,7 +485,6 @@ export default function MyApplicationsPage() {
                     const isSelected = selectedApp?.id === app.id;
                     const phase = getPhaseBadge(app.phase);
                     const hasInterview = interviews.some((i) => i.applicationId === app.id && i.isUpcoming);
-                    const shortCode = (app.companyShort || app.companyName || 'EM').slice(0, 3).toUpperCase();
 
                     return (
                       <div
@@ -452,9 +499,7 @@ export default function MyApplicationsPage() {
                         {/* Company header row */}
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <span className={`grid size-9 shrink-0 place-items-center rounded-xl text-xs font-bold font-display shadow-2xs ${app.companyLogoBg || 'bg-ink text-white'}`}>
-                              {shortCode}
-                            </span>
+                            <CompanyLogoBadge app={app} sizeClass="size-9" roundedClass="rounded-xl" />
                             <div className="min-w-0">
                               <span className="font-display text-xs font-bold text-ink truncate block">
                                 {app.companyName}
@@ -514,13 +559,14 @@ export default function MyApplicationsPage() {
               <div className="hidden lg:block sticky top-20">
                 {selectedApp ? (
                   <article className="overflow-hidden rounded-2xl border border-line bg-white shadow-card space-y-0">
-                    {/* Header Panorámico con Foto de Sede */}
+                    {/* Header Panorámico con Foto de Sede / Vacante */}
                     <div className="relative h-36 w-full overflow-hidden bg-ink">
-                      {selectedApp.companyCover ? (
+                      {resolveApiMediaUrl(selectedApp.vacancyCover || selectedApp.companyCover) && coverErrorId !== selectedApp.id ? (
                         <img
-                          src={selectedApp.companyCover}
+                          src={resolveApiMediaUrl(selectedApp.vacancyCover || selectedApp.companyCover)}
                           alt={selectedApp.companyName}
                           className="size-full object-cover"
+                          onError={() => setCoverErrorId(selectedApp.id)}
                         />
                       ) : (
                         <div className="size-full bg-gradient-to-br from-ink via-ink-soft to-green-dark" />
@@ -540,9 +586,12 @@ export default function MyApplicationsPage() {
 
                       <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
                         <div className="flex items-center gap-3">
-                          <span className={`grid size-12 place-items-center rounded-xl text-xs font-bold font-display shadow-lg border border-white/30 ${selectedApp.companyLogoBg || 'bg-ink text-white'}`}>
-                            {(selectedApp.companyShort || selectedApp.companyName || 'EM').slice(0, 3).toUpperCase()}
-                          </span>
+                          <CompanyLogoBadge
+                            app={selectedApp}
+                            sizeClass="size-12"
+                            roundedClass="rounded-xl"
+                            borderClass="border border-white/30 shadow-lg"
+                          />
                           <div>
                             <div className="flex items-center gap-1">
                               <h2 className="m-0 font-display text-base font-bold leading-tight">
@@ -839,9 +888,7 @@ export default function MyApplicationsPage() {
           <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl border border-line bg-white shadow-hero animate-rise-in p-5 space-y-5">
             <div className="flex items-center justify-between border-b border-line-soft pb-3">
               <div className="flex items-center gap-2.5">
-                <span className={`grid size-9 place-items-center rounded-xl text-xs font-bold ${selectedApp.companyLogoBg || 'bg-ink text-white'}`}>
-                  {(selectedApp.companyShort || selectedApp.companyName || 'EM').slice(0, 3).toUpperCase()}
-                </span>
+                <CompanyLogoBadge app={selectedApp} sizeClass="size-9" roundedClass="rounded-xl" />
                 <div>
                   <h3 className="m-0 font-display text-sm font-bold text-ink">{selectedApp.companyName}</h3>
                   <span className="text-[0.65rem] text-secondary">{selectedApp.location}</span>

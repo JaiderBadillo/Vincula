@@ -120,8 +120,10 @@ class GraduateApplicationResponse(BaseModel):
     companyName: str
     companyShort: str
     companySlug: Optional[str] = None
+    companyLogo: Optional[str] = None
     companyLogoBg: str = "bg-ink text-white"
     companyCover: Optional[str] = None
+    vacancyCover: Optional[str] = None
     companySector: Optional[str] = None
     partnershipType: Optional[str] = None
     location: str
