@@ -188,14 +188,19 @@ def build_message(kind, data):
         cta = ("Activar mi cuenta", escape(_activation_url(data), quote=True))
     else:
         cta = ("Ingresar a Vincula", "https://vincula-henna.vercel.app/login")
+    # Retroalimentación que el reclutador escribió para el candidato (al descartar): va tal cual en el correo
+    feedback = str(data.get("retroalimentacion") or "").strip() if kind == "fase_postulacion" else ""
+    paragraphs = [paragraph] + ([f"Comentario de la empresa: «{escape(feedback)}»"] if feedback else [])
     html = _generate_vincula_email_html(
         preheader=paragraph, status_pill=pill, eyebrow=eyebrow, title=title,
-        greeting="Hola:" if seguridad else f"Hola, {name}:", paragraphs=[paragraph], metadata_rows=metadata,
+        greeting="Hola:" if seguridad else f"Hola, {name}:", paragraphs=paragraphs, metadata_rows=metadata,
         pipeline_stage=pipeline_stage,
         cta_text=cta[0], cta_url=cta[1],
     )
     if kind == "registro_egresado" and _activation_url(data):
         paragraph = f"{paragraph} {_activation_url(data)}"  # versión de solo texto: incluye el enlace
+    if feedback:
+        paragraph = f"{paragraph}\n\nComentario de la empresa: «{feedback}»"
     return subject, paragraph, html
 
 

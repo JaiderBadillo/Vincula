@@ -744,6 +744,9 @@ class VacancyATSService:
             vacante.salario_minimo = payload.salario_minimo
         if "salario_maximo" in payload.model_fields_set:
             vacante.salario_maximo = payload.salario_maximo
+        if (vacante.salario_minimo is not None and vacante.salario_maximo is not None
+                and float(vacante.salario_maximo) < float(vacante.salario_minimo)):
+            raise HTTPException(status_code=422, detail="El salario máximo no puede ser menor que el mínimo.")
         if payload.salario_es_confidencial is not None:
             vacante.salario_es_confidencial = payload.salario_es_confidencial
         if payload.periodo_salario is not None:
@@ -1389,7 +1392,9 @@ class VacancyATSService:
         if egr and egr.correo_personal:
             await send_vincula_email("fase_postulacion", egr.correo_personal,
                                      nombre=egr.nombre_completo,
-                                     vacante=vac_titulo, empresa=emp_nombre, fase_nueva=db_fase)
+                                     vacante=vac_titulo, empresa=emp_nombre, fase_nueva=db_fase,
+                                     # la del cuadro "Retroalimentación" al descartar; la misma que ve en Mis postulaciones
+                                     retroalimentacion=retro_txt if db_fase == "descartados" else None)
 
         return cls._build_candidate_card(postulacion)
 

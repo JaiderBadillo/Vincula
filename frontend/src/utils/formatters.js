@@ -1,12 +1,17 @@
 export function formatApplicationDate(date) {
   if (!date) return '—';
 
+  // "AAAA-MM-DD" es un día sin hora; un instante con hora ("…T14:05:00+00:00") se muestra en hora de Colombia
+  const dayOnly = /^\d{4}-\d{2}-\d{2}$/.test(String(date));
+  const instant = new Date(dayOnly ? `${date}T12:00:00Z` : date);
+  if (Number.isNaN(instant.getTime())) return '—'; // una fecha ilegible no debe tumbar la vista
+
   const parts = new Intl.DateTimeFormat('es-CO', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-    timeZone: 'UTC',
-  }).formatToParts(new Date(`${date}T12:00:00Z`));
+    timeZone: dayOnly ? 'UTC' : 'America/Bogota',
+  }).formatToParts(instant);
   const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
 
   return `${values.day} ${values.month.replace('.', '')} ${values.year}`;

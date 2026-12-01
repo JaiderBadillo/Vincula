@@ -99,8 +99,8 @@ class VacanteUpdateRequest(BaseModel):
     modalidad: Optional[str] = None
     tipo_contrato: Optional[str] = None
     nivel_experiencia: Optional[str] = None
-    salario_minimo: Optional[float] = None
-    salario_maximo: Optional[float] = None
+    salario_minimo: Optional[float] = Field(None, ge=0)  # igual que al crear: nunca negativo
+    salario_maximo: Optional[float] = Field(None, ge=0)
     salario_es_confidencial: Optional[bool] = None
     periodo_salario: Optional[str] = None
     jornada_laboral: Optional[str] = None
