@@ -515,8 +515,9 @@ class VacancyATSService:
             modalidad=payload.modalidad.strip(),
             tipo_contrato=payload.tipo_contrato.strip(),
             nivel_experiencia=payload.nivel_experiencia.strip(),
-            salario_minimo=payload.salario_minimo,
-            salario_maximo=payload.salario_maximo,
+            # una sola cifra: mínimo y máximo iguales
+            salario_minimo=payload.salario_minimo if payload.salario_minimo is not None else payload.salario_maximo,
+            salario_maximo=payload.salario_minimo if payload.salario_minimo is not None else payload.salario_maximo,
             salario_es_confidencial=payload.salario_es_confidencial,
             periodo_salario=payload.periodo_salario.strip() if payload.periodo_salario else "Mensual",
             jornada_laboral=payload.jornada_laboral.strip(),
@@ -740,14 +741,10 @@ class VacancyATSService:
             vacante.tipo_contrato = payload.tipo_contrato.strip()
         if payload.nivel_experiencia is not None:
             vacante.nivel_experiencia = payload.nivel_experiencia.strip()
-        # null explícito = quitar el salario ("A convenir")
-        if "salario_minimo" in payload.model_fields_set:
-            vacante.salario_minimo = payload.salario_minimo
-        if "salario_maximo" in payload.model_fields_set:
-            vacante.salario_maximo = payload.salario_maximo
-        if (vacante.salario_minimo is not None and vacante.salario_maximo is not None
-                and float(vacante.salario_maximo) < float(vacante.salario_minimo)):
-            raise HTTPException(status_code=422, detail="El salario máximo no puede ser menor que el mínimo.")
+        # El salario es una sola cifra: mínimo y máximo iguales. null explícito = quitarlo ("A convenir")
+        if "salario_minimo" in payload.model_fields_set or "salario_maximo" in payload.model_fields_set:
+            cifra = payload.salario_minimo if "salario_minimo" in payload.model_fields_set else payload.salario_maximo
+            vacante.salario_minimo = vacante.salario_maximo = cifra
         if payload.salario_es_confidencial is not None:
             vacante.salario_es_confidencial = payload.salario_es_confidencial
         if payload.periodo_salario is not None:

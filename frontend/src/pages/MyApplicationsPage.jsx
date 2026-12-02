@@ -821,17 +821,6 @@ export default function MyApplicationsPage() {
                                   <i className="bx bx-envelope" /> Email
                                 </a>
                               )}
-                              {selectedApp.recruiter.phone && (
-                                <a
-                                  href={`https://wa.me/57${selectedApp.recruiter.phone.replace(/\D/g, '').slice(-10)}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 text-white px-2.5 py-1 text-xs font-semibold hover:bg-emerald-700 no-underline"
-                                  title="Chat WhatsApp"
-                                >
-                                  <i className="bx bxl-whatsapp" /> WhatsApp
-                                </a>
-                              )}
                             </div>
                           </div>
                         </div>

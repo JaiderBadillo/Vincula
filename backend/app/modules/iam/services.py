@@ -166,6 +166,8 @@ class IAMService:
         idinfo: Dict[str, Any] = {}
 
         if credential:
+            if not settings.GOOGLE_CLIENT_ID:  # sin ID, Google no comprueba para qué aplicación se emitió el token
+                raise ValueError("Google no está configurado.")
             try:
                 idinfo = id_token.verify_oauth2_token(
                     credential,

@@ -104,8 +104,7 @@ class GraduateService:
                 name=rec.nombre_completo,
                 role=rec.cargo or "Reclutador",
                 company=emp.nombre_comercial or emp.razon_social if emp else "Empresa Aliada",
-                email=rec.correo_corporativo,
-                phone=rec.telefono,
+                email=rec.correo_corporativo,  # el contacto con el reclutador es por correo, sin su teléfono
                 avatar=rec.url_avatar,
                 status="Estado no disponible"
             )

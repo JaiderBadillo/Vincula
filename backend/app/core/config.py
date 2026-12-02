@@ -84,7 +84,8 @@ class Settings(BaseSettings):
     GEMINI_CHAT_MODEL: str = "gemini-3.5-flash"
 
     # Google OAuth 2.0
-    GOOGLE_CLIENT_ID: str = ""
+    # ID público del cliente OAuth (el mismo que usa la web). Vacío, Google no comprobaría para qué app es el token
+    GOOGLE_CLIENT_ID: str = "698543862122-050jkphuknmg709207im4lfs39744ef8.apps.googleusercontent.com"
     GOOGLE_CLIENT_SECRET: str = ""
 
     model_config = SettingsConfigDict(
