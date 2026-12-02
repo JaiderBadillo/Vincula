@@ -1,5 +1,9 @@
 import { useState } from 'react';
 import { Field, GhostButton, Modal, PrimaryButton, SecondaryButton, SectionCard, inputClass } from './ui.jsx';
+import { graduateProfileService } from '../../services/graduateProfileService.js';
+
+// Educación superior: exige el PDF del título y queda sin verificar (el servidor aplica la misma regla)
+export const HIGHER_EDUCATION = new Set(['Especialización', 'Maestría', 'Doctorado', 'Posgrado / Maestría']);
 
 const educationTypeMeta = {
   Especialización: {
@@ -17,6 +21,17 @@ const educationTypeMeta = {
     icon: 'bx-certification',
     badgeCls: 'bg-amber-50 text-amber-800 border-amber-200',
   },
+  Maestría: {
+    label: 'Maestría',
+    icon: 'bxs-graduation',
+    badgeCls: 'bg-ink text-lime border-white/20',
+  },
+  Doctorado: {
+    label: 'Doctorado',
+    icon: 'bxs-graduation',
+    badgeCls: 'bg-ink text-lime border-white/20',
+  },
+  // registros anteriores a la separación de maestría y doctorado
   'Posgrado / Maestría': {
     label: 'Posgrado / Maestría',
     icon: 'bxs-graduation',
@@ -33,6 +48,8 @@ export default function EducationSection({ profile, updateProfile, notify }) {
   const [editingUts, setEditingUts] = useState(false);
   const [addingOther, setAddingOther] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const [diplomaError, setDiplomaError] = useState('');
 
   // Datos de la formación principal IES
   const [utsDraft, setUtsDraft] = useState({
@@ -71,6 +88,10 @@ export default function EducationSection({ profile, updateProfile, notify }) {
   function handleSaveOther(e) {
     e.preventDefault();
     if (!otherDraft.institution.trim() || !otherDraft.degree.trim()) return;
+    if (HIGHER_EDUCATION.has(otherDraft.type) && !otherDraft.diploma?.url) {
+      setDiplomaError('Sube el PDF del título para registrar esta formación.');
+      return;
+    }
 
     if (editingItem) {
       updateProfile((p) => ({
@@ -89,6 +110,7 @@ export default function EducationSection({ profile, updateProfile, notify }) {
         type: otherDraft.type,
         credentialId: otherDraft.credentialId.trim(),
         description: otherDraft.description.trim(),
+        ...(HIGHER_EDUCATION.has(otherDraft.type) ? { diploma: otherDraft.diploma, verificacion: 'pendiente' } : {}),
       };
       updateProfile((p) => ({
         ...p,
@@ -107,6 +129,27 @@ export default function EducationSection({ profile, updateProfile, notify }) {
     });
     setAddingOther(false);
     setEditingItem(null);
+    setDiplomaError('');
+  }
+
+  async function handleDiploma(e) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+      setDiplomaError('El título debe ser un archivo PDF.');
+      return;
+    }
+    setUploading(true);
+    setDiplomaError('');
+    try {
+      const { url, nombre } = await graduateProfileService.uploadDegree(file);
+      setOtherDraft((d) => ({ ...d, diploma: { url, nombre } }));
+    } catch (err) {
+      setDiplomaError(err.message);
+    } finally {
+      setUploading(false);
+    }
   }
 
   function handleDeleteOther(id) {
@@ -124,7 +167,7 @@ export default function EducationSection({ profile, updateProfile, notify }) {
   ].filter(Boolean);
 
   const specializations = (profile.otherEducation || []).filter(
-    (e) => e.type === 'Especialización' || e.type === 'Posgrado / Maestría' || e.type === 'Diplomado'
+    (e) => HIGHER_EDUCATION.has(e.type) || e.type === 'Diplomado'
   );
   const certifications = (profile.otherEducation || []).filter(
     (e) => e.type === 'Certificación' || e.type === 'Curso certificado'
@@ -304,6 +347,15 @@ export default function EducationSection({ profile, updateProfile, notify }) {
                             {item.type}
                           </span>
                           {item.year && <span className="text-[0.7rem] text-secondary">Año {item.year}</span>}
+                          {HIGHER_EDUCATION.has(item.type) && (item.diploma?.url ? (
+                            <span className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[0.65rem] font-bold text-amber-800">
+                              <i className="bx bx-file" aria-hidden="true" /> PDF adjunto · sin verificar
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-[0.65rem] font-bold text-rose-800">
+                              <i className="bx bx-error-circle" aria-hidden="true" /> Falta el PDF del título
+                            </span>
+                          ))}
                         </div>
                         {item.description && (
                           <p className="m-0 mt-1.5 text-xs text-body-muted leading-relaxed line-clamp-2">
@@ -520,8 +572,10 @@ export default function EducationSection({ profile, updateProfile, notify }) {
                 onChange={(e) => setOtherDraft({ ...otherDraft, type: e.target.value })}
               >
                 <option value="Especialización">Especialización</option>
+                <option value="Maestría">Maestría</option>
+                <option value="Doctorado">Doctorado</option>
+                {otherDraft.type === 'Posgrado / Maestría' && <option value="Posgrado / Maestría">Posgrado / Maestría</option>}
                 <option value="Certificación">Certificación profesional</option>
-                <option value="Posgrado / Maestría">Posgrado / Maestría</option>
                 <option value="Diplomado">Diplomado</option>
                 <option value="Curso certificado">Curso certificado</option>
               </select>
@@ -570,6 +624,27 @@ export default function EducationSection({ profile, updateProfile, notify }) {
                 />
               </Field>
             </div>
+
+            {HIGHER_EDUCATION.has(otherDraft.type) && (
+              <Field label="PDF del título (obligatorio para educación superior)">
+                <div className="flex flex-wrap items-center gap-3">
+                  <label className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-page px-3.5 py-2 text-xs font-bold text-ink hover:bg-white ${uploading ? 'pointer-events-none opacity-60' : ''}`}>
+                    <i className="bx bx-upload text-base" aria-hidden="true" />
+                    {uploading ? 'Subiendo…' : otherDraft.diploma?.url ? 'Cambiar PDF' : 'Subir PDF del título'}
+                    <input type="file" accept="application/pdf,.pdf" className="sr-only" onChange={handleDiploma} disabled={uploading} />
+                  </label>
+                  {otherDraft.diploma?.url && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-green-dark">
+                      <i className="bx bx-check-circle" aria-hidden="true" /> {otherDraft.diploma.nombre || 'PDF adjunto'}
+                    </span>
+                  )}
+                </div>
+                <p className="m-0 mt-1.5 text-[0.7rem] text-secondary">
+                  Las empresas verán este título como «sin verificar» hasta que la institución lo confirme.
+                </p>
+                {diplomaError && <p className="m-0 mt-1 text-xs font-semibold text-rose-700" role="alert">{diplomaError}</p>}
+              </Field>
+            )}
 
             <Field label="Descripción o competencias adquiridas (Opcional)">
               <textarea

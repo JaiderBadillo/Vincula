@@ -80,7 +80,9 @@ async def update_my_profile(
             allowed = {"photo", "cover", "links", "skills", "languages", "experience", "otherEducation", "preferences", "privacy", "alerts", "thesis"}
             if value is None or set(value) - allowed or len(json.dumps(value, ensure_ascii=False)) > 750_000:
                 raise HTTPException(status_code=422, detail="El perfil adicional contiene datos no permitidos o supera el tamaño máximo.")
-            bad = _experience_error(value.get("experience"), (graduate.perfil_adicional or {}).get("experience"))
+            previous = graduate.perfil_adicional or {}
+            bad = (_experience_error(value.get("experience"), previous.get("experience"))
+                   or _higher_education_error(value.get("otherEducation"), previous.get("otherEducation"), graduate.id))
             if bad:
                 raise HTTPException(status_code=422, detail=bad)
             for image_key in ("photo", "cover"):
@@ -121,6 +123,46 @@ def _experience_error(items: Any, stored: Any) -> str:
         if end < start:
             return f"La experiencia en «{item.get('role') or item.get('company') or 'tu cargo'}» termina antes de empezar."
     return ""
+
+
+HIGHER_EDUCATION = {"Especialización", "Maestría", "Doctorado", "Posgrado / Maestría"}
+
+
+def _higher_education_error(items: Any, stored: Any, graduate_id) -> str:
+    """Un posgrado nuevo o editado exige el PDF del título subido por este egresado, y nace sin verificar.
+
+    Lo ya guardado no se vuelve a juzgar. La marca de verificación la pone el servidor: el egresado no
+    puede declararse verificado (ninguna institución revisa todavía estos títulos).
+    """
+    if not isinstance(items, list):
+        return ""
+    previous = stored if isinstance(stored, list) else []
+    for item in items:
+        if not isinstance(item, dict) or item in previous or item.get("type") not in HIGHER_EDUCATION:
+            continue
+        diploma = item.get("diploma") if isinstance(item.get("diploma"), dict) else {}
+        where = storage_object(diploma.get("url"))
+        if not where or where[0] != settings.SUPABASE_STORAGE_BUCKET_DIPLOMAS or not where[1].startswith(f"posgrados/{graduate_id}/"):
+            return f"Adjunta el PDF del título de «{item.get('degree') or item.get('type')}» para registrarlo."
+        item["verificacion"] = "pendiente"
+    return ""
+
+
+@router.post("/perfil/titulos")
+async def upload_degree_pdf(
+    archivo_pdf: UploadFile = File(...),
+    current_user: Dict[str, Any] = Depends(require_role(["egresado"])),
+    db: AsyncSession = Depends(get_db),
+):
+    """PDF del título de un posgrado. Se guarda en el depósito privado de diplomas; el perfil lo enlaza al guardar."""
+    graduate = await _own_graduate(db, current_user)
+    payload = await archivo_pdf.read(10 * 1024 * 1024 + 1)
+    if not payload.startswith(b"%PDF-") or len(payload) > 10 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="Adjunta el PDF del título (máximo 10 MB).")
+    filename = (archivo_pdf.filename or "titulo.pdf").split("/")[-1].split("\\")[-1][:200]
+    path = f"posgrados/{graduate.id}/{uuid.uuid4()}.pdf"
+    stored = await SupabaseStorageService.upload_document_pdf(settings.SUPABASE_STORAGE_BUCKET_DIPLOMAS, payload, path)
+    return {"url": stored["url"], "nombre": filename}
 
 
 async def _own_graduate(db: AsyncSession, current_user: Dict[str, Any]) -> Egresado:
