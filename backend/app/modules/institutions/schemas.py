@@ -235,6 +235,7 @@ class GraduatePendingValidationItem(BaseModel):
     id_institucion: str
     id_programa: str
     nombre_completo: str
+    foto: Optional[str] = None  # enlace firmado a la foto que subió el egresado
     correo_personal: Optional[str] = None  # contacto del egresado para su propia institución
     telefono: Optional[str] = None
     tipo_documento: str

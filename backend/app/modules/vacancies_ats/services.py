@@ -21,6 +21,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, update, delete, func, desc, or_, and_, text
 
 from app.core.config import settings
+from app.core.graduate_photo import photo_url
 from app.modules.companies.media import public_image_url
 from app.models.companies import Empresa, SedeEmpresa, ReclutadorEmpresa
 from app.models.institutions import ProgramaAcademico
@@ -971,7 +972,7 @@ class VacancyATSService:
             phone=(egr.telefono or "") if contacto_visible else "",
             contactHidden=not contacto_visible,
             city=egr.ciudad_residencia or "",
-            avatar=egr.url_avatar,
+            avatar=photo_url(egr),
             program=prog_nombre,
             institution=inst_nombre,
             graduationYear=grad_year,

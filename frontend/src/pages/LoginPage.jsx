@@ -32,6 +32,8 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [authError, setAuthError] = useState(null);
+  // Google sin cuenta en Vincula: se avisa y se ofrece crear la cuenta, sin llevar al registro de golpe
+  const [googleSignup, setGoogleSignup] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
@@ -83,6 +85,7 @@ export default function LoginPage() {
     }
     setIsGoogleLoading(true);
     setAuthError(null);
+    setGoogleSignup(null);
     try {
       const data = await authService.loginWithGoogle(response.credential);
       setIsGoogleLoading(false);
@@ -98,9 +101,8 @@ export default function LoginPage() {
     } catch (err) {
       setIsGoogleLoading(false);
       if (err.status === 404 && err.data?.code === 'USER_NOT_REGISTERED') {
-        const regEmail = err.data.email || '';
-        const regName = err.data.name || '';
-        navigate(`/registro-egresado?email=${encodeURIComponent(regEmail)}&name=${encodeURIComponent(regName)}`);
+        setGoogleSignup({ email: err.data.email || '', name: err.data.name || '' });
+        setAuthError(`Tu cuenta de Google${err.data.email ? ` (${err.data.email})` : ''} no está vinculada a ninguna cuenta de Vincula.`);
         return;
       }
       setAuthError(err.message || 'Error al iniciar sesión con Google.');
@@ -112,6 +114,7 @@ export default function LoginPage() {
    */
   function handleGoogleLoginClick() {
     setAuthError(null);
+    setGoogleSignup(null);
 
     if (!window.google?.accounts?.oauth2) {
       setAuthError('Cargando servicios de Google... Por favor reintenta en un momento.');
@@ -154,9 +157,8 @@ export default function LoginPage() {
           } catch (err) {
             setIsGoogleLoading(false);
             if (err.status === 404 && err.data?.code === 'USER_NOT_REGISTERED') {
-              const regEmail = err.data.email || '';
-              const regName = err.data.name || '';
-              navigate(`/registro-egresado?email=${encodeURIComponent(regEmail)}&name=${encodeURIComponent(regName)}`);
+              setGoogleSignup({ email: err.data.email || '', name: err.data.name || '' });
+              setAuthError(`Tu cuenta de Google${err.data.email ? ` (${err.data.email})` : ''} no está vinculada a ninguna cuenta de Vincula.`);
               return;
             }
             setAuthError(err.message || 'Error al autenticar con Google en el servidor.');
@@ -290,6 +292,18 @@ export default function LoginPage() {
               <i className="bx bx-error-circle text-lg shrink-0" />
               <span>{authError}</span>
             </div>
+          )}
+          {googleSignup && (
+            <p className="m-0 mt-2 text-xs text-secondary">
+              ¿Eres egresado y aún no tienes cuenta?{' '}
+              <Link
+                to={`/registro-egresado?email=${encodeURIComponent(googleSignup.email)}&name=${encodeURIComponent(googleSignup.name)}`}
+                className="font-bold text-green-dark hover:underline"
+              >
+                Crear mi cuenta con este correo
+              </Link>
+              . Si ya tienes cuenta con otro correo, entra con tu contraseña y vincula Google en Ajustes.
+            </p>
           )}
 
           {/* Form */}

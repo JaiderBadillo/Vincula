@@ -212,7 +212,7 @@ export default function PrivacyAndDataPanel({ role }) {
       {error && (
         <p
           role="alert"
-          className="rounded-xl border border-terracotta/30 bg-terracotta/10 p-3 text-xs font-semibold text-terracotta-dark"
+          className="sticky -top-6 z-10 rounded-xl border border-terracotta/30 bg-[#fbeee8] p-3 text-xs text-terracotta-dark shadow-sm font-semibold"
         >
           {error}
         </p>
@@ -220,7 +220,7 @@ export default function PrivacyAndDataPanel({ role }) {
       {success && (
         <p
           role="status"
-          className="rounded-xl border border-green/25 bg-green/10 p-3 text-xs font-semibold text-green-dark"
+          className="sticky -top-6 z-10 rounded-xl border border-green/25 bg-[#edf5e9] p-3 text-xs text-green-dark shadow-sm font-semibold"
         >
           {success}
         </p>

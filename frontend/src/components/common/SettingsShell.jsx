@@ -22,7 +22,7 @@ export default function SettingsShell({ open, onClose, titleId, user, tabs, acti
     <div role="dialog" aria-modal="true" aria-labelledby={titleId} onClick={onClose} data-ies-theme={theme}
       className="fixed inset-0 z-[10002] flex items-center justify-center overflow-y-auto bg-ink/60 p-3 backdrop-blur-xs sm:p-6">
       <div onClick={(event) => event.stopPropagation()}
-        className="my-auto grid w-full max-w-4xl overflow-hidden rounded-3xl border border-sand-line bg-white shadow-2xl md:grid-cols-[250px_1fr]">
+        className="my-auto grid max-h-[calc(100dvh-1.5rem)] w-full max-w-4xl grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-3xl border border-sand-line bg-white shadow-2xl sm:max-h-[calc(100dvh-3rem)] md:grid-cols-[250px_1fr] md:grid-rows-1">
         <aside className="flex flex-col border-b border-sand-line bg-cream/70 p-4 md:border-b-0 md:border-r md:p-5">
           <div className="flex items-center gap-3">
             {user.avatar ? (
@@ -49,7 +49,8 @@ export default function SettingsShell({ open, onClose, titleId, user, tabs, acti
           {footer && <div className="mt-auto hidden pt-6 md:block">{footer}</div>}
         </aside>
 
-        <section className="flex min-h-[480px] min-w-0 flex-col md:min-h-[560px]">
+        {/* Alto acotado a la pantalla: solo se desplaza el contenido y los avisos quedan fijos arriba */}
+        <section className="flex min-h-0 min-w-0 flex-col md:h-[min(640px,calc(100dvh-3rem))]">
           <header className="flex items-start justify-between gap-3 border-b border-sand-line px-6 py-5">
             <div>
               <h2 id={titleId} className="m-0 font-display text-lg font-bold text-ink">{current.title}</h2>
@@ -59,8 +60,9 @@ export default function SettingsShell({ open, onClose, titleId, user, tabs, acti
               className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-xl text-2xl text-secondary hover:bg-sand/50"><i className="bx bx-x" /></button>
           </header>
           <div className="flex-1 space-y-5 overflow-y-auto px-6 py-6">
-            {error && <p role="alert" className="rounded-xl border border-terracotta/30 bg-terracotta/10 p-3 text-xs text-terracotta-dark">{error}</p>}
-            {success && <p role="status" className="rounded-xl border border-green/20 bg-green/10 p-3 text-xs text-green-dark">{success}</p>}
+            {/* Fijos arriba: la acción puede estar abajo del panel y el resultado debe verse sin desplazarse */}
+            {error && <p role="alert" className="sticky -top-6 z-10 rounded-xl border border-terracotta/30 bg-[#fbeee8] p-3 text-xs text-terracotta-dark shadow-sm">{error}</p>}
+            {success && <p role="status" className="sticky -top-6 z-10 rounded-xl border border-green/25 bg-[#edf5e9] p-3 text-xs text-green-dark shadow-sm">{success}</p>}
             {children}
           </div>
         </section>
