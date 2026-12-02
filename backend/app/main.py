@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core import audit
+from app.core import errors
 from app.core.config import settings
 from app.core.database import check_database_connection
 
@@ -63,6 +64,9 @@ app = FastAPI(
 )
 
 # Configuración de CORS con soporte de orígenes explícitos y previews dinámicas de Vercel
+# Todo error responde con un motivo concreto (dato repetido, relación inexistente, referencia del fallo)
+errors.register(app)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
