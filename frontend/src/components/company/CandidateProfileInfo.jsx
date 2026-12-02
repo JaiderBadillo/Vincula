@@ -134,7 +134,7 @@ export default function CandidateProfileInfo({ state, candidate }) {
       {p.otra_formacion.length > 0 && (
         <Section title="Otra formación">
           <ul className="m-0 list-none space-y-2 p-0">
-            {p.otra_formacion.map((f, i) => <li key={i} className="text-sm text-ink"><strong>{f.titulo}</strong><span className="text-secondary"> · {[f.institucion, f.anio].filter(Boolean).join(' · ')}</span></li>)}
+            {p.otra_formacion.map((f, i) => <li key={i} className="text-sm text-ink"><strong>{f.titulo}</strong><span className="text-secondary"> · {[f.institucion, f.anio].filter(Boolean).join(' · ')}</span>{f.verificado === false && <span className="ml-1.5 rounded border border-amber-200 bg-amber-50 px-1.5 text-[0.65rem] font-bold text-amber-800">Sin verificar</span>}</li>)}
           </ul>
         </Section>
       )}

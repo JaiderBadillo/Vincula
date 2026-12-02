@@ -66,7 +66,9 @@ def build_profile(egresado: Dict[str, Any], tablas: Dict[str, List[Dict[str, Any
          "actual": bool(e.get("current")), "descripcion": e.get("description")}
         for e in _items(extra.get("experience")) if e.get("role") or e.get("company")]
 
-    formacion = [{"titulo": e.get("degree"), "institucion": e.get("institution"), "anio": e.get("year"), "tipo": e.get("type")}
+    # Un posgrado lo declara el egresado: ninguna institución lo ha confirmado todavía
+    formacion = [{"titulo": e.get("degree"), "institucion": e.get("institution"), "anio": e.get("year"), "tipo": e.get("type"),
+                  "verificado": False if e.get("type") in ("Especialización", "Maestría", "Doctorado", "Posgrado / Maestría") else None}
                  for e in _items(extra.get("otherEducation")) if e.get("degree")]
 
     links = extra.get("links") if isinstance(extra.get("links"), dict) else {}

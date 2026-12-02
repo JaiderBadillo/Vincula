@@ -9,7 +9,8 @@ import GraduatePortalLayout from '../components/dashboard/GraduatePortalLayout.j
 import GridVacancyDetailModal from '../components/dashboard/GridVacancyDetailModal.jsx';
 import ResumeUploadCard from '../components/dashboard/ResumeUploadCard.jsx';
 import SavedVacanciesSection from '../components/dashboard/SavedVacanciesSection.jsx';
-import JobBoardPreview from '../components/landing/JobBoardPreview.jsx';
+import HighMatchVacanciesSection, { HIGH_MATCH } from '../components/dashboard/HighMatchVacanciesSection.jsx';
+import { mapVacancyDetail } from '../utils/vacancyDetail.js';
 import { useSavedJobs } from '../hooks/useSavedJobs.js';
 import { useProfile, computeProfileStrength } from '../hooks/useProfile.js';
 import { authService } from '../services/authService.js';
@@ -25,13 +26,16 @@ export default function GraduateDashboard() {
   const [detailJob, setDetailJob] = useState(null);
   const [appliedJobs, setAppliedJobs] = useState(new Set());
   const [toastMessage, setToastMessage] = useState(null);
-  const [highMatch, setHighMatch] = useState(null);
+  const [highMatchJobs, setHighMatchJobs] = useState(null); // null: cargando · undefined: falló
 
   useEffect(() => {
     let active = true;
     aiService.getRecommendedVacancies(50)
-      .then((res) => active && setHighMatch((res?.vacantes || []).filter((v) => v.nivel_afinidad === 'alta').length))
-      .catch(() => active && setHighMatch(undefined));
+      .then((res) => active && setHighMatchJobs((res?.vacantes || [])
+        .filter((v) => v.match_score >= HIGH_MATCH)
+        .sort((a, b) => b.match_score - a.match_score)
+        .map(mapVacancyDetail)))
+      .catch(() => active && setHighMatchJobs(undefined));
     applicationService.getMyApplications()
       .then((apps) => active && setAppliedJobs(new Set(apps.map((a) => a.jobId))))
       .catch(() => {});
@@ -90,14 +94,14 @@ export default function GraduateDashboard() {
       },
       {
         label: 'Vacantes con alto Match',
-        value: highMatch === null ? <LoadingDots /> : highMatch === undefined ? 'No disponible' : String(highMatch),
+        value: highMatchJobs === null ? <LoadingDots /> : highMatchJobs === undefined ? 'No disponible' : String(highMatchJobs.length),
         icon: 'bx-target-lock',
         accent: 'blue',
         onClick: () => handleScrollToSection('oportunidades'),
         actionText: 'Bajar a vacantes',
       },
     ],
-    [profileScore, profileLoading, savedCount, savedLoaded, highMatch]
+    [profileScore, profileLoading, savedCount, savedLoaded, highMatchJobs]
   );
 
   return (
@@ -147,8 +151,15 @@ export default function GraduateDashboard() {
               appliedJobIds={appliedJobs}
             />
 
-            {/* Job Board */}
-            <JobBoardPreview variant="dashboard" />
+            {/* Vacantes con 70 % o más de afinidad, en tarjetas como las guardadas */}
+            <HighMatchVacanciesSection
+              jobs={highMatchJobs}
+              onOpenJob={(job) => setDetailJob(job)}
+              onApplyJob={handleApply}
+              appliedJobIds={appliedJobs}
+              isSaved={isSaved}
+              toggleSave={toggleSave}
+            />
           </div>
 
           <p className="mt-8 border-t border-line-soft pt-5 text-xs leading-5 text-body-muted">

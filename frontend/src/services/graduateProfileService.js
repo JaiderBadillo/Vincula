@@ -26,6 +26,17 @@ async function cvRequest(method, suffix, file) {
   return response.json();
 }
 
+// PDF del título de un posgrado: queda en el depósito privado de diplomas hasta guardar el registro.
+async function uploadDegree(file) {
+  const body = new FormData();
+  body.append('archivo_pdf', file);
+  const response = await fetch(`${API_BASE_URL}/egresados/perfil/titulos`, {
+    method: 'POST', headers: { Authorization: `Bearer ${authService.getToken()}` }, body,
+  });
+  if (!response.ok) throw new Error(extractErrorMessage(await response.json().catch(() => null), 'No se pudo subir el PDF del título.'));
+  return response.json();
+}
+
 // RF-005: reconoce competencias y datos de la hoja de vida; no guarda nada.
 async function analyzeCv(file) {
   const body = new FormData();
@@ -39,6 +50,7 @@ async function analyzeCv(file) {
 
 export const graduateProfileService = {
   analyzeCv,
+  uploadDegree,
   get: () => request('GET'),
   update: (fields) => request('PATCH', fields),
   uploadCv: (file) => cvRequest('POST', '', file),

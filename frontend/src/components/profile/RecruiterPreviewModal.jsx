@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { HIGHER_EDUCATION } from './EducationSection.jsx';
 import { createPortal } from 'react-dom';
 import { getInitials } from '../../hooks/useProfile.js';
 import { skillLevels } from '../../data/profile.js';
@@ -398,6 +399,7 @@ export default function RecruiterPreviewModal({ profile, onClose }) {
                                 {edu.type}
                               </span>
                               {edu.year && <span className="text-[0.65rem] text-secondary">{edu.year}</span>}
+                              {HIGHER_EDUCATION.has(edu.type) && <span className="rounded border border-amber-200 bg-amber-50 px-1.5 text-[0.6rem] font-bold text-amber-800">Sin verificar</span>}
                             </div>
                           </div>
                         </div>

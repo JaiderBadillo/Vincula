@@ -76,3 +76,44 @@ class ExperienceDatesTests(unittest.IsolatedAsyncioTestCase):
         self.graduate.perfil_adicional = {'experience': [old_bad]}
         await self.save([old_bad, self.kept])
         self.assertEqual(len(self.graduate.perfil_adicional['experience']), 2)
+
+
+class HigherEducationTests(unittest.IsolatedAsyncioTestCase):
+    """Un posgrado exige el PDF del título subido por el mismo egresado y siempre nace sin verificar."""
+
+    def setUp(self):
+        self.owner = uuid.uuid4()
+        self.graduate = SimpleNamespace(id=uuid.uuid4(), id_usuario=self.owner, perfil_adicional={})
+        result = MagicMock()
+        result.scalar_one_or_none.return_value = self.graduate
+        self.db = SimpleNamespace(execute=AsyncMock(return_value=result), commit=AsyncMock())
+
+    def url(self, graduate_id):
+        return f"https://x.supabase.co/storage/v1/object/public/vincula-diplomas-validados/posgrados/{graduate_id}/a.pdf"
+
+    async def save(self, items):
+        with patch.object(router.GraduateService, 'get_profile_async', new_callable=AsyncMock, return_value={}):
+            return await router.update_my_profile(GraduateProfileUpdate(perfil_adicional={'otherEducation': items}),
+                                                  {'sub': str(self.owner)}, self.db)
+
+    async def test_master_without_pdf_is_rejected(self):
+        with self.assertRaises(HTTPException) as error:
+            await self.save([{'id': 'e1', 'type': 'Maestría', 'degree': 'Maestría en Logística', 'institution': 'UIS'}])
+        self.assertEqual(error.exception.status_code, 422)
+        self.assertIn('PDF del título', error.exception.detail)
+        self.db.commit.assert_not_awaited()
+
+    async def test_pdf_of_another_graduate_is_rejected(self):
+        item = {'id': 'e1', 'type': 'Doctorado', 'degree': 'Doctorado', 'diploma': {'url': self.url(uuid.uuid4())}}
+        with self.assertRaises(HTTPException):
+            await self.save([item])
+
+    async def test_own_pdf_is_saved_and_marked_pending_even_if_client_says_verified(self):
+        item = {'id': 'e1', 'type': 'Especialización', 'degree': 'Esp. en Gerencia', 'verificacion': 'verificado',
+                'diploma': {'url': self.url(self.graduate.id), 'nombre': 'titulo.pdf'}}
+        await self.save([item])
+        self.assertEqual(self.graduate.perfil_adicional['otherEducation'][0]['verificacion'], 'pendiente')
+
+    async def test_courses_do_not_need_a_pdf(self):
+        await self.save([{'id': 'e2', 'type': 'Diplomado', 'degree': 'Diplomado en Excel'}])
+        self.assertEqual(len(self.graduate.perfil_adicional['otherEducation']), 1)
