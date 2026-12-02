@@ -16,6 +16,12 @@ logger = logging.getLogger("vincula.notifications")
 MAX_PAGE = 100
 
 
+def enlace(ruta: str, **ids: Any) -> str:
+    """Ruta con el elemento concreto que la página abre al llegar: «/x?postulacion=<id>». Omite los vacíos."""
+    query = "&".join(f"{k}={v}" for k, v in ids.items() if v)
+    return f"{ruta}?{query}" if query else ruta
+
+
 def _uuid(value: Any) -> Optional[uuid.UUID]:
     try:
         return value if isinstance(value, uuid.UUID) else uuid.UUID(str(value))

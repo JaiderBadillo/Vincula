@@ -95,7 +95,8 @@ async def respond(session: AsyncSession, token: str, accion: str, motivo: Option
             if (motivo or "").strip():
                 mensaje += f" Motivo: {motivo.strip()}"
         await avisos.notificar(session, [rec.id_usuario], "entrevista_respuesta", titulo, mensaje,
-                               "/empresa/reclutador/candidatos", commit=True)
+                               avisos.enlace("/empresa/reclutador/candidatos", vacancy=e.postulacion.id_vacante,
+                                             postulacion=e.postulacion.id), commit=True)
     if rec and rec.correo_corporativo:
         try:
             await send_vincula_email(

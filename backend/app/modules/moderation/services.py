@@ -64,7 +64,8 @@ async def report_vacancy(session: AsyncSession, user: Dict[str, Any], vacancy_id
     if creado is None:
         raise _error(409, "YA_REPORTADA", "Ya reportaste esta vacante; el equipo de Vincula la está revisando.")
     await avisos.notificar(session, await avisos.superadmins(session), "vacante_reportada", "Nueva denuncia de vacante",
-                           f"Un usuario reportó una vacante por: {MOTIVO_ETIQUETA.get(payload.motivo, payload.motivo)}.", "/admin/moderacion")
+                           f"Un usuario reportó una vacante por: {MOTIVO_ETIQUETA.get(payload.motivo, payload.motivo)}.",
+                           avisos.enlace("/admin/moderacion", vacante=vid))
     await session.commit()
     return {"mensaje": "Gracias. Recibimos tu reporte y el equipo de Vincula lo revisará."}
 
@@ -141,7 +142,7 @@ async def disable_vacancy(session: AsyncSession, admin: Dict[str, Any], vacancy_
     await session.commit()
     await avisos.notificar(session, await avisos.de_empresa_de_vacante(session, vid), "vacante_inhabilitada",
                            "Tu vacante fue inhabilitada", f"«{titulo}» dejó de ser visible. Motivo: {motivo}",
-                           "/empresa/reclutador/vacantes", commit=True)
+                           avisos.enlace("/empresa/reclutador/vacantes", vacante=vid), commit=True)
     await _notify_company(correo, titulo, empresa)
     return {"mensaje": "Vacante inhabilitada: ya no es visible para los egresados."}
 

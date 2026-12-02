@@ -586,7 +586,7 @@ class VacancyATSService:
         await avisos.notificar(
             session, await avisos.de_empresa(session, id_empresa, vacante.id_reclutador_responsable), "vacante_publicada",
             "Vacante publicada", f"«{vacante.titulo}» ya está abierta para recibir postulaciones.",
-            "/empresa/reclutador/vacantes", commit=True)
+            avisos.enlace("/empresa/reclutador/vacantes", vacante=vacante.id), commit=True)
         try:
             emp = (await session.execute(select(Empresa).where(Empresa.id == id_empresa))).scalar_one_or_none()
             if emp and emp.correo_contacto:
@@ -600,16 +600,17 @@ class VacancyATSService:
 
     @classmethod
     async def _notify_application_created(
-        cls, session: AsyncSession, empresa, vacante, egresado, fallback_email: Optional[str] = None
+        cls, session: AsyncSession, empresa, vacante, egresado, fallback_email: Optional[str] = None, postulacion_id=None
     ) -> None:
         """Envía confirmación al egresado y aviso al reclutador/empresa por Brevo (sin bloquear el registro)."""
         emp_nombre = (empresa.nombre_comercial or empresa.razon_social) if empresa else ""
         await avisos.notificar(session, [egresado.id_usuario], "postulacion_enviada", "Postulación enviada",
-                               f"Te postulaste a «{vacante.titulo}» en {emp_nombre}.", "/dashboard/postulaciones", commit=True)
+                               f"Te postulaste a «{vacante.titulo}» en {emp_nombre}.",
+                               avisos.enlace("/dashboard/postulaciones", postulacion=postulacion_id), commit=True)
         await avisos.notificar(
             session, await avisos.de_empresa(session, vacante.id_empresa, vacante.id_reclutador_responsable), "nueva_postulacion",
             "Nueva postulación", f"{egresado.nombre_completo} se postuló a «{vacante.titulo}».",
-            "/empresa/reclutador/candidatos", commit=True)
+            avisos.enlace("/empresa/reclutador/candidatos", vacancy=getattr(vacante, "id", None), postulacion=postulacion_id), commit=True)
         try:
             grad_email = egresado.correo_personal or fallback_email
             if grad_email:
@@ -1134,6 +1135,7 @@ class VacancyATSService:
         await cls._notify_application_created(
             session, empresa, vacante, egresado,
             fallback_email=current_user.get("correo") if current_user else None,
+            postulacion_id=nueva_postulacion.id,
         )
 
         return PostulacionResponse(
@@ -1386,7 +1388,7 @@ class VacancyATSService:
             await avisos.notificar(
                 session, [egr.id_usuario], "fase_postulacion", "Actualización de tu postulación",
                 f"{vac_titulo} · {emp_nombre}: ahora está en «{get_stage_display_info(db_fase)['label']}».",
-                "/dashboard/postulaciones", commit=True)
+                avisos.enlace("/dashboard/postulaciones", postulacion=postulacion.id), commit=True)
 
         # Enviar correo de avance de fase al egresado vía Brevo
         if egr and egr.correo_personal:
@@ -1566,7 +1568,8 @@ class VacancyATSService:
             await avisos.notificar(
                 session, [egr.id_usuario], "entrevista_programada", "Te citaron a una entrevista",
                 f"{emp_nombre} te cita para «{vac_titulo}» el {entrevista.fecha_entrevista.isoformat()} a las "
-                f"{entrevista.franja_horaria} ({entrevista.modalidad}).", "/dashboard/postulaciones", commit=True)
+                f"{entrevista.franja_horaria} ({entrevista.modalidad}).",
+                avisos.enlace("/dashboard/postulaciones", postulacion=postulacion.id), commit=True)
         # Un solo correo, con lo que el egresado necesita: cuándo, cómo y dónde (sustituye al aviso genérico de fase)
         correo_enviado = False
         if egr and egr.correo_personal:

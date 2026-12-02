@@ -160,9 +160,11 @@ class EnganchesTests(unittest.IsolatedAsyncioTestCase):
         s = Sesion()
         with patch.object(moderation.avisos, "superadmins", AsyncMock(return_value=[admin])), \
              patch.object(moderation.avisos, "notificar", AsyncMock()) as notificar:
-            await moderation.report_vacancy(s, {"sub": str(uuid.uuid4())}, str(uuid.uuid4()), ReportRequest(motivo="fraude_o_estafa"))
+            vid = str(uuid.uuid4())
+            await moderation.report_vacancy(s, {"sub": str(uuid.uuid4())}, vid, ReportRequest(motivo="fraude_o_estafa"))
         args = notificar.await_args.args
-        self.assertEqual((args[1], args[2], args[5]), ([admin], "vacante_reportada", "/admin/moderacion"))
+        # el enlace lleva al reporte de esa vacante, no a la moderación en general
+        self.assertEqual((args[1], args[2], args[5]), ([admin], "vacante_reportada", f"/admin/moderacion?vacante={vid}"))
         self.assertEqual(s.commits, 1)
 
 
