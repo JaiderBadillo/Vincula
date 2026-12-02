@@ -1,4 +1,5 @@
 import GraduatePageHero from '../components/dashboard/GraduatePageHero.jsx';
+import { useDeepLink } from '../hooks/useDeepLink.js';
 import LoadingDots from '../components/common/LoadingDots.jsx';
 import { graduatePhotos } from '../data/graduateImages.js';
 import { useEffect, useMemo, useState } from 'react';
@@ -178,6 +179,15 @@ export default function MyApplicationsPage() {
     setSelectedAppId(id);
     setMobileDetailOpen(true);
   }
+
+  // Desde una notificación: ?postulacion=<id> deja seleccionada esa postulación
+  useDeepLink('postulacion', (id) => {
+    if (loading || !applications.some((a) => a.id === id)) return false;
+    setPhaseFilter('all');
+    setKeyword('');
+    handleSelectApp(id);
+    return true;
+  }, [loading, applications]);
 
   async function handleWithdraw(appId, companyName) {
     try {

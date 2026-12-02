@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useDeepLink } from '../hooks/useDeepLink.js';
 import LoadingDots from '../components/common/LoadingDots.jsx';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import CompanyPortalLayout from '../components/company/CompanyPortalLayout.jsx';
@@ -66,6 +67,13 @@ export default function CompanyRecruiterVacanciesPage() {
   const [scopeFilter, setScopeFilter] = useState('mine'); // 'mine' | 'all'
 
   const [selectedDrawerId, setSelectedDrawerId] = useState(null);
+
+  // Desde una notificación: ?vacante=<id> abre el detalle de esa vacante
+  useDeepLink('vacante', (id) => {
+    if (vacanciesLoading || !vacancies.some((v) => v.id === id)) return false;
+    setSelectedDrawerId(id);
+    return true;
+  }, [vacanciesLoading, vacancies]);
   const [toast, setToast] = useState(location.state?.toast || null);
 
   // Limpia el toast de navegación para que no persista tras recargar

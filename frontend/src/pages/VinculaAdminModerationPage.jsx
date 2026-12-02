@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useDeepLink } from '../hooks/useDeepLink.js';
 import VinculaAdminLayout from '../components/admin/VinculaAdminLayout.jsx';
 import { moderationService } from '../services/moderationService.js';
 import { formatApplicationDate } from '../utils/formatters.js';
@@ -81,6 +82,26 @@ export default function VinculaAdminModerationPage() {
   const [toast, setToast] = useState('');
   const [dialog, setDialog] = useState(null);
   const [query, setQuery] = useState('');
+  const [focusId, setFocusId] = useState(null);
+
+  // Desde una notificación: ?vacante=<id> lleva al reporte de esa vacante y lo despliega
+  useDeepLink('vacante', (id) => {
+    if (tab !== 'reportes') { setTab('reportes'); return false; }
+    if (loading || !data?.items) return false;
+    if (!data.items.some((v) => v.id_vacante === id)) {
+      if (reportFilter !== 'todos') { setReportFilter('todos'); return false; }
+      return true; // ya no hay reportes de esa vacante
+    }
+    setFocusId(id);
+    return true;
+  }, [tab, loading, data, reportFilter]);
+
+  useEffect(() => {
+    const card = focusId && document.getElementById(`reporte-${focusId}`);
+    if (!card) return;
+    card.querySelector('details')?.setAttribute('open', '');
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [focusId, data]);
 
   const load = useCallback(async () => {
     if (tab === 'cuentas') return;
@@ -199,7 +220,8 @@ export default function VinculaAdminModerationPage() {
             ) : (
               <ul className="m-0 grid list-none gap-4 p-0">
                 {data.items.map((v) => (
-                  <li key={v.id_vacante} className="rounded-2xl border border-sand-line p-4">
+                  <li key={v.id_vacante} id={`reporte-${v.id_vacante}`}
+                    className={`rounded-2xl border p-4 ${focusId === v.id_vacante ? 'border-lime ring-2 ring-lime/60' : 'border-sand-line'}`}>
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <h3 className="m-0 text-base font-bold text-ink">{v.titulo}</h3>

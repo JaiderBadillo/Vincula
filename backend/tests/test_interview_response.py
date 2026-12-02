@@ -23,7 +23,8 @@ DATA = {"nombre": "Laura", "vacante": "Analista", "empresa": "Acme", "fecha": MA
 def entrevista(estado="programada", fecha=MANANA):
     emp = SimpleNamespace(nombre_comercial="Acme", razon_social="Acme SAS")
     vac = SimpleNamespace(titulo="Analista", empresa=emp)
-    post = SimpleNamespace(vacante=vac, egresado=SimpleNamespace(nombre_completo="Laura Rincón", id_usuario=uuid.uuid4()))
+    post = SimpleNamespace(id=uuid.uuid4(), id_vacante=uuid.uuid4(), vacante=vac,
+                           egresado=SimpleNamespace(nombre_completo="Laura Rincón", id_usuario=uuid.uuid4()))
     rec = SimpleNamespace(nombre_completo="Carlos Pérez", correo_corporativo="carlos@acme.test", id_usuario=uuid.uuid4())
     return SimpleNamespace(id=uuid.uuid4(), estado=estado, fecha_entrevista=fecha, franja_horaria="10:00 AM - 11:00 AM",
                            modalidad="Virtual", url_reunion="https://meet.jit.si/x", objetivo="Técnica", postulacion=post, reclutador=rec)
@@ -77,6 +78,13 @@ class RespondTests(unittest.IsolatedAsyncioTestCase):
         with patch.object(ir, "send_vincula_email", new_callable=AsyncMock, return_value=True) as correo:
             out = await ir.respond(s, ir.make_response_token(e.id), accion, motivo)
         return out, s, correo
+
+    async def test_el_aviso_lleva_a_la_ficha_del_candidato(self):
+        e = entrevista()
+        with patch.object(ir.avisos, "notificar", new_callable=AsyncMock) as aviso:
+            await self.go(e, "confirmar")
+        self.assertEqual(aviso.await_args.args[5],
+                         f"/empresa/reclutador/candidatos?vacancy={e.postulacion.id_vacante}&postulacion={e.postulacion.id}")
 
     async def test_confirmar_cambia_el_estado_y_avisa_al_reclutador(self):
         e = entrevista()

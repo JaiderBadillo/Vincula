@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect } from 'react';
+import { useDeepLink } from '../hooks/useDeepLink.js';
 import LoadingDots from '../components/common/LoadingDots.jsx';
 import { Link } from 'react-router-dom';
 import InstitutionPortalLayout from '../components/institution/InstitutionPortalLayout.jsx';
@@ -178,6 +179,15 @@ export default function InstitutionGraduateValidationPage() {
     });
     return order === 'oldest' ? [...list].reverse() : list;
   }, [requests, tab, query, program, order]);
+
+  // Desde una notificación: ?solicitud=<id> abre esa solicitud en su pestaña
+  useDeepLink('solicitud', (id) => {
+    const target = requests.find((r) => r.id === id);
+    if (loading || !target) return false;
+    setTab(target.status);
+    setDrawerId(id);
+    return true;
+  }, [loading, requests]);
 
   const drawerStudent = requests.find((r) => r.id === drawerId) || null;
   const observationStudent = requests.find((r) => r.id === observationId) || null;

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useDeepLink } from '../hooks/useDeepLink.js';
 import LoadingDots from '../components/common/LoadingDots.jsx';
 import VinculaAdminLayout from '../components/admin/VinculaAdminLayout.jsx';
 import CompanyPageHero from '../components/company/CompanyPageHero.jsx';
@@ -22,6 +23,15 @@ export default function VinculaAdminInstitutionsPage() {
 
   const [selectedInstitution, setSelectedInstitution] = useState(null);
   const [correctionTarget, setCorrectionTarget] = useState(null);
+
+  // Desde una notificación: ?institucion=<id> abre su revisión
+  useDeepLink('institucion', (id) => {
+    const target = institutions.find((i) => i.id === id);
+    if (isLoading || !target) return false;
+    setActiveTab(target.status);
+    setSelectedInstitution(target);
+    return true;
+  }, [isLoading, institutions]);
   const [correctionMode, setCorrectionMode] = useState('correction');
   const [toast, setToast] = useState(null);
 

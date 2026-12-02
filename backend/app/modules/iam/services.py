@@ -404,6 +404,7 @@ class IAMService:
         if not target_ies:
             raise ValueError("La institución seleccionada no está registrada. Contacta soporte para vincularla antes de cargar el diploma.")
 
+        nuevo_academico = None  # sin IES no hay solicitud que abrir
         if target_ies:
             target_prog: Optional[ProgramaAcademico] = None
             if data.carrera:
@@ -469,7 +470,8 @@ class IAMService:
 
         await avisos.notificar(
             session, await avisos.de_institucion(session, target_ies.id), "egresado_por_validar", "Nuevo egresado por validar",
-            f"{data.nombre_completo} radicó su diploma de {data.carrera}.", "/institucion/estudiantes/solicitudes", commit=True)
+            f"{data.nombre_completo} radicó su diploma de {data.carrera}.",
+            avisos.enlace("/institucion/estudiantes/solicitudes", solicitud=getattr(nuevo_academico, "id", None)), commit=True)
         await avisos.notificar(
             session, [nuevo_usuario.id], "registro_egresado", "Registro recibido",
             f"{target_ies.nombre_oficial} revisará tu diploma. Te avisamos cuando tu título esté validado.",
@@ -628,7 +630,8 @@ class IAMService:
 
         await avisos.notificar(
             session, await avisos.superadmins(session), "empresa_por_verificar", "Nueva empresa por verificar",
-            f"{data.razon_social or data.nombre_comercial} radicó su documentación.", "/admin/empresas", commit=True)
+            f"{data.razon_social or data.nombre_comercial} radicó su documentación.",
+            avisos.enlace("/admin/empresas", empresa=nueva_empresa.id), commit=True)
         await avisos.notificar(
             session, [nuevo_usuario.id], "registro_empresa", "Registro recibido",
             "Revisaremos tus documentos en un máximo de 72 horas hábiles.", "/empresa/admin/verificacion", commit=True)
@@ -788,7 +791,8 @@ class IAMService:
 
         await avisos.notificar(
             session, await avisos.superadmins(session), "ies_por_verificar", "Nueva institución por verificar",
-            f"{data.nombre_institucion} radicó su documentación.", "/admin/instituciones", commit=True)
+            f"{data.nombre_institucion} radicó su documentación.",
+            avisos.enlace("/admin/instituciones", institucion=nueva_ies.id), commit=True)
         await avisos.notificar(
             session, [nuevo_usuario.id], "registro_ies", "Registro recibido",
             "Revisaremos tus documentos en un máximo de 72 horas hábiles.", "/institucion/admin/verificacion", commit=True)

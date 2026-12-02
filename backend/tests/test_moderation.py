@@ -225,5 +225,15 @@ class AdminActionTests(unittest.IsolatedAsyncioTestCase):
             await services.search_accounts(FakeSession([]), "ab")
 
 
+
+class EnlaceDeNotificacionTest(unittest.TestCase):
+    def test_lleva_al_elemento_y_omite_lo_vacio(self):
+        from app.modules.notifications.services import enlace
+        self.assertEqual(enlace("/dashboard/postulaciones", postulacion="p1"), "/dashboard/postulaciones?postulacion=p1")
+        self.assertEqual(enlace("/empresa/reclutador/candidatos", vacancy="v1", postulacion="p1"),
+                         "/empresa/reclutador/candidatos?vacancy=v1&postulacion=p1")
+        self.assertEqual(enlace("/admin/moderacion", vacante=None), "/admin/moderacion")
+
+
 if __name__ == "__main__":
     unittest.main()

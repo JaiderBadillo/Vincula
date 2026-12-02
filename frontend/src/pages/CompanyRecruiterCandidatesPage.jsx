@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useDeepLink } from '../hooks/useDeepLink.js';
 import LoadingDots from '../components/common/LoadingDots.jsx';
 import { useSearchParams, Link } from 'react-router-dom';
 import CompanyPortalLayout from '../components/company/CompanyPortalLayout.jsx';
@@ -63,6 +64,13 @@ export default function CompanyRecruiterCandidatesPage() {
     setDrawerInitialTab(tab);
     setSelectedCandidateId(candidateId);
   }
+
+  // Desde una notificación: ?postulacion=<id> abre la ficha de ese candidato
+  useDeepLink('postulacion', (id) => {
+    if (candidatesLoading || !candidates.some((c) => c.id === id)) return false;
+    openCandidateDrawer(id);
+    return true;
+  }, [candidatesLoading, candidates]);
 
   // Sincronizar parámetro URL si cambia
   useEffect(() => {
