@@ -43,6 +43,14 @@ class Activacion(IntegrationCase):
         self.assertIn(url, build_message("registro_egresado", {"activar_url": url})[1])
         return url.split("#token=")[1]
 
+    async def test_documento_repetido_responde_con_motivo_y_no_500(self):
+        async with self.client() as c:
+            self.assertEqual((await self.register(c, "primera@prueba.example.com")).status_code, 200)
+            res = await self.register(c, "segunda@prueba.example.com")  # mismo documento, otro correo
+        self.assertEqual(res.status_code, 400, res.text)
+        self.assertIn("Ya existe una cuenta con el documento", res.json()["detail"])
+        self.assertIsNone(await self.state("segunda@prueba.example.com"))
+
     async def test_no_entra_hasta_activar_y_el_enlace_no_es_una_sesion(self):
         email = "nueva@prueba.example.com"
         login = {"correo": email, "password": PASSWORD}
