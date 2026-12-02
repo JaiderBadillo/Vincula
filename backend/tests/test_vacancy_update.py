@@ -10,7 +10,7 @@ from fastapi import HTTPException
 
 import app.modules.iam  # noqa: F401  primero: evita un import circular de los modelos
 from app.modules.vacancies_ats.services import VacancyATSService
-from app.modules.vacancies_ats.models import CompetenciaExigidaVacante
+from app.models.vacancies_ats import CompetenciaExigidaVacante
 from app.modules.vacancies_ats.schemas import CompetenciaItem, VacanteUpdateRequest
 
 COMPANY, VACANCY = str(uuid.uuid4()), str(uuid.uuid4())

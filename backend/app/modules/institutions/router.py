@@ -49,7 +49,7 @@ from app.modules.institutions.schemas import (
 from app.modules.institutions import advisor_views
 from app.modules.institutions.placement_stats import placement_stats_async
 from app.modules.institutions.services import InstitutionService
-from app.modules.institutions.models import Institucion
+from app.models.institutions import Institucion
 
 router = APIRouter(prefix="/instituciones", tags=["IES - Academia, SNIES y Asesores"])
 

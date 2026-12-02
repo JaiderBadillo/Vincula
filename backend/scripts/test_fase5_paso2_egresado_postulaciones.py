@@ -21,10 +21,10 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 from app.main import app
 from app.core.database import AsyncSessionLocal
-from app.modules.vacancies_ats.models import Vacante, Postulacion
-from app.modules.companies.models import Empresa, SedeEmpresa, ReclutadorEmpresa
-from app.modules.iam.models import Usuario
-from app.modules.graduates.models import Egresado, ArchivoHojaVida
+from app.models.vacancies_ats import Vacante, Postulacion
+from app.models.companies import Empresa, SedeEmpresa, ReclutadorEmpresa
+from app.models.iam import Usuario
+from app.models.graduates import Egresado, ArchivoHojaVida
 from sqlalchemy import select
 
 

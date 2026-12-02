@@ -17,8 +17,8 @@ from app.core.config import settings
 from app.core.database import get_db
 from app.core.dependencies import require_role
 from app.core.security import verify_password, get_password_hash
-from app.modules.iam.models import Usuario, AccesoAsesorIES
-from app.modules.institutions.models import AsesorIES, Institucion
+from app.models.iam import Usuario, AccesoAsesorIES
+from app.models.institutions import AsesorIES, Institucion
 from app.integrations.transactional_notifications import _send_with_brevo
 
 advisor_only = require_role(["asesor_ies"])

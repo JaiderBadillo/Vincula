@@ -41,5 +41,35 @@ class OcrLinesTest(unittest.TestCase):
         self.assertEqual(result["total_semesters"], 2)
 
 
+
+class RestoreAccentsTest(unittest.TestCase):
+    def test_only_the_accent_letter_changes_and_case_is_kept(self):
+        from app.services.pensum_extractor import restore_accents
+        self.assertEqual(restore_accents("Cølculo Diferencial"), "Cálculo Diferencial")
+        self.assertEqual(restore_accents("Clculo Diferencial"), "Cálculo Diferencial")
+        self.assertEqual(restore_accents("Gestin de Proyectos"), "Gestión de Proyectos")
+        self.assertEqual(restore_accents("Estadøstica Aplicada"), "Estadística Aplicada")
+        self.assertEqual(restore_accents("ALGEBRA SUPERIOR"), "ÁLGEBRA SUPERIOR")
+        self.assertEqual(restore_accents("Diseno de Planta"), "Diseño de Planta")
+        # otra letra distinta no se toca: no es la misma palabra
+        self.assertEqual(restore_accents("Gestor de Proyectos"), "Gestor de Proyectos")
+        self.assertEqual(restore_accents("Bases de Datos"), "Bases de Datos")
+
+
+class ScannedPensumD01Test(unittest.TestCase):
+    """D-01: las 24 asignaturas del pénsum escaneado, con el nombre impreso exacto, semestre y posición."""
+
+    def test_all_names_exact(self):
+        try:
+            import rapidocr  # noqa: F401
+        except ImportError:
+            self.skipTest("OCR local no instalado")
+        from tests_integration.medir_documentos import SUBJECTS, pensum_pdf
+        result = P.extract_from_bytes(pensum_pdf(True))
+        got = {s["semester_number"]: [x["name"] for x in s["subjects"]] for s in result["semesters"]}
+        expected = {sem + 1: [SUBJECTS[(sem + i) % 8][:22] for i in range(6)] for sem in range(4)}
+        self.assertEqual(got, expected)
+
+
 if __name__ == "__main__":
     unittest.main()

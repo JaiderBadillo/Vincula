@@ -23,10 +23,10 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 from app.main import app
 from app.core.database import AsyncSessionLocal
-from app.modules.iam.models import Usuario
-from app.modules.vacancies_ats.models import Vacante
-from app.modules.institutions.models import ProgramaAcademico
-from app.modules.graduates.models import Egresado
+from app.models.iam import Usuario
+from app.models.vacancies_ats import Vacante
+from app.models.institutions import ProgramaAcademico
+from app.models.graduates import Egresado
 
 
 def generate_sample_pdf() -> bytes:

@@ -26,14 +26,14 @@ from app.core.skills_taxonomy import (
     find_tool_equivalence,
     match_subject_to_skills
 )
-from app.modules.vacancies_ats.models import (
+from app.models.vacancies_ats import (
     Vacante,
     CompetenciaExigidaVacante,
     ProgramaAfinVacante,
     TaxonomiaCompetencia
 )
-from app.modules.companies.models import Empresa
-from app.modules.graduates.models import (
+from app.models.companies import Empresa
+from app.models.graduates import (
     Egresado,
     AcademicoEgresado,
     CompetenciaEgresado
@@ -43,7 +43,7 @@ from app.modules.ai_engine.schemas import (
     RecommendedVacancyItem,
     RecommendedVacanciesResponse
 )
-from app.modules.vacancies_ats.filters import catalog_conditions
+from app.models.vacancy_filters import catalog_conditions
 
 
 # Peso del coseno en el puntaje final; el resto lo aportan las reglas explicables (50/25/25).

@@ -19,7 +19,7 @@ import logging
 from app.integrations.email_service import EmailService
 from app.integrations.transactional_notifications import send_vincula_email
 from app.modules.iam.activation import PENDING
-from app.modules.iam.models import Usuario, PasswordResetCode
+from app.models.iam import Usuario, PasswordResetCode
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/recuperar-contrasena", tags=["IAM - Recuperación"])

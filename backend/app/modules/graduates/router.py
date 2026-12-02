@@ -12,11 +12,11 @@ import uuid
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.modules.iam.suppression import storage_object
+from app.integrations.supabase_storage import storage_object
 from app.core.database import get_db
 from app.core.config import settings
 from app.integrations.supabase_storage import SupabaseStorageService
-from app.modules.graduates.models import Egresado, AcademicoEgresado, ArchivoHojaVida
+from app.models.graduates import Egresado, AcademicoEgresado, ArchivoHojaVida
 from app.core.dependencies import get_current_user, require_role
 from app.modules.graduates.schemas import (
     GraduateProfileSchema,

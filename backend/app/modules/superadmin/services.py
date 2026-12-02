@@ -13,10 +13,10 @@ from sqlalchemy import select, update, desc, func, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
-from app.modules.iam.models import Usuario
-from app.modules.companies.models import Empresa, ReclutadorEmpresa, DocumentoEmpresa
-from app.modules.institutions.models import Institucion, DocumentoInstitucion
-from app.modules.superadmin.models import AuditoriaSuperadmin
+from app.models.iam import Usuario
+from app.models.companies import Empresa, ReclutadorEmpresa, DocumentoEmpresa
+from app.models.institutions import Institucion, DocumentoInstitucion
+from app.models.superadmin import AuditoriaSuperadmin
 from app.modules.superadmin.schemas import (
     CorrectionActionRequest,
     RejectActionRequest,

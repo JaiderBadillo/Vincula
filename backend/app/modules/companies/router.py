@@ -37,7 +37,7 @@ from app.modules.companies.schemas import (
 )
 from app.modules.companies.activity import actividad, embudo
 from app.modules.companies.services import CompanyService
-from app.modules.companies.models import Empresa
+from app.models.companies import Empresa
 from app.modules.companies.media import decode_image
 
 router = APIRouter(prefix="/empresas", tags=["Empresas - Gestión, Sedes y Reclutadores"])

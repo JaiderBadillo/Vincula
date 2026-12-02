@@ -44,6 +44,39 @@ SKIP_BOILERPLATE = [
 OCR_WIDTH = int(os.getenv("PENSUM_OCR_WIDTH", "2400"))  # px de ancho al rasterizar; menos = menos RAM
 MAX_OCR_PAGES = 4  # OCR en CPU tarda varios segundos por página
 
+# Palabras de pénsum con tilde o ñ. El OCR pierde esas letras o las confunde («Cølculo», «Gestin», «Diseno»).
+_ACCENT_WORDS = {
+    "cálculo", "programación", "estadística", "gestión", "logística", "física", "química", "matemáticas", "matemática",
+    "álgebra", "mecánica", "economía", "ingeniería", "introducción", "comunicación", "comunicaciones", "lógica",
+    "ética", "inglés", "práctica", "prácticas", "teoría", "diseño", "análisis", "numérico", "dinámica", "estática",
+    "térmica", "eléctrica", "eléctricos", "electrónica", "hidráulica", "cátedra", "epistemología", "psicología",
+    "biología", "filosofía", "geometría", "simulación", "operación", "formulación", "organización", "planeación",
+    "profundización", "ciudadanía", "pedagogía", "didáctica", "constitución", "política", "públicas", "pública",
+    "jurídica", "sociología", "anatomía", "fisiología", "microbiología", "robótica", "neumática", "energía",
+    "máquinas", "métodos", "ergonomía", "producción", "investigación", "administración", "información",
+    "informática", "computación", "evaluación", "auditoría", "metodología", "tecnología", "tecnológica",
+    "automatización", "instrumentación", "básica", "básicas", "académica", "técnicas", "técnica",
+    "español", "compañía", "contaduría", "tributación", "economías", "señales", "minería",
+}
+_ACCENTED = {"á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", "ñ": "n", "ü": "u"}
+# Cada letra con tilde puede faltar, venir sin tilde o como otro símbolo; las demás letras deben coincidir
+_ACCENT_RULES = [
+    (re.compile("".join(f"(?:{_ACCENTED[ch]}|{ch}|[^\\x00-\\x7f])?" if ch in _ACCENTED else re.escape(ch) for ch in word),
+                re.IGNORECASE), word)
+    for word in sorted(_ACCENT_WORDS, key=len, reverse=True)
+]
+
+
+def restore_accents(text: str) -> str:
+    """«Cølculo Diferencial» → «Cálculo Diferencial». Solo cambia la letra de la tilde, conserva mayúsculas."""
+    def fix(match):
+        token = match.group(0)
+        for rule, word in _ACCENT_RULES:
+            if rule.fullmatch(token):
+                return word.upper() if token.isupper() else word[0].upper() + word[1:] if token[0].isupper() else word
+        return token
+    return re.sub(r"[^\s\d.,;:()/\-]+", fix, text)
+
 
 class PensumPDFExtractor:
     """
@@ -227,7 +260,7 @@ class PensumPDFExtractor:
 
                 def flush(credits, n=nums[c]):
                     nonlocal names, code
-                    name = re.sub(r"\s+", " ", " ".join(names)).strip(" .")
+                    name = restore_accents(re.sub(r"\s+", " ", " ".join(names)).strip(" ."))
                     if len(name) >= 3 and sum(ch.isalpha() for ch in name) >= 3:
                         idx = len(sems.setdefault(n, [])) + 1
                         tax = match_subject_to_skills(name)
@@ -278,7 +311,7 @@ class PensumPDFExtractor:
         result = cls._build_result(sems, name, pages) if sems else None
         # Plan en tabla o lista ("Código | Nombre | Créditos" bajo "Semestre VII"): renglones del OCR
         # al mismo lector de listas que se usa con el texto del PDF
-        listed = cls._sequential_from_lines([l for items in ocr_pages for l in cls._ocr_lines(items)], name, pages)
+        listed = cls._sequential_from_lines([restore_accents(l) for items in ocr_pages for l in cls._ocr_lines(items)], name, pages)
         if listed.get("total_semesters", 0) >= 2 and listed["total_subjects"] > (result or {}).get("total_subjects", 0):
             result = listed
         if not result or not result.get("total_subjects"):

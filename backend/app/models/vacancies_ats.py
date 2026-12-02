@@ -28,7 +28,7 @@ from sqlalchemy.dialects.postgresql import UUID, ARRAY as PG_ARRAY, ENUM as PG_E
 from sqlalchemy.orm import column_property, deferred, relationship
 
 from app.core.database import Base
-from app.modules.graduates.models import ArchivoHojaVida
+from app.models.graduates import ArchivoHojaVida
 
 # Enums mapeados al esquema PostgreSQL
 ModalidadTrabajoEnum = PG_ENUM(
@@ -104,7 +104,7 @@ class ProgramaAfinVacante(Base):
     id_vacante = Column(UUID(as_uuid=True), ForeignKey("vacantes.id", ondelete="CASCADE"), primary_key=True)
     id_programa = Column(UUID(as_uuid=True), ForeignKey("programas_academicos.id", ondelete="CASCADE"), primary_key=True)
 
-    programa = relationship("app.modules.institutions.models.ProgramaAcademico", lazy="joined")
+    programa = relationship("app.models.institutions.ProgramaAcademico", lazy="joined")
 
 
 class Vacante(Base):
@@ -143,9 +143,9 @@ class Vacante(Base):
     actualizado_en = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
 
     # Relaciones ORM
-    empresa = relationship("app.modules.companies.models.Empresa", lazy="selectin")
-    sede = relationship("app.modules.companies.models.SedeEmpresa", lazy="selectin")
-    reclutador = relationship("app.modules.companies.models.ReclutadorEmpresa", lazy="selectin")
+    empresa = relationship("app.models.companies.Empresa", lazy="selectin")
+    sede = relationship("app.models.companies.SedeEmpresa", lazy="selectin")
+    reclutador = relationship("app.models.companies.ReclutadorEmpresa", lazy="selectin")
     competencias = relationship("CompetenciaExigidaVacante", cascade="all, delete-orphan", lazy="selectin")
     programas_afines = relationship("ProgramaAfinVacante", cascade="all, delete-orphan", lazy="selectin")
     postulaciones = relationship("Postulacion", back_populates="vacante", cascade="all, delete-orphan", lazy="selectin")
@@ -172,7 +172,7 @@ class Postulacion(Base):
 
     # Relaciones ORM
     vacante = relationship("Vacante", back_populates="postulaciones", lazy="selectin")
-    egresado = relationship("app.modules.graduates.models.Egresado", lazy="selectin")
+    egresado = relationship("app.models.graduates.Egresado", lazy="selectin")
     historial = relationship("HistorialFasePostulacion", back_populates="postulacion", cascade="all, delete-orphan", order_by="HistorialFasePostulacion.registrado_en.asc()", lazy="selectin")
     notas = relationship("NotaReclutadorPostulacion", back_populates="postulacion", cascade="all, delete-orphan", order_by="NotaReclutadorPostulacion.creado_en.desc()", lazy="selectin")
     entrevistas = relationship("EntrevistaPostulacion", back_populates="postulacion", cascade="all, delete-orphan", order_by="EntrevistaPostulacion.fecha_entrevista.asc()", lazy="selectin")
@@ -190,7 +190,7 @@ class HistorialFasePostulacion(Base):
     registrado_en = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
     postulacion = relationship("Postulacion", back_populates="historial")
-    usuario = relationship("app.modules.iam.models.Usuario", lazy="selectin")
+    usuario = relationship("app.models.iam.Usuario", lazy="selectin")
 
 
 class NotaReclutadorPostulacion(Base):
@@ -203,7 +203,7 @@ class NotaReclutadorPostulacion(Base):
     creado_en = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
     postulacion = relationship("Postulacion", back_populates="notas")
-    reclutador = relationship("app.modules.companies.models.ReclutadorEmpresa", lazy="selectin")
+    reclutador = relationship("app.models.companies.ReclutadorEmpresa", lazy="selectin")
 
 
 class EntrevistaPostulacion(Base):
@@ -224,7 +224,7 @@ class EntrevistaPostulacion(Base):
     nota_actualizada_en = Column(DateTime(timezone=True), nullable=True)
 
     postulacion = relationship("Postulacion", back_populates="entrevistas")
-    reclutador = relationship("app.modules.companies.models.ReclutadorEmpresa", lazy="selectin")
+    reclutador = relationship("app.models.companies.ReclutadorEmpresa", lazy="selectin")
 
 
 # RF-031: favoritas privadas del egresado (tabla vacantes_favoritas en database/schema_vincula_completo.sql).
