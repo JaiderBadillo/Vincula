@@ -18,11 +18,11 @@ from app.core.config import settings
 from app.core.dependencies import restore_sessions, revoke_sessions
 from app.core.security import get_password_hash
 from app.integrations.supabase_storage import SupabaseStorageService
-from app.modules.iam.models import Usuario
+from app.models.iam import Usuario
 from app.integrations.transactional_notifications import send_vincula_email
 from app.modules.notifications import services as avisos
-from app.modules.graduates.models import Egresado, AcademicoEgresado
-from app.modules.institutions.models import (
+from app.models.graduates import Egresado, AcademicoEgresado
+from app.models.institutions import (
     Institucion,
     DocumentoInstitucion,
     SedeInstitucion,
@@ -56,7 +56,7 @@ from app.modules.institutions.schemas import (
     AsesorItemResponse,
     AsignacionResponse,
 )
-from app.modules.superadmin.models import AuditoriaSuperadmin
+from app.models.superadmin import AuditoriaSuperadmin
 
 
 class InstitutionService:

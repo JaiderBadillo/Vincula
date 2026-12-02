@@ -7,14 +7,12 @@ sin datos identificables para que las claves foráneas y la trazabilidad sigan s
 
 import json
 import logging
-import re
 from datetime import datetime, timezone
-from urllib.parse import unquote
 
 from sqlalchemy import text
 
 from app.core.config import settings
-from app.integrations.supabase_storage import SupabaseStorageService
+from app.integrations.supabase_storage import SupabaseStorageService, storage_object
 
 logger = logging.getLogger(__name__)
 
@@ -26,13 +24,6 @@ JUSTIFICATION = (
     "empresas y terceros, la auditoría de seguridad y la constancia de este trámite; los documentos jurídicos "
     "de empresas e instituciones pertenecen a la entidad y no se eliminan con la cuenta de una persona."
 )
-_STORAGE_URL = re.compile(r"/storage/v1/object/(?:public/|sign/|authenticated/)?([^/]+)/([^?]+)")
-
-
-def storage_object(url):
-    """(bucket, ruta) de una URL de Supabase Storage; None para data URI o enlaces externos."""
-    match = _STORAGE_URL.search(url or "")
-    return (match.group(1), unquote(match.group(2))) if match else None
 
 
 async def _run(db, sql, **params):

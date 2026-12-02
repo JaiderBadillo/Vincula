@@ -12,17 +12,17 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, delete
 from sqlalchemy.orm import selectinload
 
-from app.modules.graduates.models import Egresado, AcademicoEgresado, ArchivoHojaVida
+from app.models.graduates import Egresado, AcademicoEgresado, ArchivoHojaVida
 from app.modules.companies.media import public_image_url
-from app.modules.institutions.models import ProgramaAcademico
+from app.models.institutions import ProgramaAcademico
 from app.integrations.supabase_storage import SupabaseStorageService
-from app.modules.vacancies_ats.models import (
+from app.models.vacancies_ats import (
     Postulacion,
     HistorialFasePostulacion,
     EntrevistaPostulacion,
     Vacante,
 )
-from app.modules.companies.models import Empresa, ReclutadorEmpresa
+from app.models.companies import Empresa, ReclutadorEmpresa
 from app.modules.graduates.schemas import (
     GraduateProfileSchema,
     GraduateApplicationResponse,

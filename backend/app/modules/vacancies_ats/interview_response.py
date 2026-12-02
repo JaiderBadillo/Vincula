@@ -20,7 +20,7 @@ from app.core.database import get_db
 from app.core.security import create_access_token, decode_access_token
 from app.integrations.transactional_notifications import FRONTEND_URL, send_vincula_email
 from app.modules.notifications import services as avisos
-from app.modules.vacancies_ats.models import EntrevistaPostulacion, Postulacion, Vacante
+from app.models.vacancies_ats import EntrevistaPostulacion, Postulacion, Vacante
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/entrevistas", tags=["ATS - Respuesta a entrevistas"])

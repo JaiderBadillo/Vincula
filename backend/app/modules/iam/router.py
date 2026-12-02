@@ -24,11 +24,11 @@ from app.modules.iam.schemas import (
     UserMeResponse,
 )
 from app.modules.iam.services import IAMService, UserNotRegisteredError
-from app.modules.institutions.models import Institucion, ProgramaAcademico
-from app.modules.institutions.models import DocumentoInstitucion
-from app.modules.companies.models import Empresa, DocumentoEmpresa
-from app.modules.graduates.models import Egresado, AcademicoEgresado
-from app.modules.superadmin.models import AuditoriaSuperadmin
+from app.models.institutions import Institucion, ProgramaAcademico
+from app.models.institutions import DocumentoInstitucion
+from app.models.companies import Empresa, DocumentoEmpresa
+from app.models.graduates import Egresado, AcademicoEgresado
+from app.models.superadmin import AuditoriaSuperadmin
 
 router = APIRouter(prefix="/auth", tags=["IAM - Autenticación y Registro"])
 from app.modules.iam.password_reset import router as password_reset_router

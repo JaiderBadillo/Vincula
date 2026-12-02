@@ -5,8 +5,8 @@ se aplica en la consulta, antes de paginar o limitar. La consulta debe unir vaca
 
 from sqlalchemy import String, cast, exists, func, or_, select
 
-from app.modules.companies.models import Empresa, SedeEmpresa
-from app.modules.vacancies_ats.models import CompetenciaExigidaVacante, TaxonomiaCompetencia, Vacante
+from app.models.companies import Empresa, SedeEmpresa
+from app.models.vacancies_ats import CompetenciaExigidaVacante, TaxonomiaCompetencia, Vacante
 
 
 def catalog_conditions(q=None, modalidad=None, categoria=None, departamento=None, ciudad=None, salario_min=None,

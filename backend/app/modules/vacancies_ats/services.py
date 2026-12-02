@@ -22,10 +22,10 @@ from sqlalchemy import select, update, delete, func, desc, or_, and_, text
 
 from app.core.config import settings
 from app.modules.companies.media import public_image_url
-from app.modules.companies.models import Empresa, SedeEmpresa, ReclutadorEmpresa
-from app.modules.institutions.models import ProgramaAcademico
+from app.models.companies import Empresa, SedeEmpresa, ReclutadorEmpresa
+from app.models.institutions import ProgramaAcademico
 from app.core.skills_taxonomy import normalize_text
-from app.modules.graduates.models import Egresado, AcademicoEgresado
+from app.models.graduates import Egresado, AcademicoEgresado
 from app.integrations.supabase_storage import SupabaseStorageService
 from app.integrations.meetings import generate_meeting_link
 from app.modules.convenios.services import validar_convenio_de_empresa
@@ -35,7 +35,7 @@ from app.modules.vacancies_ats.interview_response import make_response_url
 from app.integrations.transactional_notifications import send_vincula_email
 from app.integrations.email_service import get_stage_display_info
 from app.modules.notifications import services as avisos
-from app.modules.vacancies_ats.models import (
+from app.models.vacancies_ats import (
     Vacante,
     TaxonomiaCompetencia,
     CompetenciaExigidaVacante,
@@ -66,8 +66,8 @@ from app.modules.vacancies_ats.schemas import (
     ProgramarEntrevistaRequest,
     EntrevistaResponse,
 )
-from app.modules.vacancies_ats.filters import catalog_conditions
-from app.modules.vacancies_ats.models import favorites, views
+from app.models.vacancy_filters import catalog_conditions
+from app.models.vacancies_ats import favorites, views
 
 
 def _slugify(text: str) -> str:

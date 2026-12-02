@@ -50,9 +50,9 @@ from app.modules.ai_engine.schemas import (
     PensumSaveRequest,
     PreviousProgramRequest,
 )
-from app.modules.companies.models import Empresa
-from app.modules.institutions.models import ProgramaAcademico
-from app.modules.vacancies_ats.models import Vacante
+from app.models.companies import Empresa
+from app.models.institutions import ProgramaAcademico
+from app.models.vacancies_ats import Vacante
 
 PESO_OBLIGATORIA, PESO_DESEABLE = 1.0, 0.5
 COBERTURA = {"directa": 1.0, "afin": 0.5, "brecha": 0.0}

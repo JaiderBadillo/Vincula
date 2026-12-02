@@ -16,8 +16,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 from app.main import app
 from app.core.database import AsyncSessionLocal
-from app.modules.iam.models import Usuario
-from app.modules.institutions.models import AsesorIES
+from app.models.iam import Usuario
+from app.models.institutions import AsesorIES
 from sqlalchemy import select
 
 

@@ -12,10 +12,10 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 from sqlalchemy import select
 from app.core.database import AsyncSessionLocal
 from app.core.security import get_password_hash
-from app.modules.iam.models import Usuario
-from app.modules.companies.models import Empresa, ReclutadorEmpresa
-from app.modules.institutions.models import Institucion, AsesorIES
-from app.modules.graduates.models import Egresado
+from app.models.iam import Usuario
+from app.models.companies import Empresa, ReclutadorEmpresa
+from app.models.institutions import Institucion, AsesorIES
+from app.models.graduates import Egresado
 
 
 async def seed():

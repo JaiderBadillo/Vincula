@@ -6,7 +6,9 @@ etiquetas, pero tampoco reconoce lo que no está en el vocabulario.
 """
 
 import re
+import unicodedata
 
+from app.core.cv_sections import read_sections
 from app.core.skills_taxonomy import KNOWLEDGE_FAMILIES, SUBJECT_KEYWORD_RULES, contains_term, normalize_text
 
 SOFT_SKILLS = {
@@ -18,6 +20,14 @@ SOFT_SKILLS = {
     "Adaptabilidad": ("adaptabilidad", "adaptacion al cambio", "flexibilidad"),
     "Orientación al cliente": ("orientacion al cliente", "atencion al cliente", "servicio al cliente"),
     "Organización y planeación": ("planeacion", "planificacion", "organizado", "gestion del tiempo"),
+    "Trabajo bajo presión": ("trabajo bajo presion", "trabajar bajo presion"),
+    "Empatía": ("empatia", "empatico"),
+    "Escucha activa": ("escucha activa",),
+    "Proactividad": ("proactividad", "proactivo", "proactiva"),
+    "Puntualidad": ("puntualidad", "puntual"),
+    "Honestidad": ("honestidad", "honesto", "honesta"),
+    "Resiliencia": ("resiliencia", "resiliente"),
+    "Creatividad": ("creatividad", "creativo", "creativa"),
 }
 
 _TECHNICAL = {normalize_text(name): name
@@ -64,9 +74,23 @@ _LINKS = {"linkedin": re.compile(r"linkedin\.com/in/[\w%-]+", re.I), "github": r
 
 def extract_cv_data(text: str) -> dict:
     """Competencias y datos que la hoja de vida dice de forma literal (RF-005). Solo idiomas con nivel escrito."""
+    text = unicodedata.normalize("NFKC", text or "")  # letras ligadas del PDF: «ﬁ» → «fi»
     languages = {}
     for line in text.splitlines():
         for name, level in _LANGUAGE.findall(normalize_text(line)):
             languages.setdefault(_LANGUAGES[name], "Nativo" if level == "nativo" else level.upper())
     links = {key: match.group(0) for key, pattern in _LINKS.items() if (match := pattern.search(text))}
-    return {**extract_skills(_ADDRESS.sub(" ", text)), "idiomas": [{"nombre": n, "nivel": v} for n, v in languages.items()], "enlaces": links}
+    skills = extract_skills(_ADDRESS.sub(" ", text))
+    sections = read_sections(text)
+    # Lo que la sección de habilidades enumera con sus palabras, si el vocabulario no lo reconoció ya
+    known = {normalize_text(s["nombre"]) for group in skills.values() for s in group}
+    for item in sections["habilidades_listadas"]:
+        clean = normalize_text(item["nombre"])
+        # «Servicio al cliente» es la blanda «Orientación al cliente»: se nombra igual que en el vocabulario
+        canonical = next((name for name, terms in SOFT_SKILLS.items() if any(contains_term(t, clean) for t in terms)), None)
+        name, soft = (canonical, True) if canonical else (item["nombre"], item["blanda"])
+        if normalize_text(name) not in known:
+            known.add(normalize_text(name))
+            skills["blandas" if soft else "tecnicas"].append({"nombre": name, "evidencia": item["evidencia"]})
+    return {**skills, "idiomas": [{"nombre": n, "nivel": v} for n, v in languages.items()], "enlaces": links,
+            "experiencia": sections["experiencia"]}

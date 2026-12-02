@@ -27,8 +27,8 @@ from app.modules.ai_engine.career_retrieval import (
     retrieve_graduate_profile,
     retrieve_vacancies,
 )
-from app.modules.graduates.models import ArchivoHojaVida, Egresado
-from app.modules.iam.suppression import storage_object
+from app.models.graduates import ArchivoHojaVida, Egresado
+from app.integrations.supabase_storage import storage_object
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/chat", dependencies=[Depends(require_role(["egresado"]))])

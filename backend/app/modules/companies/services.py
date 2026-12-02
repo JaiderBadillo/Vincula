@@ -14,8 +14,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.security import get_password_hash
 from app.integrations.supabase_storage import SupabaseStorageService
-from app.modules.iam.models import Usuario
-from app.modules.companies.models import (
+from app.models.iam import Usuario
+from app.models.companies import (
     Empresa,
     DocumentoEmpresa,
     SedeEmpresa,
@@ -38,7 +38,7 @@ from app.modules.companies.schemas import (
     AsignarSedesRequest,
     AsignacionSedesResponse,
 )
-from app.modules.superadmin.models import AuditoriaSuperadmin
+from app.models.superadmin import AuditoriaSuperadmin
 
 
 class CompanyService:

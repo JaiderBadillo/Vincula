@@ -5,9 +5,20 @@ Gestiona buckets:
 - 'vincula-diplomas-validados': Diplomas oficiales y actas de grado de egresados.
 """
 
+import re
 from typing import Dict, Any, Optional
+from urllib.parse import unquote
 import httpx
 from app.core.config import settings
+
+
+_STORAGE_URL = re.compile(r"/storage/v1/object/(?:public/|sign/|authenticated/)?([^/]+)/([^?]+)")
+
+
+def storage_object(url):
+    """(bucket, ruta) de una URL de Supabase Storage; None para data URI o enlaces externos."""
+    match = _STORAGE_URL.search(url or "")
+    return (match.group(1), unquote(match.group(2))) if match else None
 
 
 class SupabaseStorageService:

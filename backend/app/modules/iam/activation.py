@@ -19,8 +19,8 @@ from app.core import audit
 from app.core.config import settings
 from app.core.database import get_db
 from app.integrations.transactional_notifications import FRONTEND_URL, send_vincula_email
-from app.modules.graduates.models import Egresado
-from app.modules.iam.models import Usuario
+from app.models.graduates import Egresado
+from app.models.iam import Usuario
 
 PENDING = "pendiente_verificacion"
 TTL = timedelta(hours=24)

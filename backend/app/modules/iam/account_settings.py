@@ -19,13 +19,13 @@ from app.core.dependencies import get_current_user, revoke_sessions
 from app.core.security import get_password_hash, verify_password
 from app.modules.ai_engine import embeddings
 from app.modules.iam import suppression
-from app.modules.iam.models import Usuario, AccesoAsesorIES
+from app.models.iam import Usuario, AccesoAsesorIES
 from app.modules.iam.sessions import revoke_user_sessions
 from app.modules.iam.advisor_settings import EmailChange, PasswordChange, GoogleLink, GoogleUnlink
-from app.modules.graduates.models import Egresado, AcademicoEgresado, ArchivoHojaVida
-from app.modules.companies.models import Empresa, ReclutadorEmpresa, DocumentoEmpresa
-from app.modules.institutions.models import Institucion, AsesorIES, DocumentoInstitucion
-from app.modules.vacancies_ats.models import Postulacion, Vacante
+from app.models.graduates import Egresado, AcademicoEgresado, ArchivoHojaVida
+from app.models.companies import Empresa, ReclutadorEmpresa, DocumentoEmpresa
+from app.models.institutions import Institucion, AsesorIES, DocumentoInstitucion
+from app.models.vacancies_ats import Postulacion, Vacante
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/cuenta/configuracion", tags=["Configuración de cuenta"])

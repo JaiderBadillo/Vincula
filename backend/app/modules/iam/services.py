@@ -19,15 +19,15 @@ from app.integrations.supabase_storage import SupabaseStorageService
 from app.integrations.transactional_notifications import send_vincula_email
 from app.modules.notifications import services as avisos
 from app.modules.iam.activation import PENDING, PendingActivation, send_activation
-from app.modules.iam.models import Usuario
-from app.modules.companies.models import Empresa, ReclutadorEmpresa, DocumentoEmpresa
-from app.modules.institutions.models import (
+from app.models.iam import Usuario
+from app.models.companies import Empresa, ReclutadorEmpresa, DocumentoEmpresa
+from app.models.institutions import (
     Institucion,
     AsesorIES,
     DocumentoInstitucion,
     ProgramaAcademico,
 )
-from app.modules.graduates.models import Egresado, AcademicoEgresado
+from app.models.graduates import Egresado, AcademicoEgresado
 from app.modules.iam.schemas import (
     LoginRequest,
     TokenResponse,

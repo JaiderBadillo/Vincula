@@ -16,7 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core import audit, dependencies
 from app.core.config import settings
 from app.core.database import get_db
-from app.modules.iam.models import Usuario
+from app.models.iam import Usuario
 from app.modules.iam.services import IAMService
 
 logger = logging.getLogger(__name__)

@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 from app.main import app
 from app.core.database import AsyncSessionLocal
-from app.modules.institutions.models import ProgramaAcademico
+from app.models.institutions import ProgramaAcademico
 from sqlalchemy import select
 
 

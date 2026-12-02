@@ -62,7 +62,7 @@ def client(role, session=None, user_id=USER_ID):
 class ModelTests(unittest.TestCase):
     def test_el_modelo_de_vacante_acepta_el_estado_inhabilitada(self):
         """Si el enum del ORM no lo declara, cargar una vacante inhabilitada lanza LookupError (500)."""
-        from app.modules.vacancies_ats.models import EstadoVacanteEnum
+        from app.models.vacancies_ats import EstadoVacanteEnum
         self.assertIn("inhabilitada", EstadoVacanteEnum.enums)
 
 

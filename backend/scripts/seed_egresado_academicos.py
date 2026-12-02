@@ -6,10 +6,10 @@ import uuid
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from app.core.database import AsyncSessionLocal
-from app.modules.iam.models import Usuario
-from app.modules.graduates.models import Egresado, AcademicoEgresado, CompetenciaEgresado
-from app.modules.institutions.models import Institucion, ProgramaAcademico
-from app.modules.vacancies_ats.models import TaxonomiaCompetencia
+from app.models.iam import Usuario
+from app.models.graduates import Egresado, AcademicoEgresado, CompetenciaEgresado
+from app.models.institutions import Institucion, ProgramaAcademico
+from app.models.vacancies_ats import TaxonomiaCompetencia
 from sqlalchemy import select
 
 async def seed_egresado():

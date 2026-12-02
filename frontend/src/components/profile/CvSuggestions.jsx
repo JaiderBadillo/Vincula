@@ -47,7 +47,7 @@ export default function CvSuggestions({ file, profile, updateProfile, disabled =
       {items.length > 0 && (
         <>
           <p className="m-0 mt-1 text-xs text-body-muted">
-            Marca lo que sea cierto. Las habilidades se agregan en nivel básico. No se leen estudios ni experiencia.
+            Marca lo que sea cierto. Las habilidades se agregan en nivel básico y la experiencia va a tu Trayectoria, donde puedes editarla. Los estudios no se leen.
           </p>
           <ul className="m-0 mt-3 grid max-h-56 list-none gap-1.5 overflow-y-auto p-0">
             {items.map((item) => (

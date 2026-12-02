@@ -36,7 +36,7 @@ from app.modules.vacancies_ats.schemas import (
     ProgramarEntrevistaRequest,
     EntrevistaResponse,
 )
-from app.modules.vacancies_ats.models import Vacante
+from app.models.vacancies_ats import Vacante
 from app.modules.vacancies_ats.services import VacancyATSService
 from app.modules.vacancies_ats.candidate_profile import candidate_cv_url_async, candidate_profile_async
 
