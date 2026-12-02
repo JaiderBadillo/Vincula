@@ -354,6 +354,10 @@ class IAMService:
         existing = (await session.execute(stmt)).scalar_one_or_none()
         if existing:
             raise ValueError(f"El correo {data.correo} ya se encuentra registrado.")
+        # El documento es único en la base: sin esta revisión, un documento repetido terminaba en error 500
+        documento = (data.numero_documento or "").strip()
+        if documento and (await session.execute(select(Egresado.id).where(Egresado.numero_documento == documento))).first():
+            raise ValueError(f"Ya existe una cuenta con el documento {documento}. Si es tuya, inicia sesión o recupera tu contraseña.")
 
         # 1. Crear Usuario
         nuevo_usuario = Usuario(

@@ -489,12 +489,13 @@ class AuthService {
     }
 
     if (!response.ok) {
-      let msg = 'Error al registrar egresado.';
+      // Sin motivo legible (servidor despertando, corte del proxy): se dice el código y que se reintente
+      let msg = `No pudimos completar el registro (error ${response.status}). Espera unos segundos e inténtalo de nuevo.`;
       try {
         const errJson = await response.json();
         msg = extractErrorMessage(errJson, msg);
       } catch {
-        // noop
+        // la respuesta no era JSON: se queda el mensaje con el código
       }
       const err = new Error(msg);
       err.status = response.status;
