@@ -62,10 +62,17 @@ class VacancyUpdateTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_untouched_fields_stay_and_null_salary_clears_it(self):
         vac = vacancy()
-        before = (vac.id_sede, vac.id_reclutador_responsable, vac.modalidad, vac.salario_maximo)
+        before = (vac.id_sede, vac.id_reclutador_responsable, vac.modalidad)
         await update(session_with(vac), VacanteUpdateRequest(salario_minimo=None))
-        self.assertIsNone(vac.salario_minimo)
-        self.assertEqual((vac.id_sede, vac.id_reclutador_responsable, vac.modalidad, vac.salario_maximo), before)
+        self.assertEqual((vac.salario_minimo, vac.salario_maximo), (None, None))  # «A convenir»: sin cifra
+        self.assertEqual((vac.id_sede, vac.id_reclutador_responsable, vac.modalidad), before)
+
+    async def test_salary_is_a_single_figure(self):
+        vac = vacancy()  # venía con rango 2.000.000 – 3.000.000
+        await update(session_with(vac), VacanteUpdateRequest(salario_minimo=2500000))
+        self.assertEqual((vac.salario_minimo, vac.salario_maximo), (2500000, 2500000))
+        await update(session_with(vac), VacanteUpdateRequest(salario_maximo=2700000))  # cliente que solo manda el máximo
+        self.assertEqual((vac.salario_minimo, vac.salario_maximo), (2700000, 2700000))
 
     async def test_rejects_foreign_site_and_empty_owner(self):
         for payload in (VacanteUpdateRequest(id_sede=str(uuid.uuid4())),

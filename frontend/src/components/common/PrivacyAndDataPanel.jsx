@@ -165,7 +165,7 @@ export default function PrivacyAndDataPanel({ role }) {
     setSuccess('');
 
     if (confirmWord.trim().toUpperCase() !== 'ELIMINAR') {
-      setError('Debes escribir exactamente la palabra ELIMINAR para confirmar la supresión de tu cuenta.');
+      setError('Debes escribir exactamente la palabra ELIMINAR para confirmar la eliminación de tu cuenta.');
       return;
     }
     if (!currentPassword) {
@@ -331,7 +331,7 @@ export default function PrivacyAndDataPanel({ role }) {
           <div className="space-y-1">
             <h4 className="m-0 text-sm font-bold text-rose-900 flex items-center gap-1.5">
               <i className="bx bx-trash text-base text-rose-700" />
-              <span>Solicitar supresión de datos y eliminar cuenta</span>
+              <span>Eliminar cuenta</span>
             </h4>
             <p className="m-0 text-xs leading-relaxed text-rose-800">
               Perderás el acceso y se eliminarán tus datos personales, tu perfil, tus postulaciones y tus
@@ -348,9 +348,10 @@ export default function PrivacyAndDataPanel({ role }) {
                 setError('');
                 setSuccess('');
               }}
-              className="shrink-0 rounded-xl border border-rose-300 bg-white px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer"
+              className="shrink-0 rounded-xl border border-rose-300 bg-[#fff] px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer"
             >
-              Solicitar supresión / Eliminar cuenta
+              {/* bg-[#fff] y no bg-white: el .bg-white de Bootstrap lleva !important y anulaba el hover */}
+              Eliminar cuenta
             </button>
           )}
         </div>
@@ -368,7 +369,7 @@ export default function PrivacyAndDataPanel({ role }) {
             className="mt-3 space-y-3 rounded-xl border border-rose-200 bg-white p-4"
           >
             <p className="m-0 text-xs font-bold text-rose-900">
-              Confirmación de supresión definitiva de cuenta
+              Confirma que quieres eliminar tu cuenta
             </p>
 
             <label className="grid gap-1 text-xs font-semibold text-ink">

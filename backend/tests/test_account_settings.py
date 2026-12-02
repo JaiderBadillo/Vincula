@@ -155,5 +155,20 @@ class AccountSettingsTests(unittest.IsolatedAsyncioTestCase):
         session.delete.assert_not_awaited()
 
 
+
+class GoogleClientIdTests(unittest.IsolatedAsyncioTestCase):
+    async def test_login_refuses_when_client_id_is_empty(self):
+        # Sin ID de cliente, Google aceptaría tokens emitidos para cualquier otra aplicación
+        from app.core.config import settings
+        with patch.object(settings, "GOOGLE_CLIENT_ID", ""):
+            with self.assertRaises(ValueError) as error:
+                await IAMService.authenticate_google(None, credential="token-de-otra-app")
+        self.assertIn("Google no está configurado", str(error.exception))
+
+    def test_default_client_id_matches_the_web(self):
+        from app.core.config import Settings
+        self.assertTrue(Settings.model_fields["GOOGLE_CLIENT_ID"].default.endswith(".apps.googleusercontent.com"))
+
+
 if __name__ == "__main__":
     unittest.main()

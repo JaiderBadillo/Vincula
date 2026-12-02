@@ -287,6 +287,7 @@ export default function GridVacancyDetailModal({
                     </ul>
                   </div>
 
+                  {job.requirements.desirable.length > 0 && (
                   <div className="rounded-2xl border border-line bg-page/50 p-5 sm:p-6 space-y-3">
                     <h4 className="m-0 font-display text-xs font-bold uppercase tracking-wider text-secondary flex items-center gap-1.5">
                       <i className="bx bx-star text-base text-amber-500" />
@@ -301,6 +302,7 @@ export default function GridVacancyDetailModal({
                       ))}
                     </ul>
                   </div>
+                  )}
                 </div>
 
                 {/* Stack Tecnológico */}

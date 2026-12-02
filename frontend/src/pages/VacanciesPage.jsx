@@ -1077,6 +1077,7 @@ export default function VacanciesPage() {
                                 </ul>
                               </div>
 
+                              {selectedJob.requirements.desirable.length > 0 && (
                               <div className="pt-3 border-t border-line-soft">
                                 <span className="text-[0.68rem] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md inline-block mb-2">
                                   Deseables (Suman puntos a tu postulación)
@@ -1090,6 +1091,7 @@ export default function VacanciesPage() {
                                   ))}
                                 </ul>
                               </div>
+                              )}
                             </div>
                           </div>
                         </div>
