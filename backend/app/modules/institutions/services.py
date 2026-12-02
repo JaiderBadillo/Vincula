@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.config import settings
+from app.core.graduate_photo import photo_url
 from app.core.dependencies import restore_sessions, revoke_sessions
 from app.core.security import get_password_hash
 from app.integrations.supabase_storage import SupabaseStorageService
@@ -1215,6 +1216,7 @@ class InstitutionService:
                     id_institucion=str(acad.id_institucion),
                     id_programa=str(acad.id_programa),
                     nombre_completo=egr.nombre_completo,
+                    foto=photo_url(egr),
                     correo_personal=egr.correo_personal,
                     telefono=egr.telefono,
                     tipo_documento=egr.tipo_documento,

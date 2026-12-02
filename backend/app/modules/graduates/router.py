@@ -4,7 +4,7 @@ Endpoints oficiales bajo prefijo /api/v1/egresados
 """
 
 import logging
-from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status, UploadFile, File
 from typing import Dict, Any, List
 import json
 import re
@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.integrations.supabase_storage import storage_object
 from app.core.database import get_db
 from app.core.config import settings
+from app.core.graduate_photo import decode_photo, token_allows
 from app.integrations.supabase_storage import SupabaseStorageService
 from app.models.graduates import Egresado, AcademicoEgresado, ArchivoHojaVida
 from app.core.dependencies import get_current_user, require_role
@@ -123,6 +124,18 @@ def _experience_error(items: Any, stored: Any) -> str:
         if end < start:
             return f"La experiencia en «{item.get('role') or item.get('company') or 'tu cargo'}» termina antes de empezar."
     return ""
+
+
+@router.get("/foto/{egresado_id}", include_in_schema=False)
+async def graduate_photo(egresado_id: uuid.UUID, t: str = Query(..., max_length=600), db: AsyncSession = Depends(get_db)):
+    """Foto subida por el egresado; el enlace firmado solo lo recibe quien ya puede verlo."""
+    if not token_allows(t, egresado_id):
+        raise HTTPException(status_code=404, detail="Foto no disponible.")
+    extra = (await db.execute(select(Egresado.perfil_adicional).where(Egresado.id == egresado_id))).scalar_one_or_none()
+    image = decode_photo((extra or {}).get("photo") if isinstance(extra, dict) else None)
+    if not image:
+        raise HTTPException(status_code=404, detail="Foto no disponible.")
+    return Response(image[0], media_type=image[1], headers={"Cache-Control": "private, max-age=86400"})
 
 
 HIGHER_EDUCATION = {"Especialización", "Maestría", "Doctorado", "Posgrado / Maestría"}
