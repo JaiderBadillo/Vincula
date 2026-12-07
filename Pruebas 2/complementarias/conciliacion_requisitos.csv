@@ -1,0 +1,41 @@
+﻿requisito,campo,texto_usado_en_Pruebas_2,texto_actual_del_informe,casos_vinculados_en_R2
+RF-001,criterio,"Envío de token de activación por correo; cuenta en estado ""Pendiente de Activación"".","Envío por correo de un enlace de activación; cuenta en estado ""Pendiente de Activación"".",CP-AUT-009 APROBADO
+RF-002,historias de usuario,"HU-02, HU-42","HU-02, HU-34",CP-AUT-011 APROBADO
+RF-005,criterio,Recibir archivos en formato PDF de forma correcta,"Recibir, validar y extraer archivos en formato PDF de forma correcta.",CP-RAG-006 APROBADO | CP-ARCH-003 APROBADO | CP-PERF-012 APROBADO
+RF-006,descripcion,Permitir la solicitud de registro de empresas validado por el rol superadministrador de vincula,Permitir la solicitud de registro de empresas para su verificación por el rol superadministrador de Víncula.,CP-DOC-002 BLOQUEADO
+RF-006,criterio,"Validación de formato de NIT y estado en ""Pendiente de Aprobación"" para revisión institucional.","Validación de formato de NIT y estado en ""Pendiente de Aprobación"" para revisión del superadministrador.",CP-DOC-002 BLOQUEADO
+RF-006,historias de usuario,HU-15,HU-12,CP-DOC-002 BLOQUEADO
+RF-007,descripcion,Permitir al administrador IES verificar y aprobar las solicitudes de vinculación de empresas.,"Permitir al superadministrador de Víncula verificar, solicitar subsanación y aprobar las solicitudes de vinculación de empresas e instituciones.",CP-SEG-005 APROBADO | CP-NOT-015 APROBADO | CP-DOC-002 BLOQUEADO
+RF-007,historias de usuario,"HU-24, HU-40","HU-20, HU-33",CP-SEG-005 APROBADO | CP-NOT-015 APROBADO | CP-DOC-002 BLOQUEADO
+RF-008,historias de usuario,HU-16,HU-13,CP-VAC-023 APROBADO | CP-MATCH-006 APROBADO
+RF-011,historias de usuario,"HU-08, HU-17, HU-43, HU-44, HU-51","HU-08, HU-14, HU-35, HU-36, HU-39",CP-REN-009 APROBADO | CP-REN-010 APROBADO | CP-REN-011 APROBADO / CP-RES-003 APROBADO | CP-RES-013 APROBADO | CP-MATCH-008 APROBADO
+RF-012,historias de usuario,HU-18,HU-15,CP-POST-019 APROBADO
+RF-013,criterio,Despacho asíncrono mediante webhooks o integraciones de correo.,Despacho asíncrono mediante la API HTTPS de Brevo.,CP-NOT-016 APROBADO | CP-NOT-018 APROBADO | CP-NOT-020 APROBADO
+RF-013,historias de usuario,"HU-09, HU-19, HU-50","HU-09, HU-16, HU-38",CP-NOT-016 APROBADO | CP-NOT-018 APROBADO | CP-NOT-020 APROBADO
+RF-014,historias de usuario,"HU-25, HU-34","HU-21, HU-29",CP-REN-001 APROBADO
+RF-015,historias de usuario,"HU-26, HU-37","HU-22, HU-30",CP-REP-004 APROBADO | CP-REP-010 APROBADO | CP-REP-011 BLOQUEADO
+RF-016,historias de usuario,HU-52,HU-40,CP-VAC-007 APROBADO | CP-VAC-013 APROBADO
+RF-017,historias de usuario,HU-20,HU-17,CP-VAC-026 APROBADO
+RF-018,historias de usuario,HU-14,HU-11,CP-POST-018 APROBADO
+RF-019,historias de usuario,HU-22,HU-18,CP-POST-014 APROBADO | CP-POST-015 APROBADO | CP-SEG-003 APROBADO
+RF-022,historias de usuario,HU-61,HU-49,CP-EMP-021 APROBADO | CP-EMP-022 APROBADO | CP-NOT-019 APROBADO
+RF-023,historias de usuario,HU-53,HU-41,CP-SEG-009 APROBADO | CP-SEG-010 APROBADO | CP-EXT-039 APROBADO
+RF-024,historias de usuario,HU-23,HU-19,CP-POST-020 APROBADO | CP-NOT-020 APROBADO
+RF-025,historias de usuario,HU-13,HU-10,CP-PERF-009 APROBADO | CP-PERF-010 APROBADO
+RF-026,historias de usuario,HU-16,HU-13,CP-VAC-031 APROBADO | CP-VAC-024 APROBADO
+RF-027,historias de usuario,"HU-05, HU-57","HU-05, HU-45",CP-NLP-019 APROBADO
+RF-029,descripcion,Permitir el restablecimiento de clave mediante token temporal enviado al correo.,Permitir el restablecimiento de clave mediante un código temporal enviado al correo.,CP-AUT-007 APROBADO | CP-AUT-008 APROBADO
+RF-029,criterio,Token aleatorio unidireccional de único uso con vigencia de 15 minutos.,"Código aleatorio de seis dígitos, de uso único y con vigencia de 15 minutos.",CP-AUT-007 APROBADO | CP-AUT-008 APROBADO
+RF-029,historias de usuario,HU-54,HU-42,CP-AUT-007 APROBADO | CP-AUT-008 APROBADO
+RF-031,historias de usuario,HU-55,HU-43,CP-VAC-025 APROBADO
+RF-032,historias de usuario,HU-18,HU-15,CP-POST-019 APROBADO
+RF-033,historias de usuario,"HU-04, HU-13","HU-04, HU-10",CP-PERF-009 APROBADO | CP-PERF-016 APROBADO
+RF-034,historias de usuario,"HU-27, HU-47","HU-23, HU-37",CP-ACC-019 APROBADO | CP-ACC-020 APROBADO | CP-ACC-021 APROBADO | CP-ACC-022 APROBADO | CP-ACC-023 APROBADO | CP-ACC-024 APROBADO
+RF-035,historias de usuario,"HU-38, HU-39","HU-31, HU-32",CP-PRIV-007 APROBADO | CP-PRIV-008 APROBADO | CP-PRIV-009 APROBADO
+RF-036,historias de usuario,HU-56,HU-44,CP-AUT-011 APROBADO
+RF-037,historias de usuario,"HU-28, HU-29, HU-30, HU-31, HU-44, HU-51, HU-60","HU-24, HU-25, HU-26, HU-27, HU-36, HU-39, HU-48",CP-RES-004 APROBADO | CP-RES-005 APROBADO | CP-RES-011 APROBADO | CP-RAG-015 APROBADO / CP-RES-012 APROBADO / CP-RAG-026 BLOQUEADO
+RF-038,historias de usuario,"HU-28, HU-31, HU-44, HU-51","HU-24, HU-27, HU-36, HU-39",CP-RAG-026 BLOQUEADO / CP-RES-004 APROBADO | CP-RES-011 APROBADO / CP-RAG-024 APROBADO / CP-RAG-002 APROBADO | CP-ARCH-008 APROBADO | CP-ARCH-009 APROBADO | CP-ARCH-010 APROBADO
+RF-039,historias de usuario,"HU-29, HU-30, HU-44, HU-51","HU-25, HU-26, HU-36, HU-39",CP-RAG-026 BLOQUEADO / CP-RES-007 APROBADO | CP-RAG-005 APROBADO
+RF-040,historias de usuario,HU-58,HU-46,CP-NLP-008 APROBADO | CP-SEG-010 APROBADO | CP-EMP-032 APROBADO / CP-ARCH-011 APROBADO | CP-ARCH-012 APROBADO /  / CP-ARCH-012 APROBADO
+RF-041,historias de usuario,"HU-33, HU-34, HU-37","HU-28, HU-29, HU-30",CP-NLP-001 APROBADO | CP-NLP-005 APROBADO | CP-REP-004 APROBADO / CP-NLP-001 APROBADO | CP-NLP-002 APROBADO / CP-NLP-003 APROBADO | CP-NLP-004 APROBADO | CP-REP-005 APROBADO / CP-NLP-020 BLOQUEADO
+RF-042,historias de usuario,HU-59,HU-47,CP-EMP-030 APROBADO | CP-EMP-031 APROBADO | CP-EMP-032 APROBADO /  / CP-EMP-027 APROBADO | CP-EMP-029 APROBADO | CP-EMP-032 APROBADO
