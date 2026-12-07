@@ -1,0 +1,33 @@
+C:\Users\Jaider\AppData\Roaming\Python\Python313\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+U:\Bolsa_de_empleo\backend\tests\test_recruiter_data_provenance.py:92: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+  await VacancyATSService.create_vacancy(session, str(company_id), 'aprobado', payload)
+U:\Bolsa_de_empleo\backend\app\modules\notifications\services.py:48: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+Coroutine created at (most recent call last)
+  File "C:\Program Files\Python313\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+  File "C:\Program Files\Python313\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+  File "C:\Program Files\Python313\Lib\asyncio\base_events.py", line 2042, in _run_once
+    handle._run()
+  File "C:\Program Files\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+  File "U:\Bolsa_de_empleo\backend\tests\test_transactional_notifications.py", line 64, in test_notify_application_created_sends_to_graduate_and_recruiter
+    await VacancyATSService._notify_application_created(session, empresa, vacante, egresado)
+  File "U:\Bolsa_de_empleo\backend\app\modules\vacancies_ats\services.py", line 610, in _notify_application_created
+    session, await avisos.de_empresa(session, vacante.id_empresa, vacante.id_reclutador_responsable), "nueva_postulacion",
+  File "U:\Bolsa_de_empleo\backend\app\modules\notifications\services.py", line 61, in de_empresa
+    return await _ids(session, """
+  File "U:\Bolsa_de_empleo\backend\app\modules\notifications\services.py", line 48, in _ids
+    async with session.begin_nested():  # un error de lectura no debe dejar abortada la transacci├│n del negocio
+  File "C:\Program Files\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "C:\Program Files\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  async with session.begin_nested():  # un error de lectura no debe dejar abortada la transacci├│n del negocio
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+U:\Bolsa_de_empleo\backend\app\modules\vacancies_ats\services.py:771: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+  vacante.id_sede = await cls._owned_id(session, SedeEmpresa, payload.id_sede, val_comp,
+U:\Bolsa_de_empleo\backend\app\modules\vacancies_ats\services.py:774: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+  vacante.id_reclutador_responsable = await cls._owned_id(
+backend {'APROBADO': 248}

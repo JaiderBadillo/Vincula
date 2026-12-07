@@ -1,0 +1,118 @@
+{
+  "dominios": [
+    "ai_engine",
+    "companies",
+    "convenios",
+    "graduates",
+    "iam",
+    "institutions",
+    "moderation",
+    "notifications",
+    "superadmin",
+    "vacancies_ats"
+  ],
+  "dependencias_explicitas": {
+    "ai_engine": [
+      "companies",
+      "convenios",
+      "graduates",
+      "iam",
+      "institutions",
+      "vacancies_ats"
+    ],
+    "companies": [
+      "iam",
+      "superadmin"
+    ],
+    "convenios": [
+      "notifications"
+    ],
+    "graduates": [
+      "companies",
+      "iam",
+      "institutions",
+      "vacancies_ats"
+    ],
+    "iam": [
+      "ai_engine",
+      "companies",
+      "graduates",
+      "institutions",
+      "notifications",
+      "superadmin",
+      "vacancies_ats"
+    ],
+    "institutions": [
+      "ai_engine",
+      "companies",
+      "graduates",
+      "iam",
+      "notifications",
+      "superadmin"
+    ],
+    "moderation": [
+      "notifications"
+    ],
+    "superadmin": [
+      "companies",
+      "iam",
+      "institutions",
+      "notifications"
+    ],
+    "vacancies_ats": [
+      "ai_engine",
+      "companies",
+      "convenios",
+      "graduates",
+      "institutions",
+      "notifications"
+    ]
+  },
+  "pares_bidireccionales": [
+    [
+      "ai_engine",
+      "iam"
+    ],
+    [
+      "ai_engine",
+      "institutions"
+    ],
+    [
+      "ai_engine",
+      "vacancies_ats"
+    ],
+    [
+      "companies",
+      "iam"
+    ],
+    [
+      "companies",
+      "superadmin"
+    ],
+    [
+      "graduates",
+      "iam"
+    ],
+    [
+      "graduates",
+      "institutions"
+    ],
+    [
+      "graduates",
+      "vacancies_ats"
+    ],
+    [
+      "iam",
+      "institutions"
+    ],
+    [
+      "iam",
+      "superadmin"
+    ],
+    [
+      "institutions",
+      "superadmin"
+    ]
+  ],
+  "alcance": "Importaciones absolutas entre dominios, incluso dentro de funciones. Un enlace bidireccional entre dominios no implica fallo de importación al iniciar la aplicación."
+}

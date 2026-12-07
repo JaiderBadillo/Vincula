@@ -1,0 +1,2 @@
+﻿id,caso,hallazgo,impacto,reproducir,estado,evidencia
+D-02,CP-DOC-001,11 pares de dominios con dependencias mutuas,Se incumple la independencia acíclica entre dominios exigida en RNF-001,Seguir ambas importaciones de cada par en el inventario,Abierto; revisar límites y excepciones,trazas/arquitectura.json

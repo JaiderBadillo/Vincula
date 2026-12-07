@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: la entrevista es pasada desde el día siguiente, no el mismo día
+ok 1 - la entrevista es pasada desde el día siguiente, no el mismo día
+  ---
+  duration_ms: 0.6236
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69.0363

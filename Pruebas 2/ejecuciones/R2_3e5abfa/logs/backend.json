@@ -1,0 +1,1742 @@
+{
+  "comando": "python scripts/suites.py backend",
+  "salida": 0,
+  "casos": [
+    {
+      "nombre": "test_account_settings.AccountSettingsTests.test_account_settings_come_from_authenticated_user",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 76.69
+    },
+    {
+      "nombre": "test_account_settings.AccountSettingsTests.test_delete_my_account_requires_confirmation_and_never_deletes_the_user_row",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 6.24
+    },
+    {
+      "nombre": "test_account_settings.AccountSettingsTests.test_get_my_personal_data_returns_categories_and_purposes",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 31.86
+    },
+    {
+      "nombre": "test_account_settings.AccountSettingsTests.test_google_login_links_google_sub_for_graduate",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 28.53
+    },
+    {
+      "nombre": "test_account_settings.AccountSettingsTests.test_password_change_requires_current_password_for_company_admin",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 22.05
+    },
+    {
+      "nombre": "test_additional_graduate_profile.AdditionalProfileTests.test_persists_extra_only_for_authenticated_owner",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 41.9
+    },
+    {
+      "nombre": "test_additional_graduate_profile.AdditionalProfileTests.test_rejects_unknown_fields_and_oversized_images",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 6.37
+    },
+    {
+      "nombre": "test_additional_graduate_profile.ExperienceDatesTests.test_an_old_invalid_item_already_stored_does_not_block_other_changes",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 20.06
+    },
+    {
+      "nombre": "test_additional_graduate_profile.ExperienceDatesTests.test_end_before_start_is_rejected_and_nothing_changes",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 26.81
+    },
+    {
+      "nombre": "test_additional_graduate_profile.ExperienceDatesTests.test_missing_or_malformed_dates_are_rejected",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 30.13
+    },
+    {
+      "nombre": "test_additional_graduate_profile.ExperienceDatesTests.test_valid_current_and_same_month_are_saved",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 28.63
+    },
+    {
+      "nombre": "test_advisor_access.AdvisorAccessTests.test_institution_admin_account_cannot_be_suspended_or_unlinked",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 87.67
+    },
+    {
+      "nombre": "test_advisor_access.AdvisorAccessTests.test_unlink_cuts_open_sessions_and_reactivation_restores_them",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 19.22
+    },
+    {
+      "nombre": "test_candidate_profile.BuildProfileTests.test_enlaces_solo_http_y_sin_datos_no_inventa",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.16
+    },
+    {
+      "nombre": "test_candidate_profile.BuildProfileTests.test_experiencia_del_perfil_adicional",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.04
+    },
+    {
+      "nombre": "test_candidate_profile.BuildProfileTests.test_marca_que_pide_la_vacante_y_que_tiene_el_candidato",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.04
+    },
+    {
+      "nombre": "test_candidate_profile.BuildProfileTests.test_oferta_confidencial_no_se_revela",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.03
+    },
+    {
+      "nombre": "test_candidate_profile.BuildProfileTests.test_respeta_que_el_egresado_no_comparta_su_aspiracion",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.03
+    },
+    {
+      "nombre": "test_candidate_profile.BuildProfileTests.test_salario_compatible_o_que_supera_la_oferta",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.05
+    },
+    {
+      "nombre": "test_candidate_profile.BuildProfileTests.test_une_habilidades_de_tablas_y_perfil_adicional_sin_duplicar",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.06
+    },
+    {
+      "nombre": "test_candidate_profile.ScopeTests.test_hoja_de_vida_con_ids_invalidos_da_404",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 27.32
+    },
+    {
+      "nombre": "test_candidate_profile.ScopeTests.test_ids_invalidos_dan_404_sin_consultar",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 28.71
+    },
+    {
+      "nombre": "test_company_activity.CompanyActivityTest.test_cuenta_fases_contrataciones_y_origen",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.25
+    },
+    {
+      "nombre": "test_company_activity.CompanyActivityTest.test_sin_registros_no_se_inventa_nada",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.05
+    },
+    {
+      "nombre": "test_company_media.CompanyMediaTest.test_data_uri_becomes_versioned_link",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 1.87
+    },
+    {
+      "nombre": "test_company_media.CompanyMediaTest.test_decode_image",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.04
+    },
+    {
+      "nombre": "test_company_media.CompanyMediaTest.test_https_and_empty_values_are_kept",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.02
+    },
+    {
+      "nombre": "test_company_profile.CompanyProfileTests.test_company_is_resolved_from_token",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 31.33
+    },
+    {
+      "nombre": "test_company_profile.CompanyProfileTests.test_invalid_image_rejected",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.35
+    },
+    {
+      "nombre": "test_company_profile.CompanyProfileTests.test_reads_real_company_and_saves_editable_fields",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 17.55
+    },
+    {
+      "nombre": "test_company_profile.CompanyProfileTests.test_verified_legal_identity_cannot_change",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 14.23
+    },
+    {
+      "nombre": "test_company_recruiters.RecruiterTests.test_admin_login_displays_company_recruiter_displays_person",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 33.26
+    },
+    {
+      "nombre": "test_company_recruiters.RecruiterTests.test_company_list_filters_admin_and_default_password_rejected",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 7.29
+    },
+    {
+      "nombre": "test_company_recruiters.RecruiterTests.test_legacy_shared_password_cannot_log_in",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.21
+    },
+    {
+      "nombre": "test_contact_privacy.ContactPrivacyTests.test_only_the_none_option_hides_contact",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.05
+    },
+    {
+      "nombre": "test_convenios.BuscarContrapartesTests.test_empresa_ve_instituciones_con_programas_y_filtra_por_programa",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 3.91
+    },
+    {
+      "nombre": "test_convenios.BuscarContrapartesTests.test_filtros_reales_segun_el_lado",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.19
+    },
+    {
+      "nombre": "test_convenios.BuscarContrapartesTests.test_ies_ve_empresas_con_vacantes_y_su_relacion",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.23
+    },
+    {
+      "nombre": "test_convenios.CondicionesTests.test_condiciones_son_opcionales",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 20.29
+    },
+    {
+      "nombre": "test_convenios.CondicionesTests.test_guarda_las_condiciones_sin_repetir_compromisos",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.55
+    },
+    {
+      "nombre": "test_convenios.CondicionesTests.test_valores_fuera_de_la_lista_se_rechazan",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.04
+    },
+    {
+      "nombre": "test_convenios.ProponerTests.test_ambas_partes_deben_estar_aprobadas",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 14.1
+    },
+    {
+      "nombre": "test_convenios.ProponerTests.test_nombre_obligatorio_y_varios_convenios_con_nombres_distintos",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.77
+    },
+    {
+      "nombre": "test_convenios.ProponerTests.test_propone_y_avisa_a_la_otra_parte",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.46
+    },
+    {
+      "nombre": "test_convenios.ProponerTests.test_tipo_invalido",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 3.76
+    },
+    {
+      "nombre": "test_convenios.ResponderTests.test_aceptar_crea_el_convenio_y_avisa_a_quien_propuso",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 5.31
+    },
+    {
+      "nombre": "test_convenios.ResponderTests.test_propuesta_ajena_o_inexistente_es_404",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 3.9
+    },
+    {
+      "nombre": "test_convenios.ResponderTests.test_quien_propuso_no_puede_aceptar_su_propia_propuesta",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.48
+    },
+    {
+      "nombre": "test_convenios.ResponderTests.test_quien_recibe_no_puede_retirar",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 21.01
+    },
+    {
+      "nombre": "test_convenios.ResponderTests.test_rechazar_exige_motivo",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 29.47
+    },
+    {
+      "nombre": "test_convenios.ResponderTests.test_retirar_la_propia_propuesta_no_crea_convenio_ni_avisa",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 5.37
+    },
+    {
+      "nombre": "test_convenios.ResponderTests.test_ya_resuelta_es_409",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.65
+    },
+    {
+      "nombre": "test_convenios.SideTests.test_lado_segun_el_rol",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.07
+    },
+    {
+      "nombre": "test_convenios.SideTests.test_responde_quien_no_propuso",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.03
+    },
+    {
+      "nombre": "test_convenios.SideTests.test_sin_entidad_o_con_otro_rol_se_rechaza",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.04
+    },
+    {
+      "nombre": "test_convenios.VacanteExclusivaTests.test_convenio_de_otra_empresa_o_vencido_no_sirve",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.11
+    },
+    {
+      "nombre": "test_convenios.VacanteExclusivaTests.test_convenio_vigente_de_la_empresa_se_acepta",
+      "fecha": "2026-12-01T19:02:52-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 22.69
+    },
+    {
+      "nombre": "test_convenios.VacanteExclusivaTests.test_egresado_ve_ademas_las_de_su_ies_con_convenio_vigente",
+      "fecha": "2026-12-01T19:02:53-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 3.32
+    },
+    {
+      "nombre": "test_convenios.VacanteExclusivaTests.test_visitante_solo_ve_las_abiertas_a_todos",
+      "fecha": "2026-12-01T19:02:53-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 2.79
+    },
+    {
+      "nombre": "test_copilot_resilience.AffinityScaleTests.test_el_coseno_se_reescala_con_los_limites_calibrados",
+      "fecha": "2026-12-01T19:02:53-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.07
+    },
+    {
+      "nombre": "test_copilot_resilience.BreakerTests.test_fallos_espaciados_no_abren",
+      "fecha": "2026-12-01T19:02:53-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.04
+    },
+    {
+      "nombre": "test_copilot_resilience.BreakerTests.test_tres_fallos_en_30_s_abren_y_una_prueba_recupera",
+      "fecha": "2026-12-01T19:02:53-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.03
+    },
+    {
+      "nombre": "test_copilot_resilience.CitationTests.test_distingue_recuperado_de_citado_y_anula_citas_inventadas",
+      "fecha": "2026-12-01T19:02:53-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.01
+    },
+    {
+      "nombre": "test_copilot_resilience.CitationTests.test_identificadores_estables_con_procedencia_version_y_permiso",
+      "fecha": "2026-12-01T19:02:53-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 2.27
+    },
+    {
+      "nombre": "test_copilot_resilience.EndpointTests.test_429_error_de_servicio_y_vacia",
+      "fecha": "2026-12-01T19:02:53-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 184.5
+    },
+    {
+      "nombre": "test_copilot_resilience.EndpointTests.test_conserva_el_contexto_por_turnos",
+      "fecha": "2026-12-01T19:02:53-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 17.33
+    },
+    {
+      "nombre": "test_copilot_resilience.EndpointTests.test_el_presupuesto_nunca_supera_45_segundos",
+      "fecha": "2026-12-01T19:02:53-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 3.45
+    },
+    {
+      "nombre": "test_copilot_resilience.EndpointTests.test_proveedor_lento_respeta_el_presupuesto_total_y_cancela",
+      "fecha": "2026-12-01T19:02:53-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 426.58
+    },
+    {
+      "nombre": "test_copilot_resilience.EndpointTests.test_reintentos_dentro_del_mismo_presupuesto",
+      "fecha": "2026-12-01T19:02:53-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 450.94
+    },
+    {
+      "nombre": "test_copilot_resilience.EndpointTests.test_respuesta_con_fuentes_recuperadas_y_citadas",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 36.8
+    },
+    {
+      "nombre": "test_copilot_resilience.EndpointTests.test_respuesta_sin_citas_se_marca_sin_evidencia",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 33.4
+    },
+    {
+      "nombre": "test_copilot_resilience.EndpointTests.test_tres_fallos_degradan_sin_llamar_al_proveedor_y_luego_recupera",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 115.59
+    },
+    {
+      "nombre": "test_curriculum_traceability.PertinenceAlgorithmTests.test_herramienta_declarada_convierte_afin_en_directa",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 62.35
+    },
+    {
+      "nombre": "test_curriculum_traceability.PertinenceAlgorithmTests.test_indice_pondera_obligatoria_y_cobertura",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 1.53
+    },
+    {
+      "nombre": "test_curriculum_traceability.PertinenceAlgorithmTests.test_sin_malla_no_hay_indice_aunque_haya_vacantes",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.1
+    },
+    {
+      "nombre": "test_curriculum_traceability.PertinenceAlgorithmTests.test_sin_vacantes_no_inventa_demanda_ni_indice",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 1.35
+    },
+    {
+      "nombre": "test_curriculum_traceability.PertinenceAlgorithmTests.test_solo_cuentan_vacantes_dirigidas_al_programa",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 1.45
+    },
+    {
+      "nombre": "test_curriculum_traceability.PertinenceAlgorithmTests.test_taxonomia_por_palabra_completa",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 3.19
+    },
+    {
+      "nombre": "test_curriculum_traceability.PertinenceAlgorithmTests.test_vacante_sin_competencias_usa_terminos_de_su_texto",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 2.39
+    },
+    {
+      "nombre": "test_curriculum_traceability.ProgramAccessTests.test_programa_de_otra_ies_responde_404",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 7.06
+    },
+    {
+      "nombre": "test_curriculum_traceability.PropaedeuticCycleTests.test_capa_semantica_cubre_redacciones_fuera_de_la_taxonomia",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.23
+    },
+    {
+      "nombre": "test_curriculum_traceability.PropaedeuticCycleTests.test_capa_semantica_no_aplica_a_competencias_blandas",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 2.08
+    },
+    {
+      "nombre": "test_curriculum_traceability.PropaedeuticCycleTests.test_la_malla_del_ciclo_previo_cuenta_y_se_identifica",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 1.47
+    },
+    {
+      "nombre": "test_curriculum_traceability.PropaedeuticCycleTests.test_los_semestres_propios_continuan_tras_el_ciclo_previo",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.04
+    },
+    {
+      "nombre": "test_curriculum_traceability.PropaedeuticCycleTests.test_sin_malla_propia_no_esta_registrada_aunque_el_previo_tenga",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.7
+    },
+    {
+      "nombre": "test_curriculum_traceability.SoftwareSubjectsTests.test_materias_de_software_y_datos_tienen_area",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 1.37
+    },
+    {
+      "nombre": "test_cv_analysis.AnalisisHojaDeVida.test_habilidades_idiomas_y_enlaces_con_evidencia",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.57
+    },
+    {
+      "nombre": "test_cv_analysis.AnalisisHojaDeVida.test_texto_sin_datos_reconocibles",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.76
+    },
+    {
+      "nombre": "test_cv_sections.RangosDeFechas.test_formatos",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 14.26
+    },
+    {
+      "nombre": "test_cv_sections.RangosDeFechas.test_lo_que_no_es_rango",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.08
+    },
+    {
+      "nombre": "test_cv_sections.Secciones.test_experiencia",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.55
+    },
+    {
+      "nombre": "test_cv_sections.Secciones.test_habilidades_listadas_y_referencias_fuera",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.45
+    },
+    {
+      "nombre": "test_cv_sections.Secciones.test_sin_secciones_no_adivina",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.04
+    },
+    {
+      "nombre": "test_document_corrections.DocumentCorrectionTests.test_company_only_offers_documents_marked_for_correction",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 8.37
+    },
+    {
+      "nombre": "test_document_corrections.DocumentCorrectionTests.test_rejected_graduate_sees_reason_and_can_upload_without_existing_diploma",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 5.21
+    },
+    {
+      "nombre": "test_document_provenance.DocumentProvenanceTests.test_existing_company_url_without_user_upload_is_not_signed",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.94
+    },
+    {
+      "nombre": "test_document_provenance.DocumentProvenanceTests.test_existing_storage_url_without_graduate_upload_is_not_viewable",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.45
+    },
+    {
+      "nombre": "test_document_provenance.DocumentProvenanceTests.test_graduate_profile_exposes_real_verification_and_academic_metadata",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 7.89
+    },
+    {
+      "nombre": "test_document_provenance.DocumentProvenanceTests.test_graduate_profile_uses_record_and_does_not_claim_verification",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 6.32
+    },
+    {
+      "nombre": "test_document_storage.DocumentStorageTests.test_invalid_pdf_cannot_be_stored_as_a_document",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.13
+    },
+    {
+      "nombre": "test_document_storage.DocumentStorageTests.test_missing_storage_never_returns_a_mock_document",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 4.64
+    },
+    {
+      "nombre": "test_embedding_text.ProfileTextTest.test_incluye_experiencia_y_omite_datos_personales",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.05
+    },
+    {
+      "nombre": "test_embedding_text.ProfileTextTest.test_sin_experiencia_no_falla",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.03
+    },
+    {
+      "nombre": "test_graduate_chat.GraduateChatTests.test_authentication_required_for_both_routes",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.12
+    },
+    {
+      "nombre": "test_graduate_chat.GraduateChatTests.test_invalid_documents",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 67.97
+    },
+    {
+      "nombre": "test_graduate_chat.GraduateChatTests.test_missing_key_is_explicit",
+      "fecha": "2026-12-01T19:02:54-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 2041.44
+    },
+    {
+      "nombre": "test_graduate_chat.GraduateChatTests.test_other_roles_cannot_chat_or_read_documents",
+      "fecha": "2026-12-01T19:02:56-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 92.38
+    },
+    {
+      "nombre": "test_graduate_chat.GraduateChatTests.test_payload_limits_and_history_roles",
+      "fecha": "2026-12-01T19:02:56-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 57.11
+    },
+    {
+      "nombre": "test_graduate_chat.GraduateChatTests.test_real_text_extraction",
+      "fecha": "2026-12-01T19:02:56-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 27.61
+    },
+    {
+      "nombre": "test_graduate_chat.GraduateProfileRetrievalTests.test_retrieve_graduate_profile_includes_career_and_skills_without_pii",
+      "fecha": "2026-12-01T19:02:56-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.43
+    },
+    {
+      "nombre": "test_graduate_chat.ProfileCvChatTests.test_profile_cv_endpoint_reads_owned_pdf",
+      "fecha": "2026-12-01T19:02:56-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 44.56
+    },
+    {
+      "nombre": "test_graduate_chat.ProfileCvChatTests.test_profile_cv_endpoint_returns_404_when_not_found_or_not_owned",
+      "fecha": "2026-12-01T19:02:56-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 16.61
+    },
+    {
+      "nombre": "test_graduate_chat.ProviderTests.test_diagnostic_hint_never_contains_provider_or_user_text",
+      "fecha": "2026-12-01T19:02:56-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 8.71
+    },
+    {
+      "nombre": "test_graduate_chat.ProviderTests.test_empty_blocked_and_timeout_responses",
+      "fecha": "2026-12-01T19:02:56-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 31.49
+    },
+    {
+      "nombre": "test_graduate_chat.ProviderTests.test_history_document_and_private_key_transport",
+      "fecha": "2026-12-01T19:02:56-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 19.55
+    },
+    {
+      "nombre": "test_graduate_chat.ProviderTests.test_provider_failures_do_not_leak_details",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 33.29
+    },
+    {
+      "nombre": "test_graduate_chat.ProviderTests.test_rejected_api_key_reports_configuration_error_without_leaking_key",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 14.36
+    },
+    {
+      "nombre": "test_graduate_chat.ProviderTests.test_retrieval_selects_relevant_guide_and_user_cv_only",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 20.14
+    },
+    {
+      "nombre": "test_graduate_chat.ProviderTests.test_slow_primary_uses_faster_model_with_minimal_thinking",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 15.01
+    },
+    {
+      "nombre": "test_graduate_chat.VacancyRetrievalTests.test_consulta_ajena_no_arrastra_vacantes",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.62
+    },
+    {
+      "nombre": "test_graduate_chat.VacancyRetrievalTests.test_corpus_tiene_guias_sustantivas",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 2.81
+    },
+    {
+      "nombre": "test_graduate_chat.VacancyRetrievalTests.test_la_consulta_recupera_la_vacante_pertinente",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.53
+    },
+    {
+      "nombre": "test_graduate_chat.VacancyRetrievalTests.test_modo_entrevista_generico_recupera_vacantes_afines_como_contexto",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.52
+    },
+    {
+      "nombre": "test_graduate_chat.VacancyRetrievalTests.test_system_prompt_exige_contexto_de_empresa_y_carrera_en_entrevista",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.06
+    },
+    {
+      "nombre": "test_graduate_interview.InterviewToShowTest.test_confirmada_futura_cuenta_y_gana_a_una_pasada",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.07
+    },
+    {
+      "nombre": "test_graduate_interview.InterviewToShowTest.test_pasada_o_por_reprogramar_no_es_proxima",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.06
+    },
+    {
+      "nombre": "test_graduate_real_profile.GraduateRealProfileTests.test_invalid_cv_cannot_be_presented_as_uploaded",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 77.11
+    },
+    {
+      "nombre": "test_graduate_real_profile.GraduateRealProfileTests.test_private_cv_receives_short_lived_signed_url",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 16.22
+    },
+    {
+      "nombre": "test_graduate_real_profile.GraduateRealProfileTests.test_profile_returns_only_stored_cv_and_real_person",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 14.99
+    },
+    {
+      "nombre": "test_hiring_phase.HiringPhaseTests.test_contratado_es_una_fase_propia_y_no_una_oferta",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 7.31
+    },
+    {
+      "nombre": "test_hiring_phase.HiringPhaseTests.test_descartar_sin_motivo_se_rechaza",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 10.43
+    },
+    {
+      "nombre": "test_hiring_phase.HiringPhaseTests.test_la_contratacion_se_atribuye_al_programa_afin",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.49
+    },
+    {
+      "nombre": "test_hiring_phase.HiringPhaseTests.test_sin_registro_academico_no_se_inventa_vinculacion",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 10.59
+    },
+    {
+      "nombre": "test_institution_profile.InstitutionProfileTests.test_real_institution_and_persistent_update",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.0
+    },
+    {
+      "nombre": "test_institution_profile.InstitutionProfileTests.test_verified_identity_is_immutable",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.3
+    },
+    {
+      "nombre": "test_institutions_structure.InstitutionStructureServiceTests.test_delete_facultad_refused_when_programs_exist",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.76
+    },
+    {
+      "nombre": "test_institutions_structure.InstitutionStructureServiceTests.test_delete_facultad_succeeds_without_programs",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 13.9
+    },
+    {
+      "nombre": "test_institutions_structure.InstitutionStructureServiceTests.test_delete_sede_refused_when_programs_exist",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 13.27
+    },
+    {
+      "nombre": "test_institutions_structure.InstitutionStructureServiceTests.test_program_sites_must_all_belong_to_the_institution",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.44
+    },
+    {
+      "nombre": "test_institutions_structure.InstitutionStructureServiceTests.test_update_facultad_updates_fields",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 13.42
+    },
+    {
+      "nombre": "test_institutions_structure.InstitutionStructureServiceTests.test_update_programa_rejects_foreign_faculty",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.89
+    },
+    {
+      "nombre": "test_institutions_structure.InstitutionStructureServiceTests.test_update_sede_unsets_previous_main",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 14.72
+    },
+    {
+      "nombre": "test_interview_response.EmailTests.test_aviso_al_reclutador",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.43
+    },
+    {
+      "nombre": "test_interview_response.EmailTests.test_el_correo_trae_el_boton_de_confirmar_y_el_enlace_en_texto",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 1.21
+    },
+    {
+      "nombre": "test_interview_response.EmailTests.test_solo_se_acepta_el_enlace_de_confirmacion_de_vincula",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.22
+    },
+    {
+      "nombre": "test_interview_response.RespondTests.test_confirmar_cambia_el_estado_y_avisa_al_reclutador",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 13.25
+    },
+    {
+      "nombre": "test_interview_response.RespondTests.test_no_se_responde_una_entrevista_cancelada_ni_pasada",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 14.54
+    },
+    {
+      "nombre": "test_interview_response.RespondTests.test_pedir_otra_fecha_queda_como_reprogramada_con_motivo",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.74
+    },
+    {
+      "nombre": "test_interview_response.RespondTests.test_repetir_la_respuesta_no_avisa_dos_veces",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.48
+    },
+    {
+      "nombre": "test_interview_response.RespondTests.test_si_falla_el_correo_la_respuesta_se_guarda",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.68
+    },
+    {
+      "nombre": "test_interview_response.TokenTests.test_token_invalido_o_de_sesion_se_rechaza",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 10.83
+    },
+    {
+      "nombre": "test_interview_response.TokenTests.test_token_vencido_se_rechaza",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 10.58
+    },
+    {
+      "nombre": "test_interview_scheduling.EmailTests.test_el_lugar_escrito_por_el_reclutador_no_inyecta_html",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.29
+    },
+    {
+      "nombre": "test_interview_scheduling.EmailTests.test_presencial_incluye_el_lugar_y_no_lleva_boton",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.2
+    },
+    {
+      "nombre": "test_interview_scheduling.EmailTests.test_un_enlace_virtual_invalido_no_genera_boton",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.19
+    },
+    {
+      "nombre": "test_interview_scheduling.EmailTests.test_virtual_incluye_el_enlace_en_texto_y_en_boton",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.19
+    },
+    {
+      "nombre": "test_interview_scheduling.MeetingLinkTests.test_enlaces_unicos_y_validos",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.23
+    },
+    {
+      "nombre": "test_interview_scheduling.SchemaTests.test_la_franja_exige_el_formato_de_las_citas",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.22
+    },
+    {
+      "nombre": "test_interview_scheduling.SchemaTests.test_modalidad_se_normaliza_y_se_limita",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.13
+    },
+    {
+      "nombre": "test_interview_scheduling.SchemaTests.test_presencial_exige_lugar_y_virtual_acepta_solo_enlaces_http",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.24
+    },
+    {
+      "nombre": "test_interview_scheduling.ServiceTests.test_egresado_sin_correo_no_rompe",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 41.85
+    },
+    {
+      "nombre": "test_interview_scheduling.ServiceTests.test_la_cita_se_guarda_aunque_falle_el_correo",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 13.62
+    },
+    {
+      "nombre": "test_interview_scheduling.ServiceTests.test_no_se_cita_en_el_pasado",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.67
+    },
+    {
+      "nombre": "test_interview_scheduling.ServiceTests.test_otra_empresa_no_puede_citar",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.53
+    },
+    {
+      "nombre": "test_interview_scheduling.ServiceTests.test_presencial_guarda_el_lugar_y_no_genera_enlace",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.58
+    },
+    {
+      "nombre": "test_interview_scheduling.ServiceTests.test_un_solo_correo_y_es_el_de_la_entrevista",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.56
+    },
+    {
+      "nombre": "test_interview_scheduling.ServiceTests.test_virtual_con_enlace_propio_lo_respeta",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.52
+    },
+    {
+      "nombre": "test_interview_scheduling.ServiceTests.test_virtual_sin_enlace_genera_la_sala_y_avisa_al_egresado",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.87
+    },
+    {
+      "nombre": "test_match_area_carrera.TestAreaDeLaCarrera.test_carrera_sin_area_reconocida_no_se_castiga",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 2.72
+    },
+    {
+      "nombre": "test_match_area_carrera.TestAreaDeLaCarrera.test_industrial_ve_primero_produccion_que_software",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 2.18
+    },
+    {
+      "nombre": "test_match_area_carrera.TestAreaDeLaCarrera.test_sistemas_ve_primero_software",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 2.24
+    },
+    {
+      "nombre": "test_moderation.AccessTests.test_el_administrador_no_reporta_vacantes",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 22.67
+    },
+    {
+      "nombre": "test_moderation.AccessTests.test_sin_sesion_no_se_puede_reportar",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 24.83
+    },
+    {
+      "nombre": "test_moderation.AccessTests.test_solo_el_administrador_ve_reportes_y_actua",
+      "fecha": "2026-12-01T19:02:57-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 290.25
+    },
+    {
+      "nombre": "test_moderation.AccessTests.test_validacion_del_reporte",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 70.82
+    },
+    {
+      "nombre": "test_moderation.AdminActionTests.test_busqueda_exige_tres_caracteres",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 14.32
+    },
+    {
+      "nombre": "test_moderation.AdminActionTests.test_descartar_sin_reportes_pendientes",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 15.48
+    },
+    {
+      "nombre": "test_moderation.AdminActionTests.test_inhabilitar_vacante_resuelve_reportes_y_deja_historial",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 13.6
+    },
+    {
+      "nombre": "test_moderation.AdminActionTests.test_la_empresa_no_puede_reabrir_una_vacante_inhabilitada",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 15.69
+    },
+    {
+      "nombre": "test_moderation.AdminActionTests.test_las_cuentas_de_administracion_y_la_propia_estan_protegidas",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.75
+    },
+    {
+      "nombre": "test_moderation.AdminActionTests.test_no_se_inhabilita_dos_veces",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.63
+    },
+    {
+      "nombre": "test_moderation.AdminActionTests.test_rehabilitar_deja_la_vacante_pausada_no_abierta",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.35
+    },
+    {
+      "nombre": "test_moderation.AdminActionTests.test_suspender_corta_las_sesiones_abiertas_y_reactivar_las_devuelve",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 13.46
+    },
+    {
+      "nombre": "test_moderation.AdminActionTests.test_suspender_empresa_inhabilita_cuentas_y_vacantes",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.9
+    },
+    {
+      "nombre": "test_moderation.AdminActionTests.test_un_fallo_del_correo_no_deshace_la_inhabilitacion",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.91
+    },
+    {
+      "nombre": "test_moderation.ModelTests.test_el_modelo_de_vacante_acepta_el_estado_inhabilitada",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.11
+    },
+    {
+      "nombre": "test_moderation.ReportTests.test_limite_diario",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 21.21
+    },
+    {
+      "nombre": "test_moderation.ReportTests.test_reporte_registrado",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 20.95
+    },
+    {
+      "nombre": "test_moderation.ReportTests.test_un_borrador_o_inhabilitada_no_se_reporta",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 63.49
+    },
+    {
+      "nombre": "test_moderation.ReportTests.test_un_usuario_reporta_una_vez",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 22.15
+    },
+    {
+      "nombre": "test_notifications.ConsultaTests.test_limite_acotado",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.88
+    },
+    {
+      "nombre": "test_notifications.ConsultaTests.test_listar_marca_leidas_y_cuenta_no_leidas",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 15.73
+    },
+    {
+      "nombre": "test_notifications.EnganchesTests.test_un_reporte_de_vacante_avisa_a_los_superadmins",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 15.36
+    },
+    {
+      "nombre": "test_notifications.NotificarTests.test_commit_solo_si_se_pide",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.72
+    },
+    {
+      "nombre": "test_notifications.NotificarTests.test_crea_un_aviso_por_usuario_sin_repetir_ni_aceptar_ids_invalidos",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.41
+    },
+    {
+      "nombre": "test_notifications.NotificarTests.test_destinatarios_con_error_devuelven_lista_vacia",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 10.57
+    },
+    {
+      "nombre": "test_notifications.NotificarTests.test_recorta_tipo_y_titulo_al_tamano_de_la_columna",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 10.83
+    },
+    {
+      "nombre": "test_notifications.NotificarTests.test_sin_destinatarios_no_toca_la_base",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 10.64
+    },
+    {
+      "nombre": "test_notifications.NotificarTests.test_un_fallo_nunca_rompe_la_operacion_que_lo_origina",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 10.95
+    },
+    {
+      "nombre": "test_notifications.RouterTests.test_get_devuelve_solo_las_del_usuario_del_token",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.16
+    },
+    {
+      "nombre": "test_notifications.RouterTests.test_leer_propia_confirma",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 10.59
+    },
+    {
+      "nombre": "test_notifications.RouterTests.test_leer_todas",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 9.71
+    },
+    {
+      "nombre": "test_notifications.RouterTests.test_leer_una_ajena_o_inexistente_da_404",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 17.85
+    },
+    {
+      "nombre": "test_notifications.RouterTests.test_sin_sesion_valida_se_rechaza",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 9.36
+    },
+    {
+      "nombre": "test_password_reset.BrevoDeliveryTests.test_codigo_y_aviso_de_cambio_salen_por_brevo",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 41.05
+    },
+    {
+      "nombre": "test_password_reset.BrevoDeliveryTests.test_fallo_del_aviso_no_deshace_el_cambio",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 15.14
+    },
+    {
+      "nombre": "test_password_reset.BrevoDeliveryTests.test_plantillas_de_seguridad",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 8.19
+    },
+    {
+      "nombre": "test_password_reset.BrevoDeliveryTests.test_sin_proveedor_responde_igual_exista_o_no_el_correo",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.08
+    },
+    {
+      "nombre": "test_password_reset.RecoveryTests.test_complete_flow_and_one_time_code",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 17.84
+    },
+    {
+      "nombre": "test_password_reset.RecoveryTests.test_invalid_attempts_and_delivery_failure",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 17.64
+    },
+    {
+      "nombre": "test_pensum_ocr_layout.ColumnGridTest.test_does_not_extend_where_there_are_no_cards",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.17
+    },
+    {
+      "nombre": "test_pensum_ocr_layout.ColumnGridTest.test_fills_missing_headers_and_fixes_misread_number",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.1
+    },
+    {
+      "nombre": "test_pensum_ocr_layout.ColumnGridTest.test_head_value",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.18
+    },
+    {
+      "nombre": "test_pensum_ocr_layout.ColumnGridTest.test_irregular_headers_are_left_alone",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.07
+    },
+    {
+      "nombre": "test_pensum_ocr_layout.OcrLinesTest.test_boxes_on_the_same_height_form_one_line",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.08
+    },
+    {
+      "nombre": "test_pensum_ocr_layout.OcrLinesTest.test_list_lines_go_through_the_sequential_reader",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 2.88
+    },
+    {
+      "nombre": "test_placement_stats.PlacementTests.test_repartos_y_empresas",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.48
+    },
+    {
+      "nombre": "test_placement_stats.PlacementTests.test_salario_confidencial_o_no_mensual_no_cuenta_pero_la_contratacion_si",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.2
+    },
+    {
+      "nombre": "test_placement_stats.PlacementTests.test_sin_datos_no_inventa_nada",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.1
+    },
+    {
+      "nombre": "test_placement_stats.PlacementTests.test_tasa_y_promedios_salen_de_los_registros",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.31
+    },
+    {
+      "nombre": "test_placement_stats.PlacementTests.test_un_egresado_con_dos_contrataciones_cuenta_una_vez",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.3
+    },
+    {
+      "nombre": "test_program_outcomes.ProgramOutcomesTests.test_bajo_el_minimo_hay_conteos_pero_no_tasas",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.24
+    },
+    {
+      "nombre": "test_program_outcomes.ProgramOutcomesTests.test_con_muestra_suficiente_calcula_tasa_tiempos_y_afinidad",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.23
+    },
+    {
+      "nombre": "test_program_outcomes.ProgramOutcomesTests.test_sin_postulaciones_solo_hay_ceros_y_ninguna_tasa",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.12
+    },
+    {
+      "nombre": "test_program_outcomes.ProgramOutcomesTests.test_un_egresado_con_varias_postulaciones_cuenta_una_vez",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.16
+    },
+    {
+      "nombre": "test_public_vacancy_routes.PublicRoutesTests.test_las_rutas_publicas_responden_sin_sesion",
+      "fecha": "2026-12-01T19:02:58-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 2312.01
+    },
+    {
+      "nombre": "test_public_vacancy_routes.PublicRoutesTests.test_listado_y_detalle_reciben_la_sesion_opcional",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.26
+    },
+    {
+      "nombre": "test_recruiter_data_provenance.RecruiterDataProvenanceTests.test_missing_candidate_fields_are_not_fabricated",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.22
+    },
+    {
+      "nombre": "test_recruiter_data_provenance.RecruiterDataProvenanceTests.test_verified_graduate_diploma_metadata_is_exposed_to_recruiter",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 0.27
+    },
+    {
+      "nombre": "test_recruiter_data_provenance.RecruiterNoPhantomRecordsTests.test_application_stores_the_affinity_of_the_engine",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 18.38
+    },
+    {
+      "nombre": "test_recruiter_data_provenance.RecruiterNoPhantomRecordsTests.test_recruiter_can_get_signed_diploma_url_even_when_verified",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 32.6
+    },
+    {
+      "nombre": "test_recruiter_data_provenance.RecruiterNoPhantomRecordsTests.test_recruiter_from_other_company_cannot_get_candidate_diploma_url",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.6
+    },
+    {
+      "nombre": "test_recruiter_data_provenance.RecruiterNoPhantomRecordsTests.test_unknown_application_cannot_move_stage_or_email",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 11.54
+    },
+    {
+      "nombre": "test_recruiter_data_provenance.RecruiterNoPhantomRecordsTests.test_unknown_vacancy_cannot_create_fake_application",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.23
+    },
+    {
+      "nombre": "test_recruiter_data_provenance.RecruiterNoPhantomRecordsTests.test_vacancy_without_recruiter_does_not_create_an_imaginary_one",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.25
+    },
+    {
+      "nombre": "test_registration_consent.ConsentTest.test_la_autorizacion_no_viene_dada_y_sin_ella_no_se_toca_la_base",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 10.58
+    },
+    {
+      "nombre": "test_semantic_match.TestMatchVectorial.test_las_blandas_no_se_emparejan_por_coseno",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 1.79
+    },
+    {
+      "nombre": "test_semantic_match.TestMatchVectorial.test_requisito_con_otra_redaccion_se_cubre_por_coseno",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 2.28
+    },
+    {
+      "nombre": "test_semantic_match.TestMatchVectorial.test_sin_parecido_sigue_faltando",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 1.09
+    },
+    {
+      "nombre": "test_superadmin_metrics.SuperAdminMetricsTests.test_totals_and_monthly_activity_are_read_from_database",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 16.09
+    },
+    {
+      "nombre": "test_superadmin_rejection.RejectionTests.test_approved_company_and_institution_cannot_be_rejected",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.38
+    },
+    {
+      "nombre": "test_transactional_notifications.TransactionalNotificationTests.test_all_requested_messages_use_vincula_layout",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 8.41
+    },
+    {
+      "nombre": "test_transactional_notifications.TransactionalNotificationTests.test_notify_application_created_sends_to_graduate_and_recruiter",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 62.24
+    },
+    {
+      "nombre": "test_transactional_notifications.TransactionalNotificationTests.test_returns_false_when_brevo_is_not_configured",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 10.86
+    },
+    {
+      "nombre": "test_transactional_notifications.TransactionalNotificationTests.test_sends_with_brevo_when_api_key_is_set",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 12.41
+    },
+    {
+      "nombre": "test_vacancy_update.VacancyUpdateTests.test_rejects_foreign_site_and_empty_owner",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 14.62
+    },
+    {
+      "nombre": "test_vacancy_update.VacancyUpdateTests.test_saves_site_owner_and_skills_keeping_existing_links",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 14.46
+    },
+    {
+      "nombre": "test_vacancy_update.VacancyUpdateTests.test_untouched_fields_stay_and_null_salary_clears_it",
+      "fecha": "2026-12-01T19:03:01-05:00",
+      "estado": "APROBADO",
+      "detalle": "",
+      "ms": 13.46
+    }
+  ]
+}

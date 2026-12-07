@@ -1,0 +1,6 @@
+﻿id,severidad,hallazgo,ronda_1,ronda_2,dictamen,caso_r2,evidencia
+D-01,Media,Pénsum escaneado: 8 entradas de 24,8 entradas; 15.76 s,24 entradas; 4.67 s,Corrección verificada,CP-ARCH-012,trazas/pensum_ocr.json
+D-02,Media,10 pares de dominios con dependencias mutuas,10 pares con importaciones en ambos sentidos,11 pares con importaciones en ambos sentidos,Se reproduce,CP-DOC-001,trazas/arquitectura.json
+D-03,Crítica,Experiencia con fecha de fin anterior al inicio,HTTP 200; intervalo persistido: True,HTTP 422; intervalo persistido: False,Corrección verificada,CP-PERF-015,trazas/flujos_negocio.json
+D-04,Crítica,Salario mínimo negativo en edición de vacante,HTTP 200; salario conservado: False,HTTP 422; salario conservado: True,Corrección verificada,CP-VAC-031,trazas/flujos_negocio.json
+D-05,Media,La plantilla de descarte omite la retroalimentación del reclutador,Texto del reclutador presente en la plantilla: False,Texto del reclutador presente en la plantilla: True,Corrección verificada,CP-POST-020,trazas/buzon_local.json

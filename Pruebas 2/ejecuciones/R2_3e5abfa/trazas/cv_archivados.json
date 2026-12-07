@@ -1,0 +1,602 @@
+[
+  {
+    "ronda": 1,
+    "documento": "CV01.pdf",
+    "sha256": "04ed7ec50ae3d61ca6746cdc8fc5295ec3da0bf0dfe9b4cc70293cdc336f0437",
+    "bytes": 1841,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.310054+00:00",
+    "ms": 5.13100000000577,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV02.pdf",
+    "sha256": "ef794e1e2a20fa8e6ba27255138cf990e1f65db7e54470caf4e4fadbe1ab192e",
+    "bytes": 2772,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.315259+00:00",
+    "ms": 8.223799999996118,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV03.pdf",
+    "sha256": "61f5519e1eaf5eec7912e98d4a2fa11afa08766ee6d2e1bcd17d129eed5dd4e3",
+    "bytes": 3705,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.323520+00:00",
+    "ms": 11.594999999942956,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV04.pdf",
+    "sha256": "5fee80d1ae9ddd64893e4a1135cde8a26dda93c6484fb924e5bf2f5719dccbf1",
+    "bytes": 152240,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.335148+00:00",
+    "ms": 4.7739999999976135,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV05.pdf",
+    "sha256": "6bdefe845b1c384108934a2622fc3de123928a51cd41c1b6190dceab74d90562",
+    "bytes": 603311,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.340062+00:00",
+    "ms": 9.742399999936424,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV06.pdf",
+    "sha256": "c0ae813043964f355734492913cb055a8a0cd500d2bad066ebed27f1939b177f",
+    "bytes": 1354473,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.350194+00:00",
+    "ms": 12.458799999990333,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV07.pdf",
+    "sha256": "20e663efb2a6f94bc876c511e2cc50e338fa1e721bb7f86a6e544e71c3bf6b77",
+    "bytes": 1840255,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.363448+00:00",
+    "ms": 4.615000000057989,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV08.pdf",
+    "sha256": "1a1e89068869392f4b704ccd58444701587d863f48a11b34a2cd6c04b90ae471",
+    "bytes": 2403861,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.369103+00:00",
+    "ms": 8.469799999943461,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV09.pdf",
+    "sha256": "d0eb3a67ac1372c19ba6d7aab534415f8bc0991c39d9f019865a8e881df28011",
+    "bytes": 3042489,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.378941+00:00",
+    "ms": 12.35210000004372,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV10.pdf",
+    "sha256": "b0942891497e6b6082593cdba997b2416fcb7400fec76731525bf74852e99a5c",
+    "bytes": 3904888,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.393060+00:00",
+    "ms": 4.95499999999538,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV11.pdf",
+    "sha256": "ef794e1e2a20fa8e6ba27255138cf990e1f65db7e54470caf4e4fadbe1ab192e",
+    "bytes": 2772,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.400402+00:00",
+    "ms": 8.589300000039657,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV12.pdf",
+    "sha256": "61f5519e1eaf5eec7912e98d4a2fa11afa08766ee6d2e1bcd17d129eed5dd4e3",
+    "bytes": 3705,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.409038+00:00",
+    "ms": 13.132699999914621,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV13.pdf",
+    "sha256": "04ed7ec50ae3d61ca6746cdc8fc5295ec3da0bf0dfe9b4cc70293cdc336f0437",
+    "bytes": 1841,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.422206+00:00",
+    "ms": 4.071899999985362,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV14.pdf",
+    "sha256": "2accaf469cca5bf569af2d03e0462bab5ad8df2572aaa3555a5b35281dd23adc",
+    "bytes": 153173,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.426308+00:00",
+    "ms": 7.937199999901168,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV15.pdf",
+    "sha256": "10e3927a71cfa29ff7211b201a3c09774811680455ed18f7fdb857677900ce0d",
+    "bytes": 604243,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.434371+00:00",
+    "ms": 11.781600000063008,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV16.pdf",
+    "sha256": "736f6afb8d2c26dffdc85142d53a9466772c5fb812d0adf419653706c71747c6",
+    "bytes": 1352605,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.446571+00:00",
+    "ms": 4.643999999984771,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV17.pdf",
+    "sha256": "bbc05f8ce0129143f7647972d82e4c6c7ea2501be0cf24ae7803570b8438ec12",
+    "bytes": 1841187,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.452055+00:00",
+    "ms": 9.634499999947366,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV18.pdf",
+    "sha256": "ab9a8c93a5d5700aea14f28c7d8e626024f2f0a232307ded0724a3fe768b7e8d",
+    "bytes": 2404795,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.462827+00:00",
+    "ms": 14.984499999968648,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV19.pdf",
+    "sha256": "94a7e00c13c50dbddcdb62d80631ec408d5221ae5c5f9f1d0e5dfeaeb6408903",
+    "bytes": 3040626,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.479344+00:00",
+    "ms": 6.104100000015933,
+    "correcto": true
+  },
+  {
+    "ronda": 1,
+    "documento": "CV20.pdf",
+    "sha256": "e7de543b900d0dcedfc7e96f383c908ffe109716a40c8b529f2397eb30f64136",
+    "bytes": 3905821,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.487491+00:00",
+    "ms": 11.86330000007274,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV01.pdf",
+    "sha256": "04ed7ec50ae3d61ca6746cdc8fc5295ec3da0bf0dfe9b4cc70293cdc336f0437",
+    "bytes": 1841,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.502106+00:00",
+    "ms": 4.963999999972657,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV02.pdf",
+    "sha256": "ef794e1e2a20fa8e6ba27255138cf990e1f65db7e54470caf4e4fadbe1ab192e",
+    "bytes": 2772,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.507111+00:00",
+    "ms": 9.98570000001564,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV03.pdf",
+    "sha256": "61f5519e1eaf5eec7912e98d4a2fa11afa08766ee6d2e1bcd17d129eed5dd4e3",
+    "bytes": 3705,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.517142+00:00",
+    "ms": 15.893200000050456,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV04.pdf",
+    "sha256": "5fee80d1ae9ddd64893e4a1135cde8a26dda93c6484fb924e5bf2f5719dccbf1",
+    "bytes": 152240,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.533083+00:00",
+    "ms": 6.865800000014133,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV05.pdf",
+    "sha256": "6bdefe845b1c384108934a2622fc3de123928a51cd41c1b6190dceab74d90562",
+    "bytes": 603311,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.540077+00:00",
+    "ms": 19.887400000015987,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV06.pdf",
+    "sha256": "c0ae813043964f355734492913cb055a8a0cd500d2bad066ebed27f1939b177f",
+    "bytes": 1354473,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.560345+00:00",
+    "ms": 13.12960000007024,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV07.pdf",
+    "sha256": "20e663efb2a6f94bc876c511e2cc50e338fa1e721bb7f86a6e544e71c3bf6b77",
+    "bytes": 1840255,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.574253+00:00",
+    "ms": 4.80240000001686,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV08.pdf",
+    "sha256": "1a1e89068869392f4b704ccd58444701587d863f48a11b34a2cd6c04b90ae471",
+    "bytes": 2403861,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.580090+00:00",
+    "ms": 8.79809999992176,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV09.pdf",
+    "sha256": "d0eb3a67ac1372c19ba6d7aab534415f8bc0991c39d9f019865a8e881df28011",
+    "bytes": 3042489,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.590296+00:00",
+    "ms": 14.381200000002536,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV10.pdf",
+    "sha256": "b0942891497e6b6082593cdba997b2416fcb7400fec76731525bf74852e99a5c",
+    "bytes": 3904888,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.606615+00:00",
+    "ms": 5.904100000066137,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV11.pdf",
+    "sha256": "ef794e1e2a20fa8e6ba27255138cf990e1f65db7e54470caf4e4fadbe1ab192e",
+    "bytes": 2772,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.614840+00:00",
+    "ms": 9.19490000001133,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV12.pdf",
+    "sha256": "61f5519e1eaf5eec7912e98d4a2fa11afa08766ee6d2e1bcd17d129eed5dd4e3",
+    "bytes": 3705,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.624076+00:00",
+    "ms": 13.373300000012023,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV13.pdf",
+    "sha256": "04ed7ec50ae3d61ca6746cdc8fc5295ec3da0bf0dfe9b4cc70293cdc336f0437",
+    "bytes": 1841,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.637484+00:00",
+    "ms": 5.0270999998929256,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV14.pdf",
+    "sha256": "2accaf469cca5bf569af2d03e0462bab5ad8df2572aaa3555a5b35281dd23adc",
+    "bytes": 153173,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.642540+00:00",
+    "ms": 8.674300000052426,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV15.pdf",
+    "sha256": "10e3927a71cfa29ff7211b201a3c09774811680455ed18f7fdb857677900ce0d",
+    "bytes": 604243,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.651333+00:00",
+    "ms": 12.698699999987184,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV16.pdf",
+    "sha256": "736f6afb8d2c26dffdc85142d53a9466772c5fb812d0adf419653706c71747c6",
+    "bytes": 1352605,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.664532+00:00",
+    "ms": 5.317999999988388,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV17.pdf",
+    "sha256": "bbc05f8ce0129143f7647972d82e4c6c7ea2501be0cf24ae7803570b8438ec12",
+    "bytes": 1841187,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.670616+00:00",
+    "ms": 9.551199999918936,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV18.pdf",
+    "sha256": "ab9a8c93a5d5700aea14f28c7d8e626024f2f0a232307ded0724a3fe768b7e8d",
+    "bytes": 2404795,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.681301+00:00",
+    "ms": 12.502199999971708,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV19.pdf",
+    "sha256": "94a7e00c13c50dbddcdb62d80631ec408d5221ae5c5f9f1d0e5dfeaeb6408903",
+    "bytes": 3040626,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.695212+00:00",
+    "ms": 4.713799999990442,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "documento": "CV20.pdf",
+    "sha256": "e7de543b900d0dcedfc7e96f383c908ffe109716a40c8b529f2397eb30f64136",
+    "bytes": 3905821,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.701691+00:00",
+    "ms": 8.841500000016822,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV01.pdf",
+    "sha256": "04ed7ec50ae3d61ca6746cdc8fc5295ec3da0bf0dfe9b4cc70293cdc336f0437",
+    "bytes": 1841,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.712669+00:00",
+    "ms": 4.260299999941708,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV02.pdf",
+    "sha256": "ef794e1e2a20fa8e6ba27255138cf990e1f65db7e54470caf4e4fadbe1ab192e",
+    "bytes": 2772,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.716953+00:00",
+    "ms": 7.897000000070875,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV03.pdf",
+    "sha256": "61f5519e1eaf5eec7912e98d4a2fa11afa08766ee6d2e1bcd17d129eed5dd4e3",
+    "bytes": 3705,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.724871+00:00",
+    "ms": 11.773700000048848,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV04.pdf",
+    "sha256": "5fee80d1ae9ddd64893e4a1135cde8a26dda93c6484fb924e5bf2f5719dccbf1",
+    "bytes": 152240,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.736668+00:00",
+    "ms": 4.2962999999645035,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV05.pdf",
+    "sha256": "6bdefe845b1c384108934a2622fc3de123928a51cd41c1b6190dceab74d90562",
+    "bytes": 603311,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.741064+00:00",
+    "ms": 8.13940000000457,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV06.pdf",
+    "sha256": "c0ae813043964f355734492913cb055a8a0cd500d2bad066ebed27f1939b177f",
+    "bytes": 1354473,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.749582+00:00",
+    "ms": 13.349800000014511,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV07.pdf",
+    "sha256": "20e663efb2a6f94bc876c511e2cc50e338fa1e721bb7f86a6e544e71c3bf6b77",
+    "bytes": 1840255,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.763806+00:00",
+    "ms": 5.083899999931418,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV08.pdf",
+    "sha256": "1a1e89068869392f4b704ccd58444701587d863f48a11b34a2cd6c04b90ae471",
+    "bytes": 2403861,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.769978+00:00",
+    "ms": 9.216299999934563,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV09.pdf",
+    "sha256": "d0eb3a67ac1372c19ba6d7aab534415f8bc0991c39d9f019865a8e881df28011",
+    "bytes": 3042489,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.780535+00:00",
+    "ms": 12.234400000011192,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV10.pdf",
+    "sha256": "b0942891497e6b6082593cdba997b2416fcb7400fec76731525bf74852e99a5c",
+    "bytes": 3904888,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.794455+00:00",
+    "ms": 4.798599999958242,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV11.pdf",
+    "sha256": "ef794e1e2a20fa8e6ba27255138cf990e1f65db7e54470caf4e4fadbe1ab192e",
+    "bytes": 2772,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.801445+00:00",
+    "ms": 8.609699999965414,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV12.pdf",
+    "sha256": "61f5519e1eaf5eec7912e98d4a2fa11afa08766ee6d2e1bcd17d129eed5dd4e3",
+    "bytes": 3705,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.810083+00:00",
+    "ms": 11.608299999920746,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV13.pdf",
+    "sha256": "04ed7ec50ae3d61ca6746cdc8fc5295ec3da0bf0dfe9b4cc70293cdc336f0437",
+    "bytes": 1841,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.821718+00:00",
+    "ms": 4.037400000015623,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV14.pdf",
+    "sha256": "2accaf469cca5bf569af2d03e0462bab5ad8df2572aaa3555a5b35281dd23adc",
+    "bytes": 153173,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.825776+00:00",
+    "ms": 9.047399999985828,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV15.pdf",
+    "sha256": "10e3927a71cfa29ff7211b201a3c09774811680455ed18f7fdb857677900ce0d",
+    "bytes": 604243,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.834926+00:00",
+    "ms": 11.849600000005012,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV16.pdf",
+    "sha256": "736f6afb8d2c26dffdc85142d53a9466772c5fb812d0adf419653706c71747c6",
+    "bytes": 1352605,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.847125+00:00",
+    "ms": 4.4950000000199,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV17.pdf",
+    "sha256": "bbc05f8ce0129143f7647972d82e4c6c7ea2501be0cf24ae7803570b8438ec12",
+    "bytes": 1841187,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.852372+00:00",
+    "ms": 8.386000000086824,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV18.pdf",
+    "sha256": "ab9a8c93a5d5700aea14f28c7d8e626024f2f0a232307ded0724a3fe768b7e8d",
+    "bytes": 2404795,
+    "paginas": 3,
+    "utc": "2026-12-02T00:07:02.861810+00:00",
+    "ms": 12.294500000052722,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV19.pdf",
+    "sha256": "94a7e00c13c50dbddcdb62d80631ec408d5221ae5c5f9f1d0e5dfeaeb6408903",
+    "bytes": 3040626,
+    "paginas": 1,
+    "utc": "2026-12-02T00:07:02.875477+00:00",
+    "ms": 4.819899999915833,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "documento": "CV20.pdf",
+    "sha256": "e7de543b900d0dcedfc7e96f383c908ffe109716a40c8b529f2397eb30f64136",
+    "bytes": 3905821,
+    "paginas": 2,
+    "utc": "2026-12-02T00:07:02.882031+00:00",
+    "ms": 8.698699999968085,
+    "correcto": true
+  }
+]

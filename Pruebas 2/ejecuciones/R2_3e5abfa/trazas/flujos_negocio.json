@@ -1,0 +1,74 @@
+[
+  {
+    "req": "RNF-003",
+    "familia": "AUT",
+    "nombre": "Costo de bcrypt y comprobación de credenciales",
+    "esperado": "Costo mínimo 8 y coincidencia solo con el texto original",
+    "obtenido": "Factor 12",
+    "correcto": true,
+    "fecha": "2026-12-01T19:06:23.587112-05:00"
+  },
+  {
+    "req": "RF-021",
+    "familia": "PERF",
+    "nombre": "Guardar formación complementaria y leerla en una nueva solicitud",
+    "esperado": "HTTP 200 y registro recuperable",
+    "obtenido": "HTTP 200; coincidencia True",
+    "correcto": true,
+    "fecha": "2026-12-01T19:06:24.390867-05:00"
+  },
+  {
+    "req": "RF-020 RNF-007",
+    "familia": "PERF",
+    "nombre": "Experiencia con fecha de fin anterior al inicio",
+    "esperado": "Rechazar el intervalo y conservar el estado anterior",
+    "obtenido": "HTTP 422; intervalo persistido: False",
+    "correcto": true,
+    "fecha": "2026-12-01T19:06:24.412961-05:00"
+  },
+  {
+    "req": "RF-033",
+    "familia": "PERF",
+    "nombre": "Origen de la institución del historial académico",
+    "esperado": "El nombre oficial se conserva al actualizar datos editables",
+    "obtenido": "Nombre de origen conservado: True",
+    "correcto": true,
+    "fecha": "2026-12-01T19:06:24.462189-05:00"
+  },
+  {
+    "req": "RF-010",
+    "familia": "POST",
+    "nombre": "Postular dos veces a la misma vacante",
+    "esperado": "Una postulación persistida y segunda petición rechazada",
+    "obtenido": "HTTP 201/400; filas 1",
+    "correcto": true,
+    "fecha": "2026-12-01T19:06:24.672749-05:00"
+  },
+  {
+    "req": "RF-018",
+    "familia": "POST",
+    "nombre": "La nueva postulación aparece en el historial del egresado",
+    "esperado": "Leer exactamente una entrada del titular",
+    "obtenido": "HTTP 200; entradas 1",
+    "correcto": true,
+    "fecha": "2026-12-01T19:06:24.695261-05:00"
+  },
+  {
+    "req": "RF-026 RNF-007",
+    "familia": "VAC",
+    "nombre": "Salario mínimo negativo en edición de vacante",
+    "esperado": "Rechazar monto negativo y preservar el salario",
+    "obtenido": "HTTP 422; salario conservado: True",
+    "correcto": true,
+    "fecha": "2026-12-01T19:06:24.962439-05:00"
+  },
+  {
+    "req": "RF-032",
+    "familia": "POST",
+    "nombre": "Cambio de fase y lectura posterior del tablero",
+    "esperado": "Fase entrevista persistida y candidato identificable en el tablero",
+    "obtenido": "HTTP 200/200; fase entrevista",
+    "correcto": true,
+    "fecha": "2026-12-01T19:06:25.503060-05:00"
+  }
+]

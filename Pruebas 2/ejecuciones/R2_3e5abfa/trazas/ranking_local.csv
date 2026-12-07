@@ -1,0 +1,101 @@
+﻿perfil,vacante,puntaje_local,faltantes
+P01,V01,83.8,
+P01,V02,15.0,JavaScript | Git
+P01,V03,15.0,Excel | Facturación
+P01,V04,15.0,Inventarios | Logística
+P01,V05,15.0,Cisco | Linux
+P01,V06,15.0,ISO 9001 | Minitab
+P01,V07,15.0,AutoCAD | Metrología
+P01,V08,15.0,Ventas | CRM
+P01,V09,15.0,Linux | Servicio al cliente
+P01,V10,15.0,Selección | Comunicación asertiva
+P02,V01,15.0,Python | Power BI
+P02,V02,65.0,Git
+P02,V03,15.0,Excel | Facturación
+P02,V04,15.0,Inventarios | Logística
+P02,V05,15.0,Cisco | Linux
+P02,V06,15.0,ISO 9001 | Minitab
+P02,V07,15.0,AutoCAD | Metrología
+P02,V08,15.0,Ventas | CRM
+P02,V09,15.0,Linux | Servicio al cliente
+P02,V10,15.0,Selección | Comunicación asertiva
+P03,V01,15.0,Python | Power BI
+P03,V02,15.0,JavaScript | Git
+P03,V03,65.0,Facturación
+P03,V04,40.0,Inventarios | Logística
+P03,V05,15.0,Cisco | Linux
+P03,V06,52.5,
+P03,V07,33.8,Metrología
+P03,V08,40.0,Ventas | CRM
+P03,V09,15.0,Linux | Servicio al cliente
+P03,V10,15.0,Selección | Comunicación asertiva
+P04,V01,15.0,Python | Power BI
+P04,V02,15.0,JavaScript | Git
+P04,V03,40.0,Facturación
+P04,V04,65.0,Logística
+P04,V05,15.0,Cisco | Linux
+P04,V06,52.5,
+P04,V07,33.8,Metrología
+P04,V08,40.0,Ventas | CRM
+P04,V09,15.0,Linux | Servicio al cliente
+P04,V10,15.0,Selección | Comunicación asertiva
+P05,V01,15.0,Python | Power BI
+P05,V02,15.0,JavaScript | Git
+P05,V03,15.0,Excel | Facturación
+P05,V04,15.0,Inventarios | Logística
+P05,V05,65.0,Linux
+P05,V06,15.0,ISO 9001 | Minitab
+P05,V07,15.0,AutoCAD | Metrología
+P05,V08,15.0,Ventas | CRM
+P05,V09,40.0,Linux | Servicio al cliente
+P05,V10,15.0,Selección | Comunicación asertiva
+P06,V01,15.0,Python | Power BI
+P06,V02,15.0,JavaScript | Git
+P06,V03,33.8,Facturación
+P06,V04,33.8,Inventarios | Logística
+P06,V05,15.0,Cisco | Linux
+P06,V06,83.8,
+P06,V07,33.8,Metrología
+P06,V08,33.8,Ventas | CRM
+P06,V09,15.0,Linux | Servicio al cliente
+P06,V10,15.0,Selección | Comunicación asertiva
+P07,V01,15.0,Python | Power BI
+P07,V02,15.0,JavaScript | Git
+P07,V03,33.8,Facturación
+P07,V04,33.8,Inventarios | Logística
+P07,V05,15.0,Cisco | Linux
+P07,V06,52.5,
+P07,V07,65.0,Metrología
+P07,V08,33.8,Ventas | CRM
+P07,V09,15.0,Linux | Servicio al cliente
+P07,V10,15.0,Selección | Comunicación asertiva
+P08,V01,15.0,Python | Power BI
+P08,V02,15.0,JavaScript | Git
+P08,V03,40.0,Facturación
+P08,V04,40.0,Inventarios | Logística
+P08,V05,15.0,Cisco | Linux
+P08,V06,52.5,
+P08,V07,33.8,Metrología
+P08,V08,65.0,CRM
+P08,V09,15.0,Linux | Servicio al cliente
+P08,V10,15.0,Selección | Comunicación asertiva
+P09,V01,15.0,Python | Power BI
+P09,V02,33.8,JavaScript
+P09,V03,15.0,Excel | Facturación
+P09,V04,15.0,Inventarios | Logística
+P09,V05,65.0,Cisco
+P09,V06,15.0,ISO 9001 | Minitab
+P09,V07,15.0,AutoCAD | Metrología
+P09,V08,15.0,Ventas | CRM
+P09,V09,65.0,Servicio al cliente
+P09,V10,15.0,Selección | Comunicación asertiva
+P10,V01,15.0,Python | Power BI
+P10,V02,15.0,JavaScript | Git
+P10,V03,15.0,Excel | Facturación
+P10,V04,15.0,Inventarios | Logística
+P10,V05,15.0,Cisco | Linux
+P10,V06,15.0,ISO 9001 | Minitab
+P10,V07,15.0,AutoCAD | Metrología
+P10,V08,15.0,Ventas | CRM
+P10,V09,15.0,Linux | Servicio al cliente
+P10,V10,65.0,Comunicación asertiva

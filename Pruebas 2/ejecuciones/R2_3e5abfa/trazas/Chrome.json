@@ -1,0 +1,515 @@
+[
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 320,
+    "ruta": "/login",
+    "repeticion": 1,
+    "resultado": {
+      "ms": 867.3000000000466,
+      "ancho": 320,
+      "documento": 320,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "primer_foco": "A",
+    "controles_sin_nombre": [],
+    "captura": "capturas/Chrome_login_320.png",
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 320,
+    "ruta": "/login",
+    "repeticion": 2,
+    "resultado": {
+      "ms": 264.80000000004657,
+      "ancho": 320,
+      "documento": 320,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 320,
+    "ruta": "/login",
+    "repeticion": 3,
+    "resultado": {
+      "ms": 213.59999999997672,
+      "ancho": 320,
+      "documento": 320,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 320,
+    "ruta": "/login",
+    "repeticion": 4,
+    "resultado": {
+      "ms": 229.69999999995343,
+      "ancho": 320,
+      "documento": 320,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 320,
+    "ruta": "/login",
+    "repeticion": 5,
+    "resultado": {
+      "ms": 217.10000000009313,
+      "ancho": 320,
+      "documento": 320,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 320,
+    "ruta": "/login",
+    "repeticion": 6,
+    "resultado": {
+      "ms": 248.60000000009313,
+      "ancho": 320,
+      "documento": 320,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 320,
+    "ruta": "/login",
+    "repeticion": 7,
+    "resultado": {
+      "ms": 256.79999999993015,
+      "ancho": 320,
+      "documento": 320,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 320,
+    "ruta": "/login",
+    "repeticion": 8,
+    "resultado": {
+      "ms": 229.5,
+      "ancho": 320,
+      "documento": 320,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 320,
+    "ruta": "/login",
+    "repeticion": 9,
+    "resultado": {
+      "ms": 216.59999999997672,
+      "ancho": 320,
+      "documento": 320,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 320,
+    "ruta": "/login",
+    "repeticion": 10,
+    "resultado": {
+      "ms": 242.40000000002328,
+      "ancho": 320,
+      "documento": 320,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 320,
+    "ruta": "/registro-egresado",
+    "repeticion": 1,
+    "resultado": {
+      "ms": 270.5,
+      "ancho": 320,
+      "documento": 320,
+      "campos": 4,
+      "titulo": "Tu título, respaldado por tu universidad."
+    },
+    "primer_foco": "A",
+    "controles_sin_nombre": [],
+    "captura": "capturas/Chrome_registro-egresado_320.png",
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 768,
+    "ruta": "/login",
+    "repeticion": 1,
+    "resultado": {
+      "ms": 386,
+      "ancho": 768,
+      "documento": 768,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "primer_foco": "A",
+    "controles_sin_nombre": [],
+    "captura": "capturas/Chrome_login_768.png",
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 768,
+    "ruta": "/login",
+    "repeticion": 2,
+    "resultado": {
+      "ms": 316,
+      "ancho": 768,
+      "documento": 768,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 768,
+    "ruta": "/login",
+    "repeticion": 3,
+    "resultado": {
+      "ms": 222.09999999997672,
+      "ancho": 768,
+      "documento": 768,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 768,
+    "ruta": "/login",
+    "repeticion": 4,
+    "resultado": {
+      "ms": 242.5,
+      "ancho": 768,
+      "documento": 768,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 768,
+    "ruta": "/login",
+    "repeticion": 5,
+    "resultado": {
+      "ms": 250.40000000002328,
+      "ancho": 768,
+      "documento": 768,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 768,
+    "ruta": "/login",
+    "repeticion": 6,
+    "resultado": {
+      "ms": 273,
+      "ancho": 768,
+      "documento": 768,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 768,
+    "ruta": "/login",
+    "repeticion": 7,
+    "resultado": {
+      "ms": 215.80000000004657,
+      "ancho": 768,
+      "documento": 768,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 768,
+    "ruta": "/login",
+    "repeticion": 8,
+    "resultado": {
+      "ms": 211.39999999990687,
+      "ancho": 768,
+      "documento": 768,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 768,
+    "ruta": "/login",
+    "repeticion": 9,
+    "resultado": {
+      "ms": 227.5,
+      "ancho": 768,
+      "documento": 768,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 768,
+    "ruta": "/login",
+    "repeticion": 10,
+    "resultado": {
+      "ms": 188.90000000002328,
+      "ancho": 768,
+      "documento": 768,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 768,
+    "ruta": "/registro-egresado",
+    "repeticion": 1,
+    "resultado": {
+      "ms": 144.59999999997672,
+      "ancho": 768,
+      "documento": 768,
+      "campos": 4,
+      "titulo": "Tu título, respaldado por tu universidad."
+    },
+    "primer_foco": "A",
+    "controles_sin_nombre": [],
+    "captura": "capturas/Chrome_registro-egresado_768.png",
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 1440,
+    "ruta": "/login",
+    "repeticion": 1,
+    "resultado": {
+      "ms": 151.40000000002328,
+      "ancho": 1440,
+      "documento": 1440,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "primer_foco": "A",
+    "controles_sin_nombre": [],
+    "captura": "capturas/Chrome_login_1440.png",
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 1440,
+    "ruta": "/login",
+    "repeticion": 2,
+    "resultado": {
+      "ms": 121.79999999993015,
+      "ancho": 1440,
+      "documento": 1440,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 1440,
+    "ruta": "/login",
+    "repeticion": 3,
+    "resultado": {
+      "ms": 127.30000000004657,
+      "ancho": 1440,
+      "documento": 1440,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 1440,
+    "ruta": "/login",
+    "repeticion": 4,
+    "resultado": {
+      "ms": 115,
+      "ancho": 1440,
+      "documento": 1440,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 1440,
+    "ruta": "/login",
+    "repeticion": 5,
+    "resultado": {
+      "ms": 120.40000000002328,
+      "ancho": 1440,
+      "documento": 1440,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 1440,
+    "ruta": "/login",
+    "repeticion": 6,
+    "resultado": {
+      "ms": 122.90000000002328,
+      "ancho": 1440,
+      "documento": 1440,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 1440,
+    "ruta": "/login",
+    "repeticion": 7,
+    "resultado": {
+      "ms": 134.79999999993015,
+      "ancho": 1440,
+      "documento": 1440,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 1440,
+    "ruta": "/login",
+    "repeticion": 8,
+    "resultado": {
+      "ms": 125.5,
+      "ancho": 1440,
+      "documento": 1440,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 1440,
+    "ruta": "/login",
+    "repeticion": 9,
+    "resultado": {
+      "ms": 147.29999999993015,
+      "ancho": 1440,
+      "documento": 1440,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 1440,
+    "ruta": "/login",
+    "repeticion": 10,
+    "resultado": {
+      "ms": 259,
+      "ancho": 1440,
+      "documento": 1440,
+      "campos": 2,
+      "titulo": "Bienvenido de nuevo"
+    },
+    "errores_js": []
+  },
+  {
+    "navegador": "Chrome",
+    "version": "158.0.8127.38",
+    "ancho": 1440,
+    "ruta": "/registro-egresado",
+    "repeticion": 1,
+    "resultado": {
+      "ms": 123.09999999997672,
+      "ancho": 1440,
+      "documento": 1440,
+      "campos": 4,
+      "titulo": "Tu título, respaldado por tu universidad."
+    },
+    "primer_foco": "A",
+    "controles_sin_nombre": [],
+    "captura": "capturas/Chrome_registro-egresado_1440.png",
+    "errores_js": []
+  }
+]

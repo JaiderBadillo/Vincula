@@ -1,0 +1,44 @@
+[
+  {
+    "role": "egresado_a",
+    "abierto": true,
+    "cerrado": true,
+    "pregunta": "¿Dónde reviso la verificación de mi cuenta?",
+    "correcto": true
+  },
+  {
+    "role": "reclutador",
+    "abierto": true,
+    "cerrado": true,
+    "pregunta": "¿Dónde encuentro las vacantes de mi empresa?",
+    "correcto": true
+  },
+  {
+    "role": "admin_empresa",
+    "abierto": true,
+    "cerrado": true,
+    "pregunta": "¿Dónde consulto la aprobación de mi empresa?",
+    "correcto": true
+  },
+  {
+    "role": "admin_ies",
+    "abierto": true,
+    "cerrado": true,
+    "pregunta": "¿Dónde reviso el estado de la institución?",
+    "correcto": true
+  },
+  {
+    "role": "asesor_ies",
+    "abierto": true,
+    "cerrado": true,
+    "pregunta": "¿Dónde reviso las solicitudes de egresados?",
+    "correcto": true
+  },
+  {
+    "role": "super",
+    "abierto": true,
+    "cerrado": true,
+    "pregunta": "¿Dónde reviso las empresas pendientes?",
+    "correcto": true
+  }
+]

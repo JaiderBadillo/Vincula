@@ -1,0 +1,862 @@
+{
+  "ms": 15.752799999972922,
+  "resultado": {
+    "success": true,
+    "program_name": "Programa Académico",
+    "total_semesters": 4,
+    "total_subjects": 24,
+    "total_pages_analyzed": 1,
+    "unique_skills_detected": [
+      "Cálculo Diferencial",
+      "Programación Backend",
+      "APIs REST",
+      "Arquitectura de Software",
+      "Microservicios",
+      "SQL",
+      "Modelado de Datos",
+      "Bases de Datos Relacionales",
+      "Normalización",
+      "Redes",
+      "TCP/IP",
+      "Enrutamiento",
+      "Protocolos de Red",
+      "Seguridad en Redes",
+      "Analítica de Datos",
+      "Visualización de Datos",
+      "Business Intelligence",
+      "Estadística Aplicada",
+      "Gestión de Proyectos",
+      "Metodologías Ágiles",
+      "Liderazgo de Equipos",
+      "Planificación Estratégica",
+      "Contabilidad General",
+      "Normas NIIF / IFRS",
+      "Liquidación de Nómina y Seguridad Social",
+      "Declaración Tributaria y Retención",
+      "Costos y Presupuestos",
+      "Auditoría y Control Interno",
+      "Análisis Financiero",
+      "Gestión de Inventarios",
+      "Cadena de Suministro (Supply Chain)",
+      "Logística y Distribución",
+      "Comercio Internacional",
+      "Régimen Aduanero e Incoterms"
+    ],
+    "unique_tools_detected": [
+      "Node.js",
+      "Python",
+      "FastAPI",
+      "Django",
+      "Java Spring Boot",
+      "Express",
+      ".NET Core",
+      "MySQL",
+      "PostgreSQL",
+      "Oracle Database",
+      "SQL Server",
+      "MariaDB",
+      "SQLite",
+      "Cisco Packet Tracer",
+      "Wireshark",
+      "MikroTik",
+      "Linux Server",
+      "VPN",
+      "Power BI",
+      "Tableau",
+      "Excel Avanzado",
+      "Pandas",
+      "R",
+      "DAX",
+      "Scrum",
+      "Jira",
+      "Trello",
+      "Asana",
+      "MS Project",
+      "Kanban",
+      "Siigo",
+      "SAP FI/CO",
+      "World Office",
+      "Helisa",
+      "SIESA",
+      "Novasoft",
+      "Excel Financiero",
+      "Muisca (DIAN)",
+      "SAP Logística",
+      "WMS",
+      "Excel Logístico",
+      "VUCE",
+      "Control de Calidad ISO 9001"
+    ],
+    "semesters": [
+      {
+        "semester_number": 1,
+        "semester_roman": "I",
+        "semester_label": "Semestre I",
+        "subjects_count": 6,
+        "subjects": [
+          {
+            "id": "sub-1-1",
+            "code": "MAT-101",
+            "name": "Cálculo Diferencial",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Formación General e Institucional",
+            "skills": [
+              "Cálculo Diferencial"
+            ],
+            "suggested_tools": [],
+            "equivalence_group": "general",
+            "tools": []
+          },
+          {
+            "id": "sub-1-2",
+            "code": "MAT-102",
+            "name": "Programación de Computadores",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Desarrollo Backend y APIs",
+            "skills": [
+              "Programación Backend",
+              "APIs REST",
+              "Arquitectura de Software",
+              "Microservicios"
+            ],
+            "suggested_tools": [
+              "Node.js",
+              "Python",
+              "FastAPI",
+              "Django",
+              "Java Spring Boot",
+              "Express",
+              ".NET Core"
+            ],
+            "equivalence_group": "web_development",
+            "tools": [
+              "Node.js",
+              "Python",
+              "FastAPI",
+              "Django",
+              "Java Spring Boot",
+              "Express",
+              ".NET Core"
+            ]
+          },
+          {
+            "id": "sub-1-3",
+            "code": "MAT-103",
+            "name": "Bases de Datos",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Bases de Datos Relacionales (SQL)",
+            "skills": [
+              "SQL",
+              "Modelado de Datos",
+              "Bases de Datos Relacionales",
+              "Normalización"
+            ],
+            "suggested_tools": [
+              "MySQL",
+              "PostgreSQL",
+              "Oracle Database",
+              "SQL Server",
+              "MariaDB",
+              "SQLite"
+            ],
+            "equivalence_group": "database_relational",
+            "tools": [
+              "MySQL",
+              "PostgreSQL",
+              "Oracle Database",
+              "SQL Server",
+              "MariaDB",
+              "SQLite"
+            ]
+          },
+          {
+            "id": "sub-1-4",
+            "code": "MAT-104",
+            "name": "Redes de Datos",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Redes, Comunicaciones y Telecomunicaciones",
+            "skills": [
+              "Redes",
+              "TCP/IP",
+              "Enrutamiento",
+              "Protocolos de Red",
+              "Seguridad en Redes"
+            ],
+            "suggested_tools": [
+              "Cisco Packet Tracer",
+              "Wireshark",
+              "MikroTik",
+              "Linux Server",
+              "VPN"
+            ],
+            "equivalence_group": "networking_infrastructure",
+            "tools": [
+              "Cisco Packet Tracer",
+              "Wireshark",
+              "MikroTik",
+              "Linux Server",
+              "VPN"
+            ]
+          },
+          {
+            "id": "sub-1-5",
+            "code": "MAT-105",
+            "name": "Estadística Aplicada",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Analítica de Datos e Inteligencia de Negocios",
+            "skills": [
+              "Analítica de Datos",
+              "Visualización de Datos",
+              "Business Intelligence",
+              "Estadística Aplicada"
+            ],
+            "suggested_tools": [
+              "Power BI",
+              "Tableau",
+              "Excel Avanzado",
+              "Pandas",
+              "Python",
+              "R",
+              "DAX"
+            ],
+            "equivalence_group": "analytics_bi",
+            "tools": [
+              "Power BI",
+              "Tableau",
+              "Excel Avanzado",
+              "Pandas",
+              "Python",
+              "R",
+              "DAX"
+            ]
+          },
+          {
+            "id": "sub-1-6",
+            "code": "MAT-106",
+            "name": "Gestión de Proyectos",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Gestión de Proyectos y Metodologías Ágiles",
+            "skills": [
+              "Gestión de Proyectos",
+              "Metodologías Ágiles",
+              "Liderazgo de Equipos",
+              "Planificación Estratégica"
+            ],
+            "suggested_tools": [
+              "Scrum",
+              "Jira",
+              "Trello",
+              "Asana",
+              "MS Project",
+              "Kanban"
+            ],
+            "equivalence_group": "management",
+            "tools": [
+              "Scrum",
+              "Jira",
+              "Trello",
+              "Asana",
+              "MS Project",
+              "Kanban"
+            ]
+          }
+        ]
+      },
+      {
+        "semester_number": 2,
+        "semester_roman": "II",
+        "semester_label": "Semestre II",
+        "subjects_count": 6,
+        "subjects": [
+          {
+            "id": "sub-2-7",
+            "code": "MAT-207",
+            "name": "Programación de Computadores",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Desarrollo Backend y APIs",
+            "skills": [
+              "Programación Backend",
+              "APIs REST",
+              "Arquitectura de Software",
+              "Microservicios"
+            ],
+            "suggested_tools": [
+              "Node.js",
+              "Python",
+              "FastAPI",
+              "Django",
+              "Java Spring Boot",
+              "Express",
+              ".NET Core"
+            ],
+            "equivalence_group": "web_development",
+            "tools": [
+              "Node.js",
+              "Python",
+              "FastAPI",
+              "Django",
+              "Java Spring Boot",
+              "Express",
+              ".NET Core"
+            ]
+          },
+          {
+            "id": "sub-2-8",
+            "code": "MAT-208",
+            "name": "Bases de Datos",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Bases de Datos Relacionales (SQL)",
+            "skills": [
+              "SQL",
+              "Modelado de Datos",
+              "Bases de Datos Relacionales",
+              "Normalización"
+            ],
+            "suggested_tools": [
+              "MySQL",
+              "PostgreSQL",
+              "Oracle Database",
+              "SQL Server",
+              "MariaDB",
+              "SQLite"
+            ],
+            "equivalence_group": "database_relational",
+            "tools": [
+              "MySQL",
+              "PostgreSQL",
+              "Oracle Database",
+              "SQL Server",
+              "MariaDB",
+              "SQLite"
+            ]
+          },
+          {
+            "id": "sub-2-9",
+            "code": "MAT-209",
+            "name": "Redes de Datos",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Redes, Comunicaciones y Telecomunicaciones",
+            "skills": [
+              "Redes",
+              "TCP/IP",
+              "Enrutamiento",
+              "Protocolos de Red",
+              "Seguridad en Redes"
+            ],
+            "suggested_tools": [
+              "Cisco Packet Tracer",
+              "Wireshark",
+              "MikroTik",
+              "Linux Server",
+              "VPN"
+            ],
+            "equivalence_group": "networking_infrastructure",
+            "tools": [
+              "Cisco Packet Tracer",
+              "Wireshark",
+              "MikroTik",
+              "Linux Server",
+              "VPN"
+            ]
+          },
+          {
+            "id": "sub-2-10",
+            "code": "MAT-210",
+            "name": "Estadística Aplicada",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Analítica de Datos e Inteligencia de Negocios",
+            "skills": [
+              "Analítica de Datos",
+              "Visualización de Datos",
+              "Business Intelligence",
+              "Estadística Aplicada"
+            ],
+            "suggested_tools": [
+              "Power BI",
+              "Tableau",
+              "Excel Avanzado",
+              "Pandas",
+              "Python",
+              "R",
+              "DAX"
+            ],
+            "equivalence_group": "analytics_bi",
+            "tools": [
+              "Power BI",
+              "Tableau",
+              "Excel Avanzado",
+              "Pandas",
+              "Python",
+              "R",
+              "DAX"
+            ]
+          },
+          {
+            "id": "sub-2-11",
+            "code": "MAT-211",
+            "name": "Gestión de Proyectos",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Gestión de Proyectos y Metodologías Ágiles",
+            "skills": [
+              "Gestión de Proyectos",
+              "Metodologías Ágiles",
+              "Liderazgo de Equipos",
+              "Planificación Estratégica"
+            ],
+            "suggested_tools": [
+              "Scrum",
+              "Jira",
+              "Trello",
+              "Asana",
+              "MS Project",
+              "Kanban"
+            ],
+            "equivalence_group": "management",
+            "tools": [
+              "Scrum",
+              "Jira",
+              "Trello",
+              "Asana",
+              "MS Project",
+              "Kanban"
+            ]
+          },
+          {
+            "id": "sub-2-12",
+            "code": "MAT-212",
+            "name": "Contabilidad General",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Contabilidad, Nómina y Sistemas ERP",
+            "skills": [
+              "Contabilidad General",
+              "Normas NIIF / IFRS",
+              "Liquidación de Nómina y Seguridad Social",
+              "Declaración Tributaria y Retención",
+              "Costos y Presupuestos",
+              "Auditoría y Control Interno",
+              "Análisis Financiero"
+            ],
+            "suggested_tools": [
+              "Siigo",
+              "SAP FI/CO",
+              "World Office",
+              "Helisa",
+              "SIESA",
+              "Novasoft",
+              "Excel Financiero",
+              "Muisca (DIAN)"
+            ],
+            "equivalence_group": "accounting_software",
+            "tools": [
+              "Siigo",
+              "SAP FI/CO",
+              "World Office",
+              "Helisa",
+              "SIESA",
+              "Novasoft",
+              "Excel Financiero",
+              "Muisca (DIAN)"
+            ]
+          }
+        ]
+      },
+      {
+        "semester_number": 3,
+        "semester_roman": "III",
+        "semester_label": "Semestre III",
+        "subjects_count": 6,
+        "subjects": [
+          {
+            "id": "sub-3-13",
+            "code": "MAT-313",
+            "name": "Bases de Datos",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Bases de Datos Relacionales (SQL)",
+            "skills": [
+              "SQL",
+              "Modelado de Datos",
+              "Bases de Datos Relacionales",
+              "Normalización"
+            ],
+            "suggested_tools": [
+              "MySQL",
+              "PostgreSQL",
+              "Oracle Database",
+              "SQL Server",
+              "MariaDB",
+              "SQLite"
+            ],
+            "equivalence_group": "database_relational",
+            "tools": [
+              "MySQL",
+              "PostgreSQL",
+              "Oracle Database",
+              "SQL Server",
+              "MariaDB",
+              "SQLite"
+            ]
+          },
+          {
+            "id": "sub-3-14",
+            "code": "MAT-314",
+            "name": "Redes de Datos",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Redes, Comunicaciones y Telecomunicaciones",
+            "skills": [
+              "Redes",
+              "TCP/IP",
+              "Enrutamiento",
+              "Protocolos de Red",
+              "Seguridad en Redes"
+            ],
+            "suggested_tools": [
+              "Cisco Packet Tracer",
+              "Wireshark",
+              "MikroTik",
+              "Linux Server",
+              "VPN"
+            ],
+            "equivalence_group": "networking_infrastructure",
+            "tools": [
+              "Cisco Packet Tracer",
+              "Wireshark",
+              "MikroTik",
+              "Linux Server",
+              "VPN"
+            ]
+          },
+          {
+            "id": "sub-3-15",
+            "code": "MAT-315",
+            "name": "Estadística Aplicada",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Analítica de Datos e Inteligencia de Negocios",
+            "skills": [
+              "Analítica de Datos",
+              "Visualización de Datos",
+              "Business Intelligence",
+              "Estadística Aplicada"
+            ],
+            "suggested_tools": [
+              "Power BI",
+              "Tableau",
+              "Excel Avanzado",
+              "Pandas",
+              "Python",
+              "R",
+              "DAX"
+            ],
+            "equivalence_group": "analytics_bi",
+            "tools": [
+              "Power BI",
+              "Tableau",
+              "Excel Avanzado",
+              "Pandas",
+              "Python",
+              "R",
+              "DAX"
+            ]
+          },
+          {
+            "id": "sub-3-16",
+            "code": "MAT-316",
+            "name": "Gestión de Proyectos",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Gestión de Proyectos y Metodologías Ágiles",
+            "skills": [
+              "Gestión de Proyectos",
+              "Metodologías Ágiles",
+              "Liderazgo de Equipos",
+              "Planificación Estratégica"
+            ],
+            "suggested_tools": [
+              "Scrum",
+              "Jira",
+              "Trello",
+              "Asana",
+              "MS Project",
+              "Kanban"
+            ],
+            "equivalence_group": "management",
+            "tools": [
+              "Scrum",
+              "Jira",
+              "Trello",
+              "Asana",
+              "MS Project",
+              "Kanban"
+            ]
+          },
+          {
+            "id": "sub-3-17",
+            "code": "MAT-317",
+            "name": "Contabilidad General",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Contabilidad, Nómina y Sistemas ERP",
+            "skills": [
+              "Contabilidad General",
+              "Normas NIIF / IFRS",
+              "Liquidación de Nómina y Seguridad Social",
+              "Declaración Tributaria y Retención",
+              "Costos y Presupuestos",
+              "Auditoría y Control Interno",
+              "Análisis Financiero"
+            ],
+            "suggested_tools": [
+              "Siigo",
+              "SAP FI/CO",
+              "World Office",
+              "Helisa",
+              "SIESA",
+              "Novasoft",
+              "Excel Financiero",
+              "Muisca (DIAN)"
+            ],
+            "equivalence_group": "accounting_software",
+            "tools": [
+              "Siigo",
+              "SAP FI/CO",
+              "World Office",
+              "Helisa",
+              "SIESA",
+              "Novasoft",
+              "Excel Financiero",
+              "Muisca (DIAN)"
+            ]
+          },
+          {
+            "id": "sub-3-18",
+            "code": "MAT-318",
+            "name": "Logística y Suministro",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Logística, Cadena de Suministro y Comercio Exterior",
+            "skills": [
+              "Gestión de Inventarios",
+              "Cadena de Suministro (Supply Chain)",
+              "Logística y Distribución",
+              "Comercio Internacional",
+              "Régimen Aduanero e Incoterms"
+            ],
+            "suggested_tools": [
+              "SAP Logística",
+              "WMS",
+              "Excel Logístico",
+              "VUCE",
+              "Control de Calidad ISO 9001"
+            ],
+            "equivalence_group": "logistics_operations",
+            "tools": [
+              "SAP Logística",
+              "WMS",
+              "Excel Logístico",
+              "VUCE",
+              "Control de Calidad ISO 9001"
+            ]
+          }
+        ]
+      },
+      {
+        "semester_number": 4,
+        "semester_roman": "IV",
+        "semester_label": "Semestre IV",
+        "subjects_count": 6,
+        "subjects": [
+          {
+            "id": "sub-4-19",
+            "code": "MAT-419",
+            "name": "Redes de Datos",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Redes, Comunicaciones y Telecomunicaciones",
+            "skills": [
+              "Redes",
+              "TCP/IP",
+              "Enrutamiento",
+              "Protocolos de Red",
+              "Seguridad en Redes"
+            ],
+            "suggested_tools": [
+              "Cisco Packet Tracer",
+              "Wireshark",
+              "MikroTik",
+              "Linux Server",
+              "VPN"
+            ],
+            "equivalence_group": "networking_infrastructure",
+            "tools": [
+              "Cisco Packet Tracer",
+              "Wireshark",
+              "MikroTik",
+              "Linux Server",
+              "VPN"
+            ]
+          },
+          {
+            "id": "sub-4-20",
+            "code": "MAT-420",
+            "name": "Estadística Aplicada",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Analítica de Datos e Inteligencia de Negocios",
+            "skills": [
+              "Analítica de Datos",
+              "Visualización de Datos",
+              "Business Intelligence",
+              "Estadística Aplicada"
+            ],
+            "suggested_tools": [
+              "Power BI",
+              "Tableau",
+              "Excel Avanzado",
+              "Pandas",
+              "Python",
+              "R",
+              "DAX"
+            ],
+            "equivalence_group": "analytics_bi",
+            "tools": [
+              "Power BI",
+              "Tableau",
+              "Excel Avanzado",
+              "Pandas",
+              "Python",
+              "R",
+              "DAX"
+            ]
+          },
+          {
+            "id": "sub-4-21",
+            "code": "MAT-421",
+            "name": "Gestión de Proyectos",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Gestión de Proyectos y Metodologías Ágiles",
+            "skills": [
+              "Gestión de Proyectos",
+              "Metodologías Ágiles",
+              "Liderazgo de Equipos",
+              "Planificación Estratégica"
+            ],
+            "suggested_tools": [
+              "Scrum",
+              "Jira",
+              "Trello",
+              "Asana",
+              "MS Project",
+              "Kanban"
+            ],
+            "equivalence_group": "management",
+            "tools": [
+              "Scrum",
+              "Jira",
+              "Trello",
+              "Asana",
+              "MS Project",
+              "Kanban"
+            ]
+          },
+          {
+            "id": "sub-4-22",
+            "code": "MAT-422",
+            "name": "Contabilidad General",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Contabilidad, Nómina y Sistemas ERP",
+            "skills": [
+              "Contabilidad General",
+              "Normas NIIF / IFRS",
+              "Liquidación de Nómina y Seguridad Social",
+              "Declaración Tributaria y Retención",
+              "Costos y Presupuestos",
+              "Auditoría y Control Interno",
+              "Análisis Financiero"
+            ],
+            "suggested_tools": [
+              "Siigo",
+              "SAP FI/CO",
+              "World Office",
+              "Helisa",
+              "SIESA",
+              "Novasoft",
+              "Excel Financiero",
+              "Muisca (DIAN)"
+            ],
+            "equivalence_group": "accounting_software",
+            "tools": [
+              "Siigo",
+              "SAP FI/CO",
+              "World Office",
+              "Helisa",
+              "SIESA",
+              "Novasoft",
+              "Excel Financiero",
+              "Muisca (DIAN)"
+            ]
+          },
+          {
+            "id": "sub-4-23",
+            "code": "MAT-423",
+            "name": "Logística y Suministro",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Logística, Cadena de Suministro y Comercio Exterior",
+            "skills": [
+              "Gestión de Inventarios",
+              "Cadena de Suministro (Supply Chain)",
+              "Logística y Distribución",
+              "Comercio Internacional",
+              "Régimen Aduanero e Incoterms"
+            ],
+            "suggested_tools": [
+              "SAP Logística",
+              "WMS",
+              "Excel Logístico",
+              "VUCE",
+              "Control de Calidad ISO 9001"
+            ],
+            "equivalence_group": "logistics_operations",
+            "tools": [
+              "SAP Logística",
+              "WMS",
+              "Excel Logístico",
+              "VUCE",
+              "Control de Calidad ISO 9001"
+            ]
+          },
+          {
+            "id": "sub-4-24",
+            "code": "MAT-424",
+            "name": "Cálculo Diferencial",
+            "credits": 3,
+            "hours_weekly": null,
+            "family": "Formación General e Institucional",
+            "skills": [
+              "Cálculo Diferencial"
+            ],
+            "suggested_tools": [],
+            "equivalence_group": "general",
+            "tools": []
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,340 @@
+﻿objetivos,requisito,pagina,clausula_o_asercion,caso_id,estado,alcance
+OE6,RF-035,74,Aserciones del caso test_account_settings.AccountSettingsTests.test_account_settings_come_from_authenticated_user,CP-PRIV-001,APROBADO,account settings come from authenticated user
+OE6,RF-035,74,Aserciones del caso test_account_settings.AccountSettingsTests.test_delete_my_account_requires_confirmation_and_never_deletes_the_user_row,CP-PRIV-002,APROBADO,delete my account requires confirmation and never deletes the user row
+OE6,RF-035,74,Aserciones del caso test_account_settings.AccountSettingsTests.test_get_my_personal_data_returns_categories_and_purposes,CP-PRIV-003,APROBADO,get my personal data returns categories and purposes
+OE6,RF-003,69,Aserciones del caso test_account_settings.AccountSettingsTests.test_google_login_links_google_sub_for_graduate,CP-AUT-001,APROBADO,google login links google sub for graduate
+OE6,RF-002,69,Aserciones del caso test_account_settings.AccountSettingsTests.test_password_change_requires_current_password_for_company_admin,CP-AUT-002,APROBADO,password change requires current password for company admin
+OE6,RF-004,69,Aserciones del caso test_additional_graduate_profile.AdditionalProfileTests.test_persists_extra_only_for_authenticated_owner,CP-PERF-001,APROBADO,persists extra only for authenticated owner
+OE6,RF-004,69,Aserciones del caso test_additional_graduate_profile.AdditionalProfileTests.test_rejects_unknown_fields_and_oversized_images,CP-PERF-002,APROBADO,rejects unknown fields and oversized images
+OE6,RF-004,69,Aserciones del caso test_additional_graduate_profile.ExperienceDatesTests.test_an_old_invalid_item_already_stored_does_not_block_other_changes,CP-PERF-003,APROBADO,an old invalid item already stored does not block other changes
+OE6,RF-004,69,Aserciones del caso test_additional_graduate_profile.ExperienceDatesTests.test_end_before_start_is_rejected_and_nothing_changes,CP-PERF-004,APROBADO,end before start is rejected and nothing changes
+OE6,RF-004,69,Aserciones del caso test_additional_graduate_profile.ExperienceDatesTests.test_missing_or_malformed_dates_are_rejected,CP-PERF-005,APROBADO,missing or malformed dates are rejected
+OE6,RF-004,69,Aserciones del caso test_additional_graduate_profile.ExperienceDatesTests.test_valid_current_and_same_month_are_saved,CP-PERF-006,APROBADO,valid current and same month are saved
+OE6,RF-023,72,Aserciones del caso test_advisor_access.AdvisorAccessTests.test_institution_admin_account_cannot_be_suspended_or_unlinked,CP-SEG-001,APROBADO,institution admin account cannot be suspended or unlinked
+OE6,RF-023,72,Aserciones del caso test_advisor_access.AdvisorAccessTests.test_unlink_cuts_open_sessions_and_reactivation_restores_them,CP-SEG-002,APROBADO,unlink cuts open sessions and reactivation restores them
+OE6,RF-012,70,Aserciones del caso test_candidate_profile.BuildProfileTests.test_enlaces_solo_http_y_sin_datos_no_inventa,CP-POST-001,APROBADO,enlaces solo http y sin datos no inventa
+OE6,RF-012,70,Aserciones del caso test_candidate_profile.BuildProfileTests.test_experiencia_del_perfil_adicional,CP-POST-002,APROBADO,experiencia del perfil adicional
+OE6,RF-012,70,Aserciones del caso test_candidate_profile.BuildProfileTests.test_marca_que_pide_la_vacante_y_que_tiene_el_candidato,CP-POST-003,APROBADO,marca que pide la vacante y que tiene el candidato
+OE6,RF-012,70,Aserciones del caso test_candidate_profile.BuildProfileTests.test_oferta_confidencial_no_se_revela,CP-POST-004,APROBADO,oferta confidencial no se revela
+OE6,RF-012,70,Aserciones del caso test_candidate_profile.BuildProfileTests.test_respeta_que_el_egresado_no_comparta_su_aspiracion,CP-POST-005,APROBADO,respeta que el egresado no comparta su aspiracion
+OE6,RF-012,70,Aserciones del caso test_candidate_profile.BuildProfileTests.test_salario_compatible_o_que_supera_la_oferta,CP-POST-006,APROBADO,salario compatible o que supera la oferta
+OE6,RF-012,70,Aserciones del caso test_candidate_profile.BuildProfileTests.test_une_habilidades_de_tablas_y_perfil_adicional_sin_duplicar,CP-POST-007,APROBADO,une habilidades de tablas y perfil adicional sin duplicar
+OE6,RF-012,70,Aserciones del caso test_candidate_profile.ScopeTests.test_hoja_de_vida_con_ids_invalidos_da_404,CP-POST-008,APROBADO,hoja de vida con ids invalidos da 404
+OE6,RF-012,70,Aserciones del caso test_candidate_profile.ScopeTests.test_ids_invalidos_dan_404_sin_consultar,CP-POST-009,APROBADO,ids invalidos dan 404 sin consultar
+OE6,RNF-006,79,Aserciones del caso test_company_activity.CompanyActivityTest.test_cuenta_fases_contrataciones_y_origen,CP-SEG-003,APROBADO,cuenta fases contrataciones y origen
+OE6,RNF-006,79,Aserciones del caso test_company_activity.CompanyActivityTest.test_sin_registros_no_se_inventa_nada,CP-SEG-004,APROBADO,sin registros no se inventa nada
+OE6,RF-035,74,Aserciones del caso test_contact_privacy.ContactPrivacyTests.test_only_the_none_option_hides_contact,CP-PRIV-004,APROBADO,only the none option hides contact
+OE6,RF-022,72,Aserciones del caso test_convenios.BuscarContrapartesTests.test_empresa_ve_instituciones_con_programas_y_filtra_por_programa,CP-EMP-001,APROBADO,empresa ve instituciones con programas y filtra por programa
+OE6,RF-022,72,Aserciones del caso test_convenios.BuscarContrapartesTests.test_filtros_reales_segun_el_lado,CP-EMP-002,APROBADO,filtros reales segun el lado
+OE6,RF-022,72,Aserciones del caso test_convenios.BuscarContrapartesTests.test_ies_ve_empresas_con_vacantes_y_su_relacion,CP-EMP-003,APROBADO,ies ve empresas con vacantes y su relacion
+OE6,RF-022,72,Aserciones del caso test_convenios.CondicionesTests.test_condiciones_son_opcionales,CP-EMP-004,APROBADO,condiciones son opcionales
+OE6,RF-022,72,Aserciones del caso test_convenios.CondicionesTests.test_guarda_las_condiciones_sin_repetir_compromisos,CP-EMP-005,APROBADO,guarda las condiciones sin repetir compromisos
+OE6,RF-022,72,Aserciones del caso test_convenios.CondicionesTests.test_valores_fuera_de_la_lista_se_rechazan,CP-EMP-006,APROBADO,valores fuera de la lista se rechazan
+OE6,RF-022,72,Aserciones del caso test_convenios.ProponerTests.test_ambas_partes_deben_estar_aprobadas,CP-EMP-007,APROBADO,ambas partes deben estar aprobadas
+OE6,RF-022,72,Aserciones del caso test_convenios.ProponerTests.test_nombre_obligatorio_y_varios_convenios_con_nombres_distintos,CP-EMP-008,APROBADO,nombre obligatorio y varios convenios con nombres distintos
+OE6,RF-022,72,Aserciones del caso test_convenios.ProponerTests.test_propone_y_avisa_a_la_otra_parte,CP-EMP-009,APROBADO,propone y avisa a la otra parte
+OE6,RF-022,72,Aserciones del caso test_convenios.ProponerTests.test_tipo_invalido,CP-EMP-010,APROBADO,tipo invalido
+OE6,RF-022,72,Aserciones del caso test_convenios.ResponderTests.test_aceptar_crea_el_convenio_y_avisa_a_quien_propuso,CP-EMP-011,APROBADO,aceptar crea el convenio y avisa a quien propuso
+OE6,RF-022,72,Aserciones del caso test_convenios.ResponderTests.test_propuesta_ajena_o_inexistente_es_404,CP-EMP-012,APROBADO,propuesta ajena o inexistente es 404
+OE6,RF-022,72,Aserciones del caso test_convenios.ResponderTests.test_quien_propuso_no_puede_aceptar_su_propia_propuesta,CP-EMP-013,APROBADO,quien propuso no puede aceptar su propia propuesta
+OE6,RF-022,72,Aserciones del caso test_convenios.ResponderTests.test_quien_recibe_no_puede_retirar,CP-EMP-014,APROBADO,quien recibe no puede retirar
+OE6,RF-022,72,Aserciones del caso test_convenios.ResponderTests.test_rechazar_exige_motivo,CP-EMP-015,APROBADO,rechazar exige motivo
+OE6,RF-022,72,Aserciones del caso test_convenios.ResponderTests.test_retirar_la_propia_propuesta_no_crea_convenio_ni_avisa,CP-EMP-016,APROBADO,retirar la propia propuesta no crea convenio ni avisa
+OE6,RF-022,72,Aserciones del caso test_convenios.ResponderTests.test_ya_resuelta_es_409,CP-EMP-017,APROBADO,ya resuelta es 409
+OE6,RF-022,72,Aserciones del caso test_convenios.SideTests.test_lado_segun_el_rol,CP-EMP-018,APROBADO,lado segun el rol
+OE6,RF-022,72,Aserciones del caso test_convenios.SideTests.test_responde_quien_no_propuso,CP-EMP-019,APROBADO,responde quien no propuso
+OE6,RF-022,72,Aserciones del caso test_convenios.SideTests.test_sin_entidad_o_con_otro_rol_se_rechaza,CP-EMP-020,APROBADO,sin entidad o con otro rol se rechaza
+OE6,RF-022,72,Aserciones del caso test_convenios.VacanteExclusivaTests.test_convenio_de_otra_empresa_o_vencido_no_sirve,CP-EMP-021,APROBADO,convenio de otra empresa o vencido no sirve
+OE6,RF-022,72,Aserciones del caso test_convenios.VacanteExclusivaTests.test_convenio_vigente_de_la_empresa_se_acepta,CP-EMP-022,APROBADO,convenio vigente de la empresa se acepta
+OE6,RF-022,72,Aserciones del caso test_convenios.VacanteExclusivaTests.test_egresado_ve_ademas_las_de_su_ies_con_convenio_vigente,CP-EMP-023,APROBADO,egresado ve ademas las de su ies con convenio vigente
+OE6,RF-022,72,Aserciones del caso test_convenios.VacanteExclusivaTests.test_visitante_solo_ve_las_abiertas_a_todos,CP-EMP-024,APROBADO,visitante solo ve las abiertas a todos
+OE6,RNF-010,80,Aserciones del caso test_copilot_resilience.AffinityScaleTests.test_el_coseno_se_reescala_con_los_limites_calibrados,CP-RES-001,APROBADO,el coseno se reescala con los limites calibrados
+OE6,RNF-010,80,Aserciones del caso test_copilot_resilience.BreakerTests.test_fallos_espaciados_no_abren,CP-RES-002,APROBADO,fallos espaciados no abren
+OE6,RNF-010,80,Aserciones del caso test_copilot_resilience.BreakerTests.test_tres_fallos_en_30_s_abren_y_una_prueba_recupera,CP-RES-003,APROBADO,tres fallos en 30 s abren y una prueba recupera
+OE6,RNF-010,80,Aserciones del caso test_copilot_resilience.CitationTests.test_distingue_recuperado_de_citado_y_anula_citas_inventadas,CP-RES-004,APROBADO,distingue recuperado de citado y anula citas inventadas
+OE6,RNF-010,80,Aserciones del caso test_copilot_resilience.CitationTests.test_identificadores_estables_con_procedencia_version_y_permiso,CP-RES-005,APROBADO,identificadores estables con procedencia version y permiso
+OE6,RNF-012,81,Aserciones del caso test_copilot_resilience.EndpointTests.test_429_error_de_servicio_y_vacia,CP-RES-006,APROBADO,429 error de servicio y vacia
+OE6,RNF-010,80,Aserciones del caso test_copilot_resilience.EndpointTests.test_429_error_de_servicio_y_vacia,CP-RES-006,APROBADO,429 error de servicio y vacia
+OE6,RNF-010,80,Aserciones del caso test_copilot_resilience.EndpointTests.test_conserva_el_contexto_por_turnos,CP-RES-007,APROBADO,conserva el contexto por turnos
+OE6,RNF-012,81,Aserciones del caso test_copilot_resilience.EndpointTests.test_el_presupuesto_nunca_supera_45_segundos,CP-RES-008,APROBADO,el presupuesto nunca supera 45 segundos
+OE6,RNF-010,80,Aserciones del caso test_copilot_resilience.EndpointTests.test_el_presupuesto_nunca_supera_45_segundos,CP-RES-008,APROBADO,el presupuesto nunca supera 45 segundos
+OE6,RNF-012,81,Aserciones del caso test_copilot_resilience.EndpointTests.test_proveedor_lento_respeta_el_presupuesto_total_y_cancela,CP-RES-009,APROBADO,proveedor lento respeta el presupuesto total y cancela
+OE6,RNF-010,80,Aserciones del caso test_copilot_resilience.EndpointTests.test_proveedor_lento_respeta_el_presupuesto_total_y_cancela,CP-RES-009,APROBADO,proveedor lento respeta el presupuesto total y cancela
+OE6,RNF-012,81,Aserciones del caso test_copilot_resilience.EndpointTests.test_reintentos_dentro_del_mismo_presupuesto,CP-RES-010,APROBADO,reintentos dentro del mismo presupuesto
+OE6,RNF-010,80,Aserciones del caso test_copilot_resilience.EndpointTests.test_reintentos_dentro_del_mismo_presupuesto,CP-RES-010,APROBADO,reintentos dentro del mismo presupuesto
+OE6,RNF-010,80,Aserciones del caso test_copilot_resilience.EndpointTests.test_respuesta_con_fuentes_recuperadas_y_citadas,CP-RES-011,APROBADO,respuesta con fuentes recuperadas y citadas
+OE6,RNF-010,80,Aserciones del caso test_copilot_resilience.EndpointTests.test_respuesta_sin_citas_se_marca_sin_evidencia,CP-RES-012,APROBADO,respuesta sin citas se marca sin evidencia
+OE6,RNF-010,80,Aserciones del caso test_copilot_resilience.EndpointTests.test_tres_fallos_degradan_sin_llamar_al_proveedor_y_luego_recupera,CP-RES-013,APROBADO,tres fallos degradan sin llamar al proveedor y luego recupera
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.PertinenceAlgorithmTests.test_herramienta_declarada_convierte_afin_en_directa,CP-NLP-001,APROBADO,herramienta declarada convierte afin en directa
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.PertinenceAlgorithmTests.test_indice_pondera_obligatoria_y_cobertura,CP-NLP-002,APROBADO,indice pondera obligatoria y cobertura
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.PertinenceAlgorithmTests.test_sin_malla_no_hay_indice_aunque_haya_vacantes,CP-NLP-003,APROBADO,sin malla no hay indice aunque haya vacantes
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.PertinenceAlgorithmTests.test_sin_vacantes_no_inventa_demanda_ni_indice,CP-NLP-004,APROBADO,sin vacantes no inventa demanda ni indice
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.PertinenceAlgorithmTests.test_solo_cuentan_vacantes_dirigidas_al_programa,CP-NLP-005,APROBADO,solo cuentan vacantes dirigidas al programa
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.PertinenceAlgorithmTests.test_taxonomia_por_palabra_completa,CP-NLP-006,APROBADO,taxonomia por palabra completa
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.PertinenceAlgorithmTests.test_vacante_sin_competencias_usa_terminos_de_su_texto,CP-NLP-007,APROBADO,vacante sin competencias usa terminos de su texto
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.ProgramAccessTests.test_programa_de_otra_ies_responde_404,CP-NLP-008,APROBADO,programa de otra ies responde 404
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.PropaedeuticCycleTests.test_capa_semantica_cubre_redacciones_fuera_de_la_taxonomia,CP-NLP-009,APROBADO,capa semantica cubre redacciones fuera de la taxonomia
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.PropaedeuticCycleTests.test_capa_semantica_no_aplica_a_competencias_blandas,CP-NLP-010,APROBADO,capa semantica no aplica a competencias blandas
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.PropaedeuticCycleTests.test_la_malla_del_ciclo_previo_cuenta_y_se_identifica,CP-NLP-011,APROBADO,la malla del ciclo previo cuenta y se identifica
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.PropaedeuticCycleTests.test_los_semestres_propios_continuan_tras_el_ciclo_previo,CP-NLP-012,APROBADO,los semestres propios continuan tras el ciclo previo
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.PropaedeuticCycleTests.test_sin_malla_propia_no_esta_registrada_aunque_el_previo_tenga,CP-NLP-013,APROBADO,sin malla propia no esta registrada aunque el previo tenga
+OE5 OE6,RF-041,76,Aserciones del caso test_curriculum_traceability.SoftwareSubjectsTests.test_materias_de_software_y_datos_tienen_area,CP-NLP-014,APROBADO,materias de software y datos tienen area
+OE6,RF-005,69,Aserciones del caso test_cv_analysis.AnalisisHojaDeVida.test_habilidades_idiomas_y_enlaces_con_evidencia,CP-ARCH-001,APROBADO,habilidades idiomas y enlaces con evidencia
+OE6,RF-005,69,Aserciones del caso test_cv_analysis.AnalisisHojaDeVida.test_texto_sin_datos_reconocibles,CP-ARCH-002,APROBADO,texto sin datos reconocibles
+OE6,RF-007,69,Aserciones del caso test_document_corrections.DocumentCorrectionTests.test_company_only_offers_documents_marked_for_correction,CP-EMP-025,APROBADO,company only offers documents marked for correction
+OE6,RF-007,69,Aserciones del caso test_document_corrections.DocumentCorrectionTests.test_rejected_graduate_sees_reason_and_can_upload_without_existing_diploma,CP-EMP-026,APROBADO,rejected graduate sees reason and can upload without existing diploma
+OE6,RF-025,72,Aserciones del caso test_document_provenance.DocumentProvenanceTests.test_existing_company_url_without_user_upload_is_not_signed,CP-PERF-007,APROBADO,existing company url without user upload is not signed
+OE6,RF-025,72,Aserciones del caso test_document_provenance.DocumentProvenanceTests.test_existing_storage_url_without_graduate_upload_is_not_viewable,CP-PERF-008,APROBADO,existing storage url without graduate upload is not viewable
+OE6,RF-025,72,Aserciones del caso test_document_provenance.DocumentProvenanceTests.test_graduate_profile_exposes_real_verification_and_academic_metadata,CP-PERF-009,APROBADO,graduate profile exposes real verification and academic metadata
+OE6,RF-025,72,Aserciones del caso test_document_provenance.DocumentProvenanceTests.test_graduate_profile_uses_record_and_does_not_claim_verification,CP-PERF-010,APROBADO,graduate profile uses record and does not claim verification
+OE6,RF-005,69,Aserciones del caso test_document_storage.DocumentStorageTests.test_invalid_pdf_cannot_be_stored_as_a_document,CP-ARCH-003,APROBADO,invalid pdf cannot be stored as a document
+OE6,RF-005,69,Aserciones del caso test_document_storage.DocumentStorageTests.test_missing_storage_never_returns_a_mock_document,CP-ARCH-004,APROBADO,missing storage never returns a mock document
+OE3 OE6,RF-011,70,Aserciones del caso test_embedding_text.ProfileTextTest.test_incluye_experiencia_y_omite_datos_personales,CP-MATCH-001,APROBADO,incluye experiencia y omite datos personales
+OE3 OE6,RF-011,70,Aserciones del caso test_embedding_text.ProfileTextTest.test_sin_experiencia_no_falla,CP-MATCH-002,APROBADO,sin experiencia no falla
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.GraduateChatTests.test_authentication_required_for_both_routes,CP-RAG-001,APROBADO,authentication required for both routes
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.GraduateChatTests.test_invalid_documents,CP-RAG-002,APROBADO,invalid documents
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.GraduateChatTests.test_missing_key_is_explicit,CP-RAG-003,APROBADO,missing key is explicit
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.GraduateChatTests.test_other_roles_cannot_chat_or_read_documents,CP-RAG-004,APROBADO,other roles cannot chat or read documents
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.GraduateChatTests.test_payload_limits_and_history_roles,CP-RAG-005,APROBADO,payload limits and history roles
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.GraduateChatTests.test_real_text_extraction,CP-RAG-006,APROBADO,real text extraction
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.GraduateProfileRetrievalTests.test_retrieve_graduate_profile_includes_career_and_skills_without_pii,CP-RAG-007,APROBADO,retrieve graduate profile includes career and skills without pii
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.ProfileCvChatTests.test_profile_cv_endpoint_reads_owned_pdf,CP-RAG-008,APROBADO,profile cv endpoint reads owned pdf
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.ProfileCvChatTests.test_profile_cv_endpoint_returns_404_when_not_found_or_not_owned,CP-RAG-009,APROBADO,profile cv endpoint returns 404 when not found or not owned
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.ProviderTests.test_diagnostic_hint_never_contains_provider_or_user_text,CP-RAG-010,APROBADO,diagnostic hint never contains provider or user text
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.ProviderTests.test_empty_blocked_and_timeout_responses,CP-RAG-011,APROBADO,empty blocked and timeout responses
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.ProviderTests.test_history_document_and_private_key_transport,CP-RAG-012,APROBADO,history document and private key transport
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.ProviderTests.test_provider_failures_do_not_leak_details,CP-RAG-013,APROBADO,provider failures do not leak details
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.ProviderTests.test_rejected_api_key_reports_configuration_error_without_leaking_key,CP-RAG-014,APROBADO,rejected api key reports configuration error without leaking key
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.ProviderTests.test_retrieval_selects_relevant_guide_and_user_cv_only,CP-RAG-015,APROBADO,retrieval selects relevant guide and user cv only
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.ProviderTests.test_slow_primary_uses_faster_model_with_minimal_thinking,CP-RAG-016,APROBADO,slow primary uses faster model with minimal thinking
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.VacancyRetrievalTests.test_consulta_ajena_no_arrastra_vacantes,CP-RAG-017,APROBADO,consulta ajena no arrastra vacantes
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.VacancyRetrievalTests.test_corpus_tiene_guias_sustantivas,CP-RAG-018,APROBADO,corpus tiene guias sustantivas
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.VacancyRetrievalTests.test_la_consulta_recupera_la_vacante_pertinente,CP-RAG-019,APROBADO,la consulta recupera la vacante pertinente
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.VacancyRetrievalTests.test_modo_entrevista_generico_recupera_vacantes_afines_como_contexto,CP-RAG-020,APROBADO,modo entrevista generico recupera vacantes afines como contexto
+OE4 OE6,RF-037,74,Aserciones del caso test_graduate_chat.VacancyRetrievalTests.test_system_prompt_exige_contexto_de_empresa_y_carrera_en_entrevista,CP-RAG-021,APROBADO,system prompt exige contexto de empresa y carrera en entrevista
+OE4 OE6,RF-039,75,Aserciones del caso test_graduate_interview.InterviewToShowTest.test_confirmada_futura_cuenta_y_gana_a_una_pasada,CP-RAG-022,APROBADO,confirmada futura cuenta y gana a una pasada
+OE4 OE6,RF-039,75,Aserciones del caso test_graduate_interview.InterviewToShowTest.test_pasada_o_por_reprogramar_no_es_proxima,CP-RAG-023,APROBADO,pasada o por reprogramar no es proxima
+OE6,RF-004,69,Aserciones del caso test_graduate_real_profile.GraduateRealProfileTests.test_invalid_cv_cannot_be_presented_as_uploaded,CP-PERF-011,APROBADO,invalid cv cannot be presented as uploaded
+OE6,RF-004,69,Aserciones del caso test_graduate_real_profile.GraduateRealProfileTests.test_private_cv_receives_short_lived_signed_url,CP-PERF-012,APROBADO,private cv receives short lived signed url
+OE6,RF-004,69,Aserciones del caso test_graduate_real_profile.GraduateRealProfileTests.test_profile_returns_only_stored_cv_and_real_person,CP-PERF-013,APROBADO,profile returns only stored cv and real person
+OE6,RF-012,70,Aserciones del caso test_hiring_phase.HiringPhaseTests.test_contratado_es_una_fase_propia_y_no_una_oferta,CP-POST-010,APROBADO,contratado es una fase propia y no una oferta
+OE6,RF-012,70,Aserciones del caso test_hiring_phase.HiringPhaseTests.test_descartar_sin_motivo_se_rechaza,CP-POST-011,APROBADO,descartar sin motivo se rechaza
+OE6,RF-012,70,Aserciones del caso test_hiring_phase.HiringPhaseTests.test_la_contratacion_se_atribuye_al_programa_afin,CP-POST-012,APROBADO,la contratacion se atribuye al programa afin
+OE6,RF-012,70,Aserciones del caso test_hiring_phase.HiringPhaseTests.test_sin_registro_academico_no_se_inventa_vinculacion,CP-POST-013,APROBADO,sin registro academico no se inventa vinculacion
+OE6,RF-042,77,Aserciones del caso test_institutions_structure.InstitutionStructureServiceTests.test_delete_facultad_refused_when_programs_exist,CP-EMP-027,APROBADO,delete facultad refused when programs exist
+OE6,RF-042,77,Aserciones del caso test_institutions_structure.InstitutionStructureServiceTests.test_delete_facultad_succeeds_without_programs,CP-EMP-028,APROBADO,delete facultad succeeds without programs
+OE6,RF-042,77,Aserciones del caso test_institutions_structure.InstitutionStructureServiceTests.test_delete_sede_refused_when_programs_exist,CP-EMP-029,APROBADO,delete sede refused when programs exist
+OE6,RF-042,77,Aserciones del caso test_institutions_structure.InstitutionStructureServiceTests.test_program_sites_must_all_belong_to_the_institution,CP-EMP-030,APROBADO,program sites must all belong to the institution
+OE6,RF-042,77,Aserciones del caso test_institutions_structure.InstitutionStructureServiceTests.test_update_facultad_updates_fields,CP-EMP-031,APROBADO,update facultad updates fields
+OE6,RF-042,77,Aserciones del caso test_institutions_structure.InstitutionStructureServiceTests.test_update_programa_rejects_foreign_faculty,CP-EMP-032,APROBADO,update programa rejects foreign faculty
+OE6,RF-042,77,Aserciones del caso test_institutions_structure.InstitutionStructureServiceTests.test_update_sede_unsets_previous_main,CP-EMP-033,APROBADO,update sede unsets previous main
+OE6,RF-016,71,Aserciones del caso test_moderation.AccessTests.test_el_administrador_no_reporta_vacantes,CP-VAC-001,APROBADO,el administrador no reporta vacantes
+OE6,RF-016,71,Aserciones del caso test_moderation.AccessTests.test_sin_sesion_no_se_puede_reportar,CP-VAC-002,APROBADO,sin sesion no se puede reportar
+OE6,RF-016,71,Aserciones del caso test_moderation.AccessTests.test_solo_el_administrador_ve_reportes_y_actua,CP-VAC-003,APROBADO,solo el administrador ve reportes y actua
+OE6,RF-016,71,Aserciones del caso test_moderation.AccessTests.test_validacion_del_reporte,CP-VAC-004,APROBADO,validacion del reporte
+OE6,RF-016,71,Aserciones del caso test_moderation.AdminActionTests.test_busqueda_exige_tres_caracteres,CP-VAC-005,APROBADO,busqueda exige tres caracteres
+OE6,RF-016,71,Aserciones del caso test_moderation.AdminActionTests.test_descartar_sin_reportes_pendientes,CP-VAC-006,APROBADO,descartar sin reportes pendientes
+OE6,RF-016,71,Aserciones del caso test_moderation.AdminActionTests.test_inhabilitar_vacante_resuelve_reportes_y_deja_historial,CP-VAC-007,APROBADO,inhabilitar vacante resuelve reportes y deja historial
+OE6,RF-016,71,Aserciones del caso test_moderation.AdminActionTests.test_la_empresa_no_puede_reabrir_una_vacante_inhabilitada,CP-VAC-008,APROBADO,la empresa no puede reabrir una vacante inhabilitada
+OE6,RF-016,71,Aserciones del caso test_moderation.AdminActionTests.test_las_cuentas_de_administracion_y_la_propia_estan_protegidas,CP-VAC-009,APROBADO,las cuentas de administracion y la propia estan protegidas
+OE6,RF-016,71,Aserciones del caso test_moderation.AdminActionTests.test_no_se_inhabilita_dos_veces,CP-VAC-010,APROBADO,no se inhabilita dos veces
+OE6,RF-016,71,Aserciones del caso test_moderation.AdminActionTests.test_rehabilitar_deja_la_vacante_pausada_no_abierta,CP-VAC-011,APROBADO,rehabilitar deja la vacante pausada no abierta
+OE6,RF-016,71,Aserciones del caso test_moderation.AdminActionTests.test_suspender_corta_las_sesiones_abiertas_y_reactivar_las_devuelve,CP-VAC-012,APROBADO,suspender corta las sesiones abiertas y reactivar las devuelve
+OE6,RF-016,71,Aserciones del caso test_moderation.AdminActionTests.test_suspender_empresa_inhabilita_cuentas_y_vacantes,CP-VAC-013,APROBADO,suspender empresa inhabilita cuentas y vacantes
+OE6,RF-016,71,Aserciones del caso test_moderation.AdminActionTests.test_un_fallo_del_correo_no_deshace_la_inhabilitacion,CP-VAC-014,APROBADO,un fallo del correo no deshace la inhabilitacion
+OE6,RF-016,71,Aserciones del caso test_moderation.ModelTests.test_el_modelo_de_vacante_acepta_el_estado_inhabilitada,CP-VAC-015,APROBADO,el modelo de vacante acepta el estado inhabilitada
+OE6,RF-016,71,Aserciones del caso test_moderation.ReportTests.test_limite_diario,CP-VAC-016,APROBADO,limite diario
+OE6,RF-016,71,Aserciones del caso test_moderation.ReportTests.test_reporte_registrado,CP-VAC-017,APROBADO,reporte registrado
+OE6,RF-016,71,Aserciones del caso test_moderation.ReportTests.test_un_borrador_o_inhabilitada_no_se_reporta,CP-VAC-018,APROBADO,un borrador o inhabilitada no se reporta
+OE6,RF-016,71,Aserciones del caso test_moderation.ReportTests.test_un_usuario_reporta_una_vez,CP-VAC-019,APROBADO,un usuario reporta una vez
+OE6,RF-013,70,Aserciones del caso test_notifications.ConsultaTests.test_limite_acotado,CP-NOT-001,APROBADO,limite acotado
+OE6,RF-013,70,Aserciones del caso test_notifications.ConsultaTests.test_listar_marca_leidas_y_cuenta_no_leidas,CP-NOT-002,APROBADO,listar marca leidas y cuenta no leidas
+OE6,RF-013,70,Aserciones del caso test_notifications.EnganchesTests.test_un_reporte_de_vacante_avisa_a_los_superadmins,CP-NOT-003,APROBADO,un reporte de vacante avisa a los superadmins
+OE6,RF-013,70,Aserciones del caso test_notifications.NotificarTests.test_commit_solo_si_se_pide,CP-NOT-004,APROBADO,commit solo si se pide
+OE6,RF-013,70,Aserciones del caso test_notifications.NotificarTests.test_crea_un_aviso_por_usuario_sin_repetir_ni_aceptar_ids_invalidos,CP-NOT-005,APROBADO,crea un aviso por usuario sin repetir ni aceptar ids invalidos
+OE6,RF-013,70,Aserciones del caso test_notifications.NotificarTests.test_destinatarios_con_error_devuelven_lista_vacia,CP-NOT-006,APROBADO,destinatarios con error devuelven lista vacia
+OE6,RF-013,70,Aserciones del caso test_notifications.NotificarTests.test_recorta_tipo_y_titulo_al_tamano_de_la_columna,CP-NOT-007,APROBADO,recorta tipo y titulo al tamano de la columna
+OE6,RF-013,70,Aserciones del caso test_notifications.NotificarTests.test_sin_destinatarios_no_toca_la_base,CP-NOT-008,APROBADO,sin destinatarios no toca la base
+OE6,RF-013,70,Aserciones del caso test_notifications.NotificarTests.test_un_fallo_nunca_rompe_la_operacion_que_lo_origina,CP-NOT-009,APROBADO,un fallo nunca rompe la operacion que lo origina
+OE6,RF-013,70,Aserciones del caso test_notifications.RouterTests.test_get_devuelve_solo_las_del_usuario_del_token,CP-NOT-010,APROBADO,get devuelve solo las del usuario del token
+OE6,RF-013,70,Aserciones del caso test_notifications.RouterTests.test_leer_propia_confirma,CP-NOT-011,APROBADO,leer propia confirma
+OE6,RF-013,70,Aserciones del caso test_notifications.RouterTests.test_leer_todas,CP-NOT-012,APROBADO,leer todas
+OE6,RF-013,70,Aserciones del caso test_notifications.RouterTests.test_leer_una_ajena_o_inexistente_da_404,CP-NOT-013,APROBADO,leer una ajena o inexistente da 404
+OE6,RF-013,70,Aserciones del caso test_notifications.RouterTests.test_sin_sesion_valida_se_rechaza,CP-NOT-014,APROBADO,sin sesion valida se rechaza
+OE6,RF-029,73,Aserciones del caso test_password_reset.BrevoDeliveryTests.test_codigo_y_aviso_de_cambio_salen_por_brevo,CP-AUT-003,APROBADO,codigo y aviso de cambio salen por brevo
+OE6,RF-029,73,Aserciones del caso test_password_reset.BrevoDeliveryTests.test_fallo_del_aviso_no_deshace_el_cambio,CP-AUT-004,APROBADO,fallo del aviso no deshace el cambio
+OE6,RF-029,73,Aserciones del caso test_password_reset.BrevoDeliveryTests.test_plantillas_de_seguridad,CP-AUT-005,APROBADO,plantillas de seguridad
+OE6,RF-029,73,Aserciones del caso test_password_reset.BrevoDeliveryTests.test_sin_proveedor_responde_igual_exista_o_no_el_correo,CP-AUT-006,APROBADO,sin proveedor responde igual exista o no el correo
+OE6,RF-029,73,Aserciones del caso test_password_reset.RecoveryTests.test_complete_flow_and_one_time_code,CP-AUT-007,APROBADO,complete flow and one time code
+OE6,RF-029,73,Aserciones del caso test_password_reset.RecoveryTests.test_invalid_attempts_and_delivery_failure,CP-AUT-008,APROBADO,invalid attempts and delivery failure
+OE5 OE6,RF-014,71,Aserciones del caso test_program_outcomes.ProgramOutcomesTests.test_bajo_el_minimo_hay_conteos_pero_no_tasas,CP-NLP-015,APROBADO,bajo el minimo hay conteos pero no tasas
+OE5 OE6,RF-014,71,Aserciones del caso test_program_outcomes.ProgramOutcomesTests.test_con_muestra_suficiente_calcula_tasa_tiempos_y_afinidad,CP-NLP-016,APROBADO,con muestra suficiente calcula tasa tiempos y afinidad
+OE5 OE6,RF-014,71,Aserciones del caso test_program_outcomes.ProgramOutcomesTests.test_sin_postulaciones_solo_hay_ceros_y_ninguna_tasa,CP-NLP-017,APROBADO,sin postulaciones solo hay ceros y ninguna tasa
+OE5 OE6,RF-014,71,Aserciones del caso test_program_outcomes.ProgramOutcomesTests.test_un_egresado_con_varias_postulaciones_cuenta_una_vez,CP-NLP-018,APROBADO,un egresado con varias postulaciones cuenta una vez
+OE6,RF-009,70,Aserciones del caso test_public_vacancy_routes.PublicRoutesTests.test_las_rutas_publicas_responden_sin_sesion,CP-VAC-020,APROBADO,las rutas publicas responden sin sesion
+OE6,RF-009,70,Aserciones del caso test_public_vacancy_routes.PublicRoutesTests.test_listado_y_detalle_reciben_la_sesion_opcional,CP-VAC-021,APROBADO,listado y detalle reciben la sesion opcional
+OE6,RF-035,74,Aserciones del caso test_registration_consent.ConsentTest.test_la_autorizacion_no_viene_dada_y_sin_ella_no_se_toca_la_base,CP-PRIV-005,APROBADO,la autorizacion no viene dada y sin ella no se toca la base
+OE3 OE6,RF-011,70,Aserciones del caso test_semantic_match.TestMatchVectorial.test_las_blandas_no_se_emparejan_por_coseno,CP-MATCH-003,APROBADO,las blandas no se emparejan por coseno
+OE3 OE6,RF-011,70,Aserciones del caso test_semantic_match.TestMatchVectorial.test_requisito_con_otra_redaccion_se_cubre_por_coseno,CP-MATCH-004,APROBADO,requisito con otra redaccion se cubre por coseno
+OE3 OE6,RF-011,70,Aserciones del caso test_semantic_match.TestMatchVectorial.test_sin_parecido_sigue_faltando,CP-MATCH-005,APROBADO,sin parecido sigue faltando
+OE6,RF-007,69,Aserciones del caso test_superadmin_rejection.RejectionTests.test_approved_company_and_institution_cannot_be_rejected,CP-EMP-034,APROBADO,approved company and institution cannot be rejected
+OE6,RF-013,70,Aserciones del caso test_transactional_notifications.TransactionalNotificationTests.test_all_requested_messages_use_vincula_layout,CP-NOT-015,APROBADO,all requested messages use vincula layout
+OE6,RF-013,70,Aserciones del caso test_transactional_notifications.TransactionalNotificationTests.test_notify_application_created_sends_to_graduate_and_recruiter,CP-NOT-016,APROBADO,notify application created sends to graduate and recruiter
+OE6,RF-013,70,Aserciones del caso test_transactional_notifications.TransactionalNotificationTests.test_returns_false_when_brevo_is_not_configured,CP-NOT-017,APROBADO,returns false when brevo is not configured
+OE6,RF-013,70,Aserciones del caso test_transactional_notifications.TransactionalNotificationTests.test_sends_with_brevo_when_api_key_is_set,CP-NOT-018,APROBADO,sends with brevo when api key is set
+OE6,RF-008,70,Aserciones del caso test_vacancy_update.VacancyUpdateTests.test_rejects_foreign_site_and_empty_owner,CP-VAC-022,APROBADO,rejects foreign site and empty owner
+OE6,RF-008,70,Aserciones del caso test_vacancy_update.VacancyUpdateTests.test_saves_site_owner_and_skills_keeping_existing_links,CP-VAC-023,APROBADO,saves site owner and skills keeping existing links
+OE6,RF-008,70,Aserciones del caso test_vacancy_update.VacancyUpdateTests.test_untouched_fields_stay_and_null_salary_clears_it,CP-VAC-024,APROBADO,untouched fields stay and null salary clears it
+OE6,RF-001,68,Aserciones del caso tests_integration.test_activacion.Activacion.test_no_entra_hasta_activar_y_el_enlace_no_es_una_sesion,CP-AUT-009,APROBADO,no entra hasta activar y el enlace no es una sesion
+OE6,RF-001,68,Aserciones del caso tests_integration.test_activacion.Activacion.test_recuperar_la_contrasena_tambien_activa,CP-AUT-010,APROBADO,recuperar la contrasena tambien activa
+OE6,RF-022,72,Aserciones del caso tests_integration.test_convenios_varios.ConveniosVarios.test_dos_convenios_con_la_misma_ies_y_nombres_distintos,CP-EMP-035,APROBADO,dos convenios con la misma ies y nombres distintos
+OE6,RF-019,71,Aserciones del caso tests_integration.test_embudo.Embudo.test_alcance_visitas_y_conversion_sin_identificar_a_nadie,CP-POST-014,APROBADO,alcance visitas y conversion sin identificar a nadie
+OE6,RF-031,73,Aserciones del caso tests_integration.test_favoritas.Favoritas.test_privada_persistente_y_sin_postulacion,CP-VAC-025,APROBADO,privada persistente y sin postulacion
+OE6,RNF-006,79,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Auditoria.test_cambios_de_estado_de_empresa_vacante_y_postulacion_quedan_auditados,CP-SEG-005,APROBADO,cambios de estado de empresa vacante y postulacion quedan auditados
+OE6,RNF-006,79,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Auditoria.test_eventos_json_utc_con_ip_y_sin_secretos,CP-SEG-006,APROBADO,eventos json utc con ip y sin secretos
+OE6,RNF-006,79,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Auditoria.test_la_aplicacion_restringida_sigue_usando_tablas_con_seguridad_por_filas,CP-SEG-007,APROBADO,la aplicacion restringida sigue usando tablas con seguridad por filas
+OE6,RNF-006,79,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Auditoria.test_la_identidad_de_la_aplicacion_solo_puede_agregar,CP-SEG-008,APROBADO,la identidad de la aplicacion solo puede agregar
+OE6,RF-023,72,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Permisos.test_afinidad_exige_rol_y_pertenencia,CP-SEG-009,APROBADO,afinidad exige rol y pertenencia
+OE6,RF-023,72,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Permisos.test_extraccion_de_pensum_ya_no_es_publica,CP-SEG-010,APROBADO,extraccion de pensum ya no es publica
+OE6,RNF-004,79,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Sesiones.test_cookie_expiracion_rotacion_reutilizacion_y_salida,CP-AUT-011,APROBADO,cookie expiracion rotacion reutilizacion y salida
+OE6,RF-036,74,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Sesiones.test_cookie_expiracion_rotacion_reutilizacion_y_salida,CP-AUT-011,APROBADO,cookie expiracion rotacion reutilizacion y salida
+OE6,RNF-004,79,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Sesiones.test_google_conserva_el_acceso_y_entrega_cookie,CP-AUT-012,APROBADO,google conserva el acceso y entrega cookie
+OE6,RNF-004,79,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Sesiones.test_suspension_impide_renovar,CP-AUT-013,APROBADO,suspension impide renovar
+OE6,RNF-013,82,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Supresion.test_asesor_y_admin_de_empresa_se_disocian_sin_borrar_la_entidad,CP-PRIV-006,APROBADO,asesor y admin de empresa se disocian sin borrar la entidad
+OE6,RNF-013,82,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Supresion.test_descarga_por_rol_sin_datos_ajenos,CP-PRIV-007,APROBADO,descarga por rol sin datos ajenos
+OE6,RNF-013,82,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Supresion.test_egresado_borra_sus_archivos_y_no_toca_al_otro_candidato,CP-PRIV-008,APROBADO,egresado borra sus archivos y no toca al otro candidato
+OE6,RNF-013,82,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Supresion.test_reclutador_con_una_vacante_y_dos_candidatos,CP-PRIV-009,APROBADO,reclutador con una vacante y dos candidatos
+OE6,RNF-013,82,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Supresion.test_si_storage_falla_el_tramite_queda_abierto,CP-PRIV-010,APROBADO,si storage falla el tramite queda abierto
+OE6,RNF-013,82,Aserciones del caso tests_integration.test_privacidad_sesiones_auditoria.Supresion.test_superadmin_queda_rechazado_con_constancia,CP-PRIV-011,APROBADO,superadmin queda rechazado con constancia
+OE3 OE6,RF-011,70,Aserciones del caso tests_integration.test_recomendador_filtros.Filtros.test_encuentra_una_oferta_situada_despues_de_las_primeras_50,CP-MATCH-006,APROBADO,encuentra una oferta situada despues de las primeras 50
+OE3 OE6,RF-011,70,Aserciones del caso tests_integration.test_recomendador_filtros.Vectores.test_coseno_en_el_calculo_que_ve_el_usuario_y_actualizacion,CP-MATCH-007,APROBADO,coseno en el calculo que ve el usuario y actualizacion
+OE3 OE6,RF-011,70,Aserciones del caso tests_integration.test_recomendador_filtros.Vectores.test_proveedor_caido_declara_solo_reglas_y_postular_sigue_funcionando,CP-MATCH-008,APROBADO,proveedor caido declara solo reglas y postular sigue funcionando
+OE3 OE6,RF-011,70,Aserciones del caso tests_integration.test_recomendador_filtros.Vectores.test_supresion_borra_el_vector_del_titular,CP-MATCH-009,APROBADO,supresion borra el vector del titular
+OE6,RF-022,72,Aserciones del caso tests_integration.test_vencimientos.Vencimientos.test_avisa_a_las_dos_partes_una_sola_vez,CP-NOT-019,APROBADO,avisa a las dos partes una sola vez
+OE6,RF-017,71,Aserciones del caso closingDate.test.mjs / U:\\Bolsa_de_empleo\\frontend\\tests\\closingDate.test.mjs,CP-VAC-026,APROBADO,U:\\Bolsa_de_empleo\\frontend\\tests\\closingDate.test.mjs
+OE4 OE6,RF-038,75,Aserciones del caso cvSuggestions.test.mjs / solo sugiere lo que no está en el perfil y respeta el máximo de habilidades,CP-RAG-024,APROBADO,solo sugiere lo que no está en el perfil y respeta el máximo de habilidades
+OE4 OE6,RF-038,75,Aserciones del caso cvSuggestions.test.mjs / propone la experiencia leída y la guarda en la trayectoria con el formato del formulario,CP-RAG-025,APROBADO,propone la experiencia leída y la guarda en la trayectoria con el formato del formulario
+OE5 OE6,RF-015,71,Aserciones del caso excelExport.test.mjs / nombres de hoja y de archivo seguros,CP-REP-001,APROBADO,nombres de hoja y de archivo seguros
+OE5 OE6,RF-015,71,Aserciones del caso excelExport.test.mjs / resumen de plataforma: omite los indicadores que no cargaron,CP-REP-002,APROBADO,resumen de plataforma: omite los indicadores que no cargaron
+OE5 OE6,RF-015,71,Aserciones del caso excelExport.test.mjs / métricas por periodo: totales y fila de crecimiento,CP-REP-003,APROBADO,métricas por periodo: totales y fila de crecimiento
+OE5 OE6,RF-015,71,"Aserciones del caso excelExport.test.mjs / trazabilidad: cinco hojas, semáforo de cobertura y valores con su formato",CP-REP-004,APROBADO,"trazabilidad: cinco hojas, semáforo de cobertura y valores con su formato"
+OE5 OE6,RF-015,71,Aserciones del caso excelExport.test.mjs / trazabilidad con muestra insuficiente: no publica tasas,CP-REP-005,APROBADO,trazabilidad con muestra insuficiente: no publica tasas
+OE5 OE6,RF-015,71,"Aserciones del caso excelExport.test.mjs / vacantes: estados con color, fechas reales y sin fechas inventadas",CP-REP-006,APROBADO,"vacantes: estados con color, fechas reales y sin fechas inventadas"
+OE5 OE6,RF-015,71,Aserciones del caso excelExport.test.mjs / candidatos: afinidad como porcentaje y semáforo,CP-REP-007,APROBADO,candidatos: afinidad como porcentaje y semáforo
+OE5 OE6,RF-015,71,Aserciones del caso excelExport.test.mjs / una tabla vacía muestra un aviso en vez de quedar en blanco,CP-REP-008,APROBADO,una tabla vacía muestra un aviso en vez de quedar en blanco
+OE5 OE6,RF-015,71,Aserciones del caso excelExport.test.mjs / un texto que parece fórmula se guarda como texto,CP-REP-009,APROBADO,un texto que parece fórmula se guarda como texto
+OE5 OE6,RF-015,71,Aserciones del caso excelExport.test.mjs / membrete institucional: datos registrados en cada hoja y logo solo si existe,CP-REP-010,APROBADO,membrete institucional: datos registrados en cada hoja y logo solo si existe
+OE6,RF-019,71,Aserciones del caso platformAnalytics.test.mjs / las cifras históricas provienen de los meses consultados y no del rango visible,CP-POST-015,APROBADO,las cifras históricas provienen de los meses consultados y no del rango visible
+OE6,RF-019,71,Aserciones del caso platformAnalytics.test.mjs / sin datos de la API no se dibujan cifras de ejemplo,CP-POST-016,APROBADO,sin datos de la API no se dibujan cifras de ejemplo
+OE6,RNF-004,79,Aserciones del caso session.test.mjs / detecta un token a punto de vencer,CP-AUT-014,APROBADO,detecta un token a punto de vencer
+OE6,RNF-004,79,Aserciones del caso session.test.mjs / renueva antes de pedir y una sola vez para peticiones simultáneas,CP-AUT-015,APROBADO,renueva antes de pedir y una sola vez para peticiones simultáneas
+OE6,RNF-004,79,Aserciones del caso session.test.mjs / tras un 401 renueva y reintenta,CP-AUT-016,APROBADO,tras un 401 renueva y reintenta
+OE6,RNF-004,79,"Aserciones del caso session.test.mjs / si la renovación se rechaza, cierra la sesión",CP-AUT-017,APROBADO,"si la renovación se rechaza, cierra la sesión"
+OE6,RNF-004,79,"Aserciones del caso session.test.mjs / el inicio de sesión envía y recibe la cookie, sin reintentos",CP-AUT-018,APROBADO,"el inicio de sesión envía y recibe la cookie, sin reintentos"
+OE6,RF-008,70,Aserciones del caso vacancyEdit.test.mjs / U:\\Bolsa_de_empleo\\frontend\\tests\\vacancyEdit.test.mjs,CP-VAC-027,APROBADO,U:\\Bolsa_de_empleo\\frontend\\tests\\vacancyEdit.test.mjs
+OE6,RF-008,70,Aserciones del caso vacancySkillSuggestions.test.mjs / el cargo define sugerencias específicas aunque el área sea general,CP-VAC-028,APROBADO,el cargo define sugerencias específicas aunque el área sea general
+OE6,RF-008,70,"Aserciones del caso vacancySkillSuggestions.test.mjs / las carreras de la vacante amplían las sugerencias y ""sistemas"" suelto no la vuelve de software",CP-VAC-029,APROBADO,"las carreras de la vacante amplían las sugerencias y ""sistemas"" suelto no la vuelve de software"
+OE6,RF-008,70,Aserciones del caso vacancySkillSuggestions.test.mjs / el área orienta si el cargo no tiene especialidad y no se inventan requisitos sin contexto,CP-VAC-030,APROBADO,el área orienta si el cargo no tiene especialidad y no se inventan requisitos sin contexto
+OE6,RNF-011,81,Recuperar las tres líneas de referencia y marca final de cada CV. P95 ≤ 5 s,CP-ARCH-005,APROBADO,"Extracción de texto, ronda 1"
+OE6,RNF-011,81,Recuperar las tres líneas de referencia y marca final de cada CV. P95 ≤ 5 s,CP-ARCH-006,APROBADO,"Extracción de texto, ronda 2"
+OE6,RNF-011,81,Recuperar las tres líneas de referencia y marca final de cada CV. P95 ≤ 5 s,CP-ARCH-007,APROBADO,"Extracción de texto, ronda 3"
+OE6,RF-005,69,Rechazar entrada inválida con HTTPException 400,CP-ARCH-008,APROBADO,vacio
+OE6,RF-005,69,Rechazar entrada inválida con HTTPException 400,CP-ARCH-009,APROBADO,extension_falsa
+OE6,RF-005,69,Rechazar entrada inválida con HTTPException 400,CP-ARCH-010,APROBADO,truncado
+OE6,RF-040,76,Identificar 4 semestres y 24 entradas impresas (se repiten 8 nombres),CP-ARCH-011,APROBADO,"Lectura de 24 entradas de asignaturas, texto"
+OE6,RF-040,76,Identificar 4 semestres y 24 entradas impresas (se repiten 8 nombres),CP-ARCH-012,APROBADO,"Lectura de 24 entradas de asignaturas, ocr"
+OE5 OE6,RF-027,73,Completar cada extracción en menos de 5 s,CP-NLP-019,APROBADO,"Procesamiento de un fragmento de vacante por llamada, 20 textos"
+OE1 OE2 OE6,RNF-001,78,Ausencia de ciclos entre módulos de dominio,CP-DOC-001,FALLIDO,Dependencias entre dominios del backend
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-001,APROBADO,Chrome 320px /login
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-001,APROBADO,Chrome 320px /login
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-002,APROBADO,Chrome 320px /registro-egresado
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-002,APROBADO,Chrome 320px /registro-egresado
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-003,APROBADO,Chrome 768px /login
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-003,APROBADO,Chrome 768px /login
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-004,APROBADO,Chrome 768px /registro-egresado
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-004,APROBADO,Chrome 768px /registro-egresado
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-005,APROBADO,Chrome 1440px /login
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-005,APROBADO,Chrome 1440px /login
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-006,APROBADO,Chrome 1440px /registro-egresado
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-006,APROBADO,Chrome 1440px /registro-egresado
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-007,APROBADO,Edge 320px /login
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-007,APROBADO,Edge 320px /login
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-008,APROBADO,Edge 320px /registro-egresado
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-008,APROBADO,Edge 320px /registro-egresado
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-009,APROBADO,Edge 768px /login
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-009,APROBADO,Edge 768px /login
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-010,APROBADO,Edge 768px /registro-egresado
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-010,APROBADO,Edge 768px /registro-egresado
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-011,APROBADO,Edge 1440px /login
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-011,APROBADO,Edge 1440px /login
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-012,APROBADO,Edge 1440px /registro-egresado
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-012,APROBADO,Edge 1440px /registro-egresado
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-013,APROBADO,Chromium 320px /login
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-013,APROBADO,Chromium 320px /login
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-014,APROBADO,Chromium 320px /registro-egresado
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-014,APROBADO,Chromium 320px /registro-egresado
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-015,APROBADO,Chromium 768px /login
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-015,APROBADO,Chromium 768px /login
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-016,APROBADO,Chromium 768px /registro-egresado
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-016,APROBADO,Chromium 768px /registro-egresado
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-017,APROBADO,Chromium 1440px /login
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-017,APROBADO,Chromium 1440px /login
+OE2 OE6,RNF-008,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-018,APROBADO,Chromium 1440px /registro-egresado
+OE2 OE6,RNF-009,80,Campos visibles sin desborde horizontal ni excepciones de JavaScript,CP-ACC-018,APROBADO,Chromium 1440px /registro-egresado
+OE6,RF-014,71,Ver sección de resultados del programa o primera vacante sintética,CP-REN-001,APROBADO,Navegación autenticada admin_ies
+OE6,RF-009,70,Ver sección de resultados del programa o primera vacante sintética,CP-REN-002,APROBADO,Navegación autenticada egresado
+OE6,RF-009,70,Máximo HTTP entre consulta y recepción por debajo del criterio,CP-REN-003,APROBADO,catalogo ronda 1
+OE6,RF-009,70,Máximo HTTP entre consulta y recepción por debajo del criterio,CP-REN-004,APROBADO,catalogo ronda 2
+OE6,RF-009,70,Máximo HTTP entre consulta y recepción por debajo del criterio,CP-REN-005,APROBADO,catalogo ronda 3
+OE6,RF-028,73,Máximo HTTP entre consulta y recepción por debajo del criterio,CP-REN-006,APROBADO,modalidad ronda 1
+OE6,RF-028,73,Máximo HTTP entre consulta y recepción por debajo del criterio,CP-REN-007,APROBADO,modalidad ronda 2
+OE6,RF-028,73,Máximo HTTP entre consulta y recepción por debajo del criterio,CP-REN-008,APROBADO,modalidad ronda 3
+OE6,RF-011,70,P95 del tramo vectorial por debajo del criterio,CP-REN-009,APROBADO,recomendaciones ronda 1
+OE6,RF-011,70,P95 del tramo vectorial por debajo del criterio,CP-REN-010,APROBADO,recomendaciones ronda 2
+OE6,RF-011,70,P95 del tramo vectorial por debajo del criterio,CP-REN-011,APROBADO,recomendaciones ronda 3
+OE6,RF-009,70,Verificar que cada respuesta contenga vacantes y que el filtro corresponda,CP-REN-012,APROBADO,Carga local con 1 usuarios
+OE6,RF-028,73,Verificar que cada respuesta contenga vacantes y que el filtro corresponda,CP-REN-012,APROBADO,Carga local con 1 usuarios
+OE6,RF-009,70,Verificar que cada respuesta contenga vacantes y que el filtro corresponda,CP-REN-013,APROBADO,Carga local con 5 usuarios
+OE6,RF-028,73,Verificar que cada respuesta contenga vacantes y que el filtro corresponda,CP-REN-013,APROBADO,Carga local con 5 usuarios
+OE6,RF-009,70,Verificar que cada respuesta contenga vacantes y que el filtro corresponda,CP-REN-014,APROBADO,Carga local con 10 usuarios
+OE6,RF-028,73,Verificar que cada respuesta contenga vacantes y que el filtro corresponda,CP-REN-014,APROBADO,Carga local con 10 usuarios
+OE6,RNF-003,78,Costo mínimo 8 y coincidencia solo con el texto original,CP-AUT-019,APROBADO,Costo de bcrypt y comprobación de credenciales
+OE6,RF-021,72,HTTP 200 y registro recuperable,CP-PERF-014,APROBADO,Guardar formación complementaria y leerla en una nueva solicitud
+OE6,RF-020,72,Rechazar el intervalo y conservar el estado anterior,CP-PERF-015,APROBADO,Experiencia con fecha de fin anterior al inicio
+OE6,RNF-007,79,Rechazar el intervalo y conservar el estado anterior,CP-PERF-015,APROBADO,Experiencia con fecha de fin anterior al inicio
+OE6,RF-033,74,El nombre oficial se conserva al actualizar datos editables,CP-PERF-016,APROBADO,Origen de la institución del historial académico
+OE6,RF-010,70,Una postulación persistida y segunda petición rechazada,CP-POST-017,APROBADO,Postular dos veces a la misma vacante
+OE6,RF-018,71,Leer exactamente una entrada del titular,CP-POST-018,APROBADO,La nueva postulación aparece en el historial del egresado
+OE6,RF-026,73,Rechazar monto negativo y preservar el salario,CP-VAC-031,APROBADO,Salario mínimo negativo en edición de vacante
+OE6,RNF-007,79,Rechazar monto negativo y preservar el salario,CP-VAC-031,APROBADO,Salario mínimo negativo en edición de vacante
+OE6,RF-032,74,Fase entrevista persistida y candidato identificable en el tablero,CP-POST-019,APROBADO,Cambio de fase y lectura posterior del tablero
+OE6,RF-030,73,"Puntajes 0, 20, 0 y 35 en los cuatro perfiles",CP-PERF-017,APROBADO,Cálculo ponderado de completitud
+OE6,RF-013,70,Una plantilla entregada al buzón local del egresado del caso,CP-NOT-020,APROBADO,Correo de cambio de fase al egresado
+OE6,RF-024,72,El correo contiene la retroalimentación que escribió el reclutador,CP-POST-020,APROBADO,Retroalimentación escrita al confirmar descarte
+OE2 OE6,RF-034,74,Abrir con Enter y cerrar con Espacio la primera pregunta del rol,CP-ACC-019,APROBADO,Acordeón FAQ de egresado_a
+OE2 OE6,RNF-008,80,Abrir con Enter y cerrar con Espacio la primera pregunta del rol,CP-ACC-019,APROBADO,Acordeón FAQ de egresado_a
+OE2 OE6,RF-034,74,Abrir con Enter y cerrar con Espacio la primera pregunta del rol,CP-ACC-020,APROBADO,Acordeón FAQ de reclutador
+OE2 OE6,RNF-008,80,Abrir con Enter y cerrar con Espacio la primera pregunta del rol,CP-ACC-020,APROBADO,Acordeón FAQ de reclutador
+OE2 OE6,RF-034,74,Abrir con Enter y cerrar con Espacio la primera pregunta del rol,CP-ACC-021,APROBADO,Acordeón FAQ de admin_empresa
+OE2 OE6,RNF-008,80,Abrir con Enter y cerrar con Espacio la primera pregunta del rol,CP-ACC-021,APROBADO,Acordeón FAQ de admin_empresa
+OE2 OE6,RF-034,74,Abrir con Enter y cerrar con Espacio la primera pregunta del rol,CP-ACC-022,APROBADO,Acordeón FAQ de admin_ies
+OE2 OE6,RNF-008,80,Abrir con Enter y cerrar con Espacio la primera pregunta del rol,CP-ACC-022,APROBADO,Acordeón FAQ de admin_ies
+OE2 OE6,RF-034,74,Abrir con Enter y cerrar con Espacio la primera pregunta del rol,CP-ACC-023,APROBADO,Acordeón FAQ de asesor_ies
+OE2 OE6,RNF-008,80,Abrir con Enter y cerrar con Espacio la primera pregunta del rol,CP-ACC-023,APROBADO,Acordeón FAQ de asesor_ies
+OE2 OE6,RF-034,74,Abrir con Enter y cerrar con Espacio la primera pregunta del rol,CP-ACC-024,APROBADO,Acordeón FAQ de super
+OE2 OE6,RNF-008,80,Abrir con Enter y cerrar con Espacio la primera pregunta del rol,CP-ACC-024,APROBADO,Acordeón FAQ de super
+OE3 OE6,RF-011,70,Etiquetas previas y salida del proveedor real,CP-MATCH-010,BLOQUEADO,Pertinencia de embeddings en las 100 parejas
+OE4 OE6,RF-037,74,Contrastar cada afirmación y turno con sus fuentes,CP-RAG-026,BLOQUEADO,Evaluación de 20 respuestas de referencia y entrevistas
+OE4 OE6,RF-038,75,Contrastar cada afirmación y turno con sus fuentes,CP-RAG-026,BLOQUEADO,Evaluación de 20 respuestas de referencia y entrevistas
+OE4 OE6,RF-039,75,Contrastar cada afirmación y turno con sus fuentes,CP-RAG-026,BLOQUEADO,Evaluación de 20 respuestas de referencia y entrevistas
+OE5 OE6,RF-041,76,Contrastar extracciones con anotaciones de los autores,CP-NLP-020,BLOQUEADO,Precisión de habilidades y brechas de cinco planes
+OE5 OE6,RF-027,73,Contrastar extracciones con anotaciones de los autores,CP-NLP-020,BLOQUEADO,Precisión de habilidades y brechas de cinco planes
+OE2 OE6,RNF-009,80,Ejecutar ambas versiones estables de los cuatro navegadores,CP-COMP-001,BLOQUEADO,"Versiones pendientes de Firefox, Safari, Chrome y Edge"
+OE5 OE6,RF-015,71,Abrir y contrastar las hojas y celdas en Excel de escritorio,CP-REP-011,BLOQUEADO,Apertura manual de Excel
+OE6,RF-013,70,Recibir el correo transaccional en un buzón de pruebas y relacionarlo con el evento,CP-NOT-021,BLOQUEADO,Entrega real al destinatario
+OE2 OE6,RNF-008,80,"Completar recorrido de teclado, contraste y revisión de criterios aplicables por pantalla",CP-ACC-025,NO_EJECUTADO,Revisión manual completa de accesibilidad
+OE2 OE6,RF-034,74,"Completar recorrido de teclado, contraste y revisión de criterios aplicables por pantalla",CP-ACC-025,NO_EJECUTADO,Revisión manual completa de accesibilidad
+OE6,RNF-002,78,Verificar los controles de transporte en un destino de ensayo equivalente,CP-SEG-011,BLOQUEADO,Configuración de transporte del despliegue
+OE1 OE2 OE6,RF-006,69,Definición institucional coherente de quién puede aprobar,CP-DOC-002,BLOQUEADO,Rol que aprueba el alta empresarial
+OE1 OE2 OE6,RF-007,69,Definición institucional coherente de quién puede aprobar,CP-DOC-002,BLOQUEADO,Rol que aprueba el alta empresarial
+OE2 OE6,RNF-008,80,"Registrar resultados individuales, tiempo, errores y asistencia",CP-INT-001,BLOQUEADO,Sesiones internas de interacción de los dos autores

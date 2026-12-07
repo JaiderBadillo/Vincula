@@ -1,0 +1,17 @@
+[
+  {
+    "nombre": "vacio",
+    "esperado": 400,
+    "obtenido": 400
+  },
+  {
+    "nombre": "extension_falsa",
+    "esperado": 400,
+    "obtenido": 400
+  },
+  {
+    "nombre": "truncado",
+    "esperado": 400,
+    "obtenido": 400
+  }
+]

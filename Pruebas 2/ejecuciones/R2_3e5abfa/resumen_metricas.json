@@ -1,0 +1,254 @@
+{
+  "estados": {
+    "APROBADO": 365,
+    "FALLIDO": 1,
+    "BLOQUEADO": 9,
+    "NO_EJECUTADO": 1
+  },
+  "casos": 376,
+  "suites": {
+    "backend": {
+      "APROBADO": 248
+    },
+    "integracion": {
+      "APROBADO": 30
+    },
+    "frontend": {
+      "APROBADO": 29
+    }
+  },
+  "series": [
+    {
+      "n": 20,
+      "min_ms": 4.028500000003987,
+      "mediana_ms": 8.184149999976853,
+      "p95_ms": 12.396800000033181,
+      "max_ms": 12.810900000090442,
+      "operacion": "CV",
+      "ronda": 1,
+      "errores": 0
+    },
+    {
+      "n": 20,
+      "min_ms": 4.047000000014123,
+      "mediana_ms": 9.40590000004704,
+      "p95_ms": 40.772700000047735,
+      "max_ms": 42.74499999996806,
+      "operacion": "CV",
+      "ronda": 2,
+      "errores": 0
+    },
+    {
+      "n": 20,
+      "min_ms": 4.095399999982874,
+      "mediana_ms": 8.704249999993863,
+      "p95_ms": 12.678899999968962,
+      "max_ms": 13.22010000001228,
+      "operacion": "CV",
+      "ronda": 3,
+      "errores": 0
+    },
+    {
+      "n": 20,
+      "min_ms": 0.5022000000280968,
+      "mediana_ms": 0.960350000013932,
+      "p95_ms": 1.3910000000123546,
+      "max_ms": 12.95859999993354,
+      "operacion": "NLP",
+      "ronda": 1,
+      "errores": 0
+    },
+    {
+      "n": 10,
+      "min_ms": 341.70000000006985,
+      "mediana_ms": 413.5999999999767,
+      "p95_ms": 1043.0999999999767,
+      "max_ms": 1043.0999999999767,
+      "operacion": "Pantalla admin_ies",
+      "ronda": 1,
+      "errores": 0
+    },
+    {
+      "n": 10,
+      "min_ms": 312.0999999999767,
+      "mediana_ms": 333.6499999999651,
+      "p95_ms": 600.5,
+      "max_ms": 600.5,
+      "operacion": "Pantalla egresado",
+      "ronda": 1,
+      "errores": 0
+    },
+    {
+      "n": 100,
+      "min_ms": 14.742,
+      "mediana_ms": 16.360500000000002,
+      "p95_ms": 21.482,
+      "max_ms": 83.535,
+      "operacion": "HTTP catalogo",
+      "ronda": 1,
+      "errores": 0
+    },
+    {
+      "n": 100,
+      "min_ms": 14.138,
+      "mediana_ms": 16.4005,
+      "p95_ms": 20.284,
+      "max_ms": 32.082,
+      "operacion": "HTTP catalogo",
+      "ronda": 2,
+      "errores": 0
+    },
+    {
+      "n": 100,
+      "min_ms": 13.842,
+      "mediana_ms": 15.990000000000002,
+      "p95_ms": 19.653,
+      "max_ms": 88.016,
+      "operacion": "HTTP catalogo",
+      "ronda": 3,
+      "errores": 0
+    },
+    {
+      "n": 100,
+      "min_ms": 13.009,
+      "mediana_ms": 14.3155,
+      "p95_ms": 16.541,
+      "max_ms": 18.288,
+      "operacion": "HTTP modalidad",
+      "ronda": 1,
+      "errores": 0
+    },
+    {
+      "n": 100,
+      "min_ms": 13.123,
+      "mediana_ms": 14.539,
+      "p95_ms": 17.665,
+      "max_ms": 84.358,
+      "operacion": "HTTP modalidad",
+      "ronda": 2,
+      "errores": 0
+    },
+    {
+      "n": 100,
+      "min_ms": 13.004,
+      "mediana_ms": 14.303,
+      "p95_ms": 16.393,
+      "max_ms": 19.276,
+      "operacion": "HTTP modalidad",
+      "ronda": 3,
+      "errores": 0
+    },
+    {
+      "n": 100,
+      "min_ms": 76.842,
+      "mediana_ms": 84.208,
+      "p95_ms": 99.134,
+      "max_ms": 146.223,
+      "operacion": "HTTP recomendaciones",
+      "ronda": 1,
+      "errores": 0
+    },
+    {
+      "n": 100,
+      "min_ms": 7.69,
+      "mediana_ms": 8.82,
+      "p95_ms": 10.22,
+      "max_ms": 19.38,
+      "operacion": "Tramo vectorial",
+      "ronda": 1,
+      "errores": 0
+    },
+    {
+      "n": 100,
+      "min_ms": 77.005,
+      "mediana_ms": 83.932,
+      "p95_ms": 95.009,
+      "max_ms": 106.779,
+      "operacion": "HTTP recomendaciones",
+      "ronda": 2,
+      "errores": 0
+    },
+    {
+      "n": 100,
+      "min_ms": 7.99,
+      "mediana_ms": 8.67,
+      "p95_ms": 10.23,
+      "max_ms": 23.29,
+      "operacion": "Tramo vectorial",
+      "ronda": 2,
+      "errores": 0
+    },
+    {
+      "n": 100,
+      "min_ms": 77.179,
+      "mediana_ms": 83.2185,
+      "p95_ms": 99.704,
+      "max_ms": 155.295,
+      "operacion": "HTTP recomendaciones",
+      "ronda": 3,
+      "errores": 0
+    },
+    {
+      "n": 100,
+      "min_ms": 8.05,
+      "mediana_ms": 8.5,
+      "p95_ms": 10.51,
+      "max_ms": 13.6,
+      "operacion": "Tramo vectorial",
+      "ronda": 3,
+      "errores": 0
+    },
+    {
+      "n": 115,
+      "min_ms": 15.413,
+      "mediana_ms": 43.368,
+      "p95_ms": 52.459,
+      "max_ms": 66.345,
+      "operacion": "Carga 1 usuarios",
+      "ronda": 1,
+      "errores": 0,
+      "solicitudes_s": 0.9583333333333334
+    },
+    {
+      "n": 564,
+      "min_ms": 16.536,
+      "mediana_ms": 60.633,
+      "p95_ms": 95.867,
+      "max_ms": 205.553,
+      "operacion": "Carga 5 usuarios",
+      "ronda": 1,
+      "errores": 0,
+      "solicitudes_s": 4.7
+    },
+    {
+      "n": 1118,
+      "min_ms": 14.857,
+      "mediana_ms": 67.231,
+      "p95_ms": 124.51,
+      "max_ms": 366.407,
+      "operacion": "Carga 10 usuarios",
+      "ronda": 1,
+      "errores": 0,
+      "solicitudes_s": 9.316666666666666
+    }
+  ],
+  "defectos": [
+    {
+      "id": "D-02",
+      "caso": "CP-DOC-001",
+      "hallazgo": "11 pares de dominios con dependencias mutuas",
+      "impacto": "Se incumple la independencia acíclica entre dominios exigida en RNF-001",
+      "reproducir": "Seguir ambas importaciones de cada par en el inventario",
+      "estado": "Abierto; revisar límites y excepciones",
+      "evidencia": "trazas/arquitectura.json"
+    }
+  ],
+  "requisitos": 54,
+  "clausulas": 104,
+  "mediciones": 3711,
+  "referencias_sin_asociacion_previa": [],
+  "metodo_percentil": "Rango más próximo: posición ceil(0.95*n) ascendente. Latencias de éxitos; errores conservados en trazas y tasa separada.",
+  "tasa_aprobacion_casos": 0.9972677595628415,
+  "avance": 0.973404255319149,
+  "cumplimiento_integral": "NO_DETERMINABLE"
+}

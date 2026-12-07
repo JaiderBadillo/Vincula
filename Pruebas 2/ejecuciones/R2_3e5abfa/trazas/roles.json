@@ -1,0 +1,142 @@
+[
+  {
+    "rol": "admin_ies",
+    "ronda": 1,
+    "navegador": "158.0.8127.38",
+    "ms": 1043.0999999999767,
+    "correcto": true
+  },
+  {
+    "rol": "admin_ies",
+    "ronda": 2,
+    "navegador": "158.0.8127.38",
+    "ms": 405,
+    "correcto": true
+  },
+  {
+    "rol": "admin_ies",
+    "ronda": 3,
+    "navegador": "158.0.8127.38",
+    "ms": 405.5,
+    "correcto": true
+  },
+  {
+    "rol": "admin_ies",
+    "ronda": 4,
+    "navegador": "158.0.8127.38",
+    "ms": 415.4000000000233,
+    "correcto": true
+  },
+  {
+    "rol": "admin_ies",
+    "ronda": 5,
+    "navegador": "158.0.8127.38",
+    "ms": 437.5,
+    "correcto": true
+  },
+  {
+    "rol": "admin_ies",
+    "ronda": 6,
+    "navegador": "158.0.8127.38",
+    "ms": 341.70000000006985,
+    "correcto": true
+  },
+  {
+    "rol": "admin_ies",
+    "ronda": 7,
+    "navegador": "158.0.8127.38",
+    "ms": 421.80000000004657,
+    "correcto": true
+  },
+  {
+    "rol": "admin_ies",
+    "ronda": 8,
+    "navegador": "158.0.8127.38",
+    "ms": 442.19999999995343,
+    "correcto": true
+  },
+  {
+    "rol": "admin_ies",
+    "ronda": 9,
+    "navegador": "158.0.8127.38",
+    "ms": 411.79999999993015,
+    "correcto": true
+  },
+  {
+    "rol": "admin_ies",
+    "ronda": 10,
+    "navegador": "158.0.8127.38",
+    "ms": 409.79999999993015,
+    "correcto": true
+  },
+  {
+    "rol": "egresado",
+    "ronda": 1,
+    "navegador": "158.0.8127.38",
+    "ms": 600.5,
+    "correcto": true
+  },
+  {
+    "rol": "egresado",
+    "ronda": 2,
+    "navegador": "158.0.8127.38",
+    "ms": 320.5999999999767,
+    "correcto": true
+  },
+  {
+    "rol": "egresado",
+    "ronda": 3,
+    "navegador": "158.0.8127.38",
+    "ms": 317.9000000000233,
+    "correcto": true
+  },
+  {
+    "rol": "egresado",
+    "ronda": 4,
+    "navegador": "158.0.8127.38",
+    "ms": 323,
+    "correcto": true
+  },
+  {
+    "rol": "egresado",
+    "ronda": 5,
+    "navegador": "158.0.8127.38",
+    "ms": 339.29999999993015,
+    "correcto": true
+  },
+  {
+    "rol": "egresado",
+    "ronda": 6,
+    "navegador": "158.0.8127.38",
+    "ms": 346.69999999995343,
+    "correcto": true
+  },
+  {
+    "rol": "egresado",
+    "ronda": 7,
+    "navegador": "158.0.8127.38",
+    "ms": 355.30000000004657,
+    "correcto": true
+  },
+  {
+    "rol": "egresado",
+    "ronda": 8,
+    "navegador": "158.0.8127.38",
+    "ms": 351.80000000004657,
+    "correcto": true
+  },
+  {
+    "rol": "egresado",
+    "ronda": 9,
+    "navegador": "158.0.8127.38",
+    "ms": 328,
+    "correcto": true
+  },
+  {
+    "rol": "egresado",
+    "ronda": 10,
+    "navegador": "158.0.8127.38",
+    "ms": 312.0999999999767,
+    "correcto": true
+  }
+]

@@ -1,0 +1,29 @@
+Found 1 warning while optimizing generated CSS:
+
+Ôöé  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+Ôöé  */
+Ôöé   @charset "UTF-8";
+Ôöå           ^-- Unknown at rule: @charset
+Ôöå
+Ôöé   :root,[data-bs-theme=light] {
+Ôöé     --bs-blue: #0d6efd;
+
+
+(!) outDir C:\Users\Jaider\AppData\Local\Temp\vincula_roles_q2bichgv\build is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Program Files\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Se ha forzado la interrupci├│n de una conexi├│n existente por el host remoto

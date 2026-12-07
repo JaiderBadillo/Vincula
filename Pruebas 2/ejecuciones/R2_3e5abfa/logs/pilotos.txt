@@ -1,0 +1,7 @@
+EOF marker not found
+[INFO] 2026-12-01 19:06:50,602 [RapidOCR] base.py:23: Using engine_name: onnxruntime
+[INFO] 2026-12-01 19:06:50,693 [RapidOCR] download_file.py:60: File exists and is valid: C:\Users\Jaider\AppData\Roaming\Python\Python313\site-packages\rapidocr\models\PP-OCRv6_det_small.onnx
+[INFO] 2026-12-01 19:06:50,694 [RapidOCR] main.py:63: Using C:\Users\Jaider\AppData\Roaming\Python\Python313\site-packages\rapidocr\models\PP-OCRv6_det_small.onnx
+[INFO] 2026-12-01 19:06:52,713 [RapidOCR] base.py:23: Using engine_name: onnxruntime
+[INFO] 2026-12-01 19:06:52,778 [RapidOCR] download_file.py:60: File exists and is valid: C:\Users\Jaider\AppData\Roaming\Python\Python313\site-packages\rapidocr\models\PP-OCRv6_rec_small.onnx
+[INFO] 2026-12-01 19:06:52,779 [RapidOCR] main.py:63: Using C:\Users\Jaider\AppData\Roaming\Python\Python313\site-packages\rapidocr\models\PP-OCRv6_rec_small.onnx

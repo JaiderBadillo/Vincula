@@ -1,0 +1,348 @@
+[
+  {
+    "id": "N01",
+    "utc": "2026-12-02T00:06:43.095645+00:00",
+    "ms": 12.95859999993354,
+    "texto": "Buscamos Analista de datos. Se requiere Python y Power BI.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "Python",
+          "evidencia": "Se requiere Python y Power BI."
+        },
+        {
+          "nombre": "Power BI",
+          "evidencia": "Se requiere Python y Power BI."
+        }
+      ],
+      "blandas": []
+    }
+  },
+  {
+    "id": "N02",
+    "utc": "2026-12-02T00:06:43.108635+00:00",
+    "ms": 1.0024000000612432,
+    "texto": "Para el equipo de Analista de datos se valora SQL. Se requiere trabajo en equipo.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "SQL",
+          "evidencia": "Para el equipo de Analista de datos se valora SQL."
+        }
+      ],
+      "blandas": [
+        {
+          "nombre": "Trabajo en equipo",
+          "evidencia": "Se requiere trabajo en equipo."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N03",
+    "utc": "2026-12-02T00:06:43.109648+00:00",
+    "ms": 1.3104999999313804,
+    "texto": "Buscamos Desarrollador web. Se requiere JavaScript y Git.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "JavaScript",
+          "evidencia": "Se requiere JavaScript y Git."
+        },
+        {
+          "nombre": "Git",
+          "evidencia": "Se requiere JavaScript y Git."
+        }
+      ],
+      "blandas": []
+    }
+  },
+  {
+    "id": "N04",
+    "utc": "2026-12-02T00:06:43.110964+00:00",
+    "ms": 0.9806000000480708,
+    "texto": "Para el equipo de Desarrollador web se valora React. Se requiere trabajo en equipo.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "React",
+          "evidencia": "Para el equipo de Desarrollador web se valora React."
+        }
+      ],
+      "blandas": [
+        {
+          "nombre": "Trabajo en equipo",
+          "evidencia": "Se requiere trabajo en equipo."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N05",
+    "utc": "2026-12-02T00:06:43.111948+00:00",
+    "ms": 0.8827999999994063,
+    "texto": "Buscamos Auxiliar contable. Se requiere Excel y Facturación.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "Excel",
+          "evidencia": "Se requiere Excel y Facturación."
+        }
+      ],
+      "blandas": []
+    }
+  },
+  {
+    "id": "N06",
+    "utc": "2026-12-02T00:06:43.112834+00:00",
+    "ms": 0.6195999999363266,
+    "texto": "Para el equipo de Auxiliar contable se valora Contabilidad. Se requiere trabajo en equipo.",
+    "salida": {
+      "tecnicas": [],
+      "blandas": [
+        {
+          "nombre": "Trabajo en equipo",
+          "evidencia": "Se requiere trabajo en equipo."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N07",
+    "utc": "2026-12-02T00:06:43.113457+00:00",
+    "ms": 0.5539999999655265,
+    "texto": "Buscamos Coordinador logístico. Se requiere Inventarios y Logística.",
+    "salida": {
+      "tecnicas": [],
+      "blandas": []
+    }
+  },
+  {
+    "id": "N08",
+    "utc": "2026-12-02T00:06:43.114014+00:00",
+    "ms": 0.9956999999758409,
+    "texto": "Para el equipo de Coordinador logístico se valora Excel. Se requiere trabajo en equipo.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "Excel",
+          "evidencia": "Para el equipo de Coordinador logístico se valora Excel."
+        }
+      ],
+      "blandas": [
+        {
+          "nombre": "Trabajo en equipo",
+          "evidencia": "Se requiere trabajo en equipo."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N09",
+    "utc": "2026-12-02T00:06:43.115012+00:00",
+    "ms": 1.2506000000485074,
+    "texto": "Buscamos Técnico de redes. Se requiere Cisco y Linux.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "Linux",
+          "evidencia": "Se requiere Cisco y Linux."
+        },
+        {
+          "nombre": "Redes",
+          "evidencia": "Buscamos Técnico de redes."
+        }
+      ],
+      "blandas": []
+    }
+  },
+  {
+    "id": "N10",
+    "utc": "2026-12-02T00:06:43.116266+00:00",
+    "ms": 0.9559000000081141,
+    "texto": "Para el equipo de Técnico de redes se valora Redes. Se requiere trabajo en equipo.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "Redes",
+          "evidencia": "Para el equipo de Técnico de redes se valora Redes."
+        }
+      ],
+      "blandas": [
+        {
+          "nombre": "Trabajo en equipo",
+          "evidencia": "Se requiere trabajo en equipo."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N11",
+    "utc": "2026-12-02T00:06:43.117225+00:00",
+    "ms": 1.3910000000123546,
+    "texto": "Buscamos Analista de calidad. Se requiere ISO 9001 y Minitab.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "Minitab",
+          "evidencia": "Se requiere ISO 9001 y Minitab."
+        },
+        {
+          "nombre": "ISO 9001",
+          "evidencia": "Se requiere ISO 9001 y Minitab."
+        }
+      ],
+      "blandas": []
+    }
+  },
+  {
+    "id": "N12",
+    "utc": "2026-12-02T00:06:43.118620+00:00",
+    "ms": 1.2199999999893407,
+    "texto": "Para el equipo de Analista de calidad se valora Control de Calidad. Se requiere trabajo en equipo.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "Control de Calidad",
+          "evidencia": "Para el equipo de Analista de calidad se valora Control de Calidad."
+        }
+      ],
+      "blandas": [
+        {
+          "nombre": "Trabajo en equipo",
+          "evidencia": "Se requiere trabajo en equipo."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N13",
+    "utc": "2026-12-02T00:06:43.119842+00:00",
+    "ms": 0.9243000000651591,
+    "texto": "Buscamos Diseñador mecánico. Se requiere AutoCAD y Metrología.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "AutoCAD",
+          "evidencia": "Se requiere AutoCAD y Metrología."
+        }
+      ],
+      "blandas": []
+    }
+  },
+  {
+    "id": "N14",
+    "utc": "2026-12-02T00:06:43.120769+00:00",
+    "ms": 0.6237000000055559,
+    "texto": "Para el equipo de Diseñador mecánico se valora SolidWorks. Se requiere trabajo en equipo.",
+    "salida": {
+      "tecnicas": [],
+      "blandas": [
+        {
+          "nombre": "Trabajo en equipo",
+          "evidencia": "Se requiere trabajo en equipo."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N15",
+    "utc": "2026-12-02T00:06:43.121396+00:00",
+    "ms": 0.5022000000280968,
+    "texto": "Buscamos Analista comercial. Se requiere Ventas y CRM.",
+    "salida": {
+      "tecnicas": [],
+      "blandas": []
+    }
+  },
+  {
+    "id": "N16",
+    "utc": "2026-12-02T00:06:43.121900+00:00",
+    "ms": 0.971199999980854,
+    "texto": "Para el equipo de Analista comercial se valora Excel. Se requiere trabajo en equipo.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "Excel",
+          "evidencia": "Para el equipo de Analista comercial se valora Excel."
+        }
+      ],
+      "blandas": [
+        {
+          "nombre": "Trabajo en equipo",
+          "evidencia": "Se requiere trabajo en equipo."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N17",
+    "utc": "2026-12-02T00:06:43.122874+00:00",
+    "ms": 0.9648000000197499,
+    "texto": "Buscamos Técnico de soporte. Se requiere Linux y Servicio al cliente.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "Linux",
+          "evidencia": "Se requiere Linux y Servicio al cliente."
+        }
+      ],
+      "blandas": [
+        {
+          "nombre": "Orientación al cliente",
+          "evidencia": "Se requiere Linux y Servicio al cliente."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N18",
+    "utc": "2026-12-02T00:06:43.123841+00:00",
+    "ms": 0.9447000001046035,
+    "texto": "Para el equipo de Técnico de soporte se valora Redes. Se requiere trabajo en equipo.",
+    "salida": {
+      "tecnicas": [
+        {
+          "nombre": "Redes",
+          "evidencia": "Para el equipo de Técnico de soporte se valora Redes."
+        }
+      ],
+      "blandas": [
+        {
+          "nombre": "Trabajo en equipo",
+          "evidencia": "Se requiere trabajo en equipo."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N19",
+    "utc": "2026-12-02T00:06:43.124788+00:00",
+    "ms": 0.5757999999786989,
+    "texto": "Buscamos Analista de talento. Se requiere Selección y Comunicación asertiva.",
+    "salida": {
+      "tecnicas": [],
+      "blandas": [
+        {
+          "nombre": "Comunicación asertiva",
+          "evidencia": "Se requiere Selección y Comunicación asertiva."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N20",
+    "utc": "2026-12-02T00:06:43.125366+00:00",
+    "ms": 0.6157999999913955,
+    "texto": "Para el equipo de Analista de talento se valora Nómina. Se requiere trabajo en equipo.",
+    "salida": {
+      "tecnicas": [],
+      "blandas": [
+        {
+          "nombre": "Trabajo en equipo",
+          "evidencia": "Se requiere trabajo en equipo."
+        }
+      ]
+    }
+  }
+]

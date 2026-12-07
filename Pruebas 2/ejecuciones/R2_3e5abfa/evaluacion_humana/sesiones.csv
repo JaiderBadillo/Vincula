@@ -1,0 +1,13 @@
+﻿autor,observador,tarea,rol,consigna,limite_acordado_s,inicio,fin,duracion_s,desenlace,errores,ayudas,observaciones
+1,2,1,Egresado,Completar perfil y comprobar persistencia,,,,,,,,
+1,2,2,Egresado,Cargar CV y abrirlo,,,,,,,,
+1,2,3,Egresado,Encontrar vacante y verificar postulación,,,,,,,,
+1,2,4,Empresa,Publicar vacante y gestionar candidatura,,,,,,,,
+1,2,5,IES,Revisar plan de estudios y consultar brecha,,,,,,,,
+1,2,6,Egresado,Consultar al Copiloto y cerrar entrevista,,,,,,,,
+2,1,1,Egresado,Completar perfil y comprobar persistencia,,,,,,,,
+2,1,2,Egresado,Cargar CV y abrirlo,,,,,,,,
+2,1,3,Egresado,Encontrar vacante y verificar postulación,,,,,,,,
+2,1,4,Empresa,Publicar vacante y gestionar candidatura,,,,,,,,
+2,1,5,IES,Revisar plan de estudios y consultar brecha,,,,,,,,
+2,1,6,Egresado,Consultar al Copiloto y cerrar entrevista,,,,,,,,

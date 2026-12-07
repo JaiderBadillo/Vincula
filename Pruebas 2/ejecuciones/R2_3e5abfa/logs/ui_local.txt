@@ -1,0 +1,19 @@
+Found 1 warning while optimizing generated CSS:
+
+Ôöé  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+Ôöé  */
+Ôöé   @charset "UTF-8";
+Ôöå           ^-- Unknown at rule: @charset
+Ôöå
+Ôöé   :root,[data-bs-theme=light] {
+Ôöé     --bs-blue: #0d6efd;
+
+
+(!) outDir C:\Users\Jaider\AppData\Local\Temp\vincula_ui_oj3vig28\dist is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

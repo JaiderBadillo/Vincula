@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: solo sugiere lo que no está en el perfil y respeta el máximo de habilidades
+ok 1 - solo sugiere lo que no está en el perfil y respeta el máximo de habilidades
+  ---
+  duration_ms: 5.2557
+  type: 'test'
+  ...
+# Subtest: propone la experiencia leída y la guarda en la trayectoria con el formato del formulario
+ok 2 - propone la experiencia leída y la guarda en la trayectoria con el formato del formulario
+  ---
+  duration_ms: 0.4652
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 76.3751

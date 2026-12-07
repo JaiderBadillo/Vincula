@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: las cifras históricas provienen de los meses consultados y no del rango visible
+ok 1 - las cifras históricas provienen de los meses consultados y no del rango visible
+  ---
+  duration_ms: 2.1829
+  type: 'test'
+  ...
+# Subtest: sin datos de la API no se dibujan cifras de ejemplo
+ok 2 - sin datos de la API no se dibujan cifras de ejemplo
+  ---
+  duration_ms: 1.4946
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73.5587

@@ -1,0 +1,14 @@
+{
+  "estado_http": 200,
+  "eventos": [
+    {
+      "destinatario": "personal_a@prueba.example.com",
+      "asunto": "Actualización de tu postulación · Vincula",
+      "texto": "Tu postulación a Desarrollador Python cambió a la fase Proceso Finalizado.\n\nComentario de la empresa: «Reforzar la documentación de los proyectos presentados.»"
+    }
+  ],
+  "retroalimentacion_aprobada": "Reforzar la documentación de los proyectos presentados.",
+  "entrega_en_red": false,
+  "destino_correcto": true,
+  "texto_en_correo": true
+}

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: nombres de hoja y de archivo seguros
+ok 1 - nombres de hoja y de archivo seguros
+  ---
+  duration_ms: 5.3274
+  type: 'test'
+  ...
+# Subtest: resumen de plataforma: omite los indicadores que no cargaron
+ok 2 - resumen de plataforma: omite los indicadores que no cargaron
+  ---
+  duration_ms: 88.8463
+  type: 'test'
+  ...
+# Subtest: métricas por periodo: totales y fila de crecimiento
+ok 3 - métricas por periodo: totales y fila de crecimiento
+  ---
+  duration_ms: 15.8472
+  type: 'test'
+  ...
+# Subtest: trazabilidad: cinco hojas, semáforo de cobertura y valores con su formato
+ok 4 - trazabilidad: cinco hojas, semáforo de cobertura y valores con su formato
+  ---
+  duration_ms: 36.4694
+  type: 'test'
+  ...
+# Subtest: trazabilidad con muestra insuficiente: no publica tasas
+ok 5 - trazabilidad con muestra insuficiente: no publica tasas
+  ---
+  duration_ms: 30.9855
+  type: 'test'
+  ...
+# Subtest: vacantes: estados con color, fechas reales y sin fechas inventadas
+ok 6 - vacantes: estados con color, fechas reales y sin fechas inventadas
+  ---
+  duration_ms: 15.1831
+  type: 'test'
+  ...
+# Subtest: candidatos: afinidad como porcentaje y semáforo
+ok 7 - candidatos: afinidad como porcentaje y semáforo
+  ---
+  duration_ms: 22.6486
+  type: 'test'
+  ...
+# Subtest: una tabla vacía muestra un aviso en vez de quedar en blanco
+ok 8 - una tabla vacía muestra un aviso en vez de quedar en blanco
+  ---
+  duration_ms: 11.9805
+  type: 'test'
+  ...
+# Subtest: un texto que parece fórmula se guarda como texto
+ok 9 - un texto que parece fórmula se guarda como texto
+  ---
+  duration_ms: 20.9648
+  type: 'test'
+  ...
+# Subtest: membrete institucional: datos registrados en cada hoja y logo solo si existe
+ok 10 - membrete institucional: datos registrados en cada hoja y logo solo si existe
+  ---
+  duration_ms: 70.094
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5216.6131

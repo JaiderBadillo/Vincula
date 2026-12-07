@@ -1,0 +1,22 @@
+[
+  {
+    "escenario": "vacío",
+    "esperado": 0,
+    "obtenido": 0
+  },
+  {
+    "escenario": "con hoja de vida",
+    "esperado": 20,
+    "obtenido": 20
+  },
+  {
+    "escenario": "cuatro habilidades",
+    "esperado": 0,
+    "obtenido": 0
+  },
+  {
+    "escenario": "cinco habilidades y CV",
+    "esperado": 35,
+    "obtenido": 35
+  }
+]

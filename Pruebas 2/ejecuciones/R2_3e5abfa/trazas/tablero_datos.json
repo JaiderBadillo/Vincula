@@ -1,0 +1,102 @@
+[
+  {
+    "ronda": 1,
+    "encabezado_ms": 1043.0999999999767,
+    "datos_verificados_ms": 1080.0999999999767,
+    "postulaciones": 2,
+    "fases": 6,
+    "resultados_http_ms": 183.727,
+    "pertinencia_http_ms": 451.379,
+    "correcto": true
+  },
+  {
+    "ronda": 2,
+    "encabezado_ms": 405,
+    "datos_verificados_ms": 433.5,
+    "postulaciones": 2,
+    "fases": 6,
+    "resultados_http_ms": 35.788,
+    "pertinencia_http_ms": 234.914,
+    "correcto": true
+  },
+  {
+    "ronda": 3,
+    "encabezado_ms": 405.5,
+    "datos_verificados_ms": 432.0999999999767,
+    "postulaciones": 2,
+    "fases": 6,
+    "resultados_http_ms": 34.646,
+    "pertinencia_http_ms": 222.309,
+    "correcto": true
+  },
+  {
+    "ronda": 4,
+    "encabezado_ms": 415.4000000000233,
+    "datos_verificados_ms": 441.80000000004657,
+    "postulaciones": 2,
+    "fases": 6,
+    "resultados_http_ms": 37.6,
+    "pertinencia_http_ms": 225.611,
+    "correcto": true
+  },
+  {
+    "ronda": 5,
+    "encabezado_ms": 437.5,
+    "datos_verificados_ms": 466.30000000004657,
+    "postulaciones": 2,
+    "fases": 6,
+    "resultados_http_ms": 38.184999999999995,
+    "pertinencia_http_ms": 239.144,
+    "correcto": true
+  },
+  {
+    "ronda": 6,
+    "encabezado_ms": 341.70000000006985,
+    "datos_verificados_ms": 370.70000000006985,
+    "postulaciones": 2,
+    "fases": 6,
+    "resultados_http_ms": 50.219,
+    "pertinencia_http_ms": 153.923,
+    "correcto": true
+  },
+  {
+    "ronda": 7,
+    "encabezado_ms": 421.80000000004657,
+    "datos_verificados_ms": 446.80000000004657,
+    "postulaciones": 2,
+    "fases": 6,
+    "resultados_http_ms": 38.135,
+    "pertinencia_http_ms": 241.873,
+    "correcto": true
+  },
+  {
+    "ronda": 8,
+    "encabezado_ms": 442.19999999995343,
+    "datos_verificados_ms": 464.39999999990687,
+    "postulaciones": 2,
+    "fases": 6,
+    "resultados_http_ms": 43.467999999999996,
+    "pertinencia_http_ms": 217.675,
+    "correcto": true
+  },
+  {
+    "ronda": 9,
+    "encabezado_ms": 411.79999999993015,
+    "datos_verificados_ms": 441.19999999995343,
+    "postulaciones": 2,
+    "fases": 6,
+    "resultados_http_ms": 38.657999999999994,
+    "pertinencia_http_ms": 225.606,
+    "correcto": true
+  },
+  {
+    "ronda": 10,
+    "encabezado_ms": 409.79999999993015,
+    "datos_verificados_ms": 436.69999999995343,
+    "postulaciones": 2,
+    "fases": 6,
+    "resultados_http_ms": 38.198,
+    "pertinencia_http_ms": 205.369,
+    "correcto": true
+  }
+]

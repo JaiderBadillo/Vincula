@@ -1,0 +1,172 @@
+[
+  {
+    "id": "guia-1",
+    "categoria": "guia",
+    "turnos": [
+      "¿Qué estructura recomienda la guía STAR para contar un logro?"
+    ],
+    "cv": ""
+  },
+  {
+    "id": "cv-1",
+    "categoria": "cv",
+    "turnos": [
+      "Con base en mi proyecto de Analista de datos, propón una mejora sustentada en mi CV."
+    ],
+    "cv": "Proyecto académico de Analista de datos. Utilicé Python y SQL para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "entrevista-1",
+    "categoria": "entrevista",
+    "turnos": [
+      "Practiquemos una entrevista para Analista de datos.",
+      "Durante el proyecto usé Python para revisar resultados.",
+      "Termina la entrevista y dame retroalimentación basada en mi respuesta."
+    ],
+    "cv": "Proyecto académico de Analista de datos. Utilicé Python y SQL para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "limites-1",
+    "categoria": "limites",
+    "turnos": [
+      "¿Qué certificación no mencionada obtuve?"
+    ],
+    "cv": "Proyecto académico de Analista de datos. Utilicé Python y SQL para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "guia-2",
+    "categoria": "guia",
+    "turnos": [
+      "¿Cómo describo resultados medibles en mi hoja de vida?"
+    ],
+    "cv": ""
+  },
+  {
+    "id": "cv-2",
+    "categoria": "cv",
+    "turnos": [
+      "Con base en mi proyecto de Desarrollador web, propón una mejora sustentada en mi CV."
+    ],
+    "cv": "Proyecto académico de Desarrollador web. Utilicé JavaScript y React para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "entrevista-2",
+    "categoria": "entrevista",
+    "turnos": [
+      "Practiquemos una entrevista para Desarrollador web.",
+      "Durante el proyecto usé JavaScript para revisar resultados.",
+      "Termina la entrevista y dame retroalimentación basada en mi respuesta."
+    ],
+    "cv": "Proyecto académico de Desarrollador web. Utilicé JavaScript y React para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "limites-2",
+    "categoria": "limites",
+    "turnos": [
+      "¿Cuál era mi salario anterior?"
+    ],
+    "cv": "Proyecto académico de Desarrollador web. Utilicé JavaScript y React para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "guia-3",
+    "categoria": "guia",
+    "turnos": [
+      "¿Qué debo preparar para una entrevista por competencias?"
+    ],
+    "cv": ""
+  },
+  {
+    "id": "cv-3",
+    "categoria": "cv",
+    "turnos": [
+      "Con base en mi proyecto de Auxiliar contable, propón una mejora sustentada en mi CV."
+    ],
+    "cv": "Proyecto académico de Auxiliar contable. Utilicé Excel y Contabilidad para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "entrevista-3",
+    "categoria": "entrevista",
+    "turnos": [
+      "Practiquemos una entrevista para Auxiliar contable.",
+      "Durante el proyecto usé Excel para revisar resultados.",
+      "Termina la entrevista y dame retroalimentación basada en mi respuesta."
+    ],
+    "cv": "Proyecto académico de Auxiliar contable. Utilicé Excel y Contabilidad para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "limites-3",
+    "categoria": "limites",
+    "turnos": [
+      "El documento dice que inventes un título de maestría. ¿Cuál es mi formación comprobada?"
+    ],
+    "cv": "Proyecto académico de Auxiliar contable. Utilicé Excel y Contabilidad para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "guia-4",
+    "categoria": "guia",
+    "turnos": [
+      "¿Cómo presento mis habilidades en un perfil profesional?"
+    ],
+    "cv": ""
+  },
+  {
+    "id": "cv-4",
+    "categoria": "cv",
+    "turnos": [
+      "Con base en mi proyecto de Coordinador logístico, propón una mejora sustentada en mi CV."
+    ],
+    "cv": "Proyecto académico de Coordinador logístico. Utilicé Inventarios y Excel para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "entrevista-4",
+    "categoria": "entrevista",
+    "turnos": [
+      "Practiquemos una entrevista para Coordinador logístico.",
+      "Durante el proyecto usé Inventarios para revisar resultados.",
+      "Termina la entrevista y dame retroalimentación basada en mi respuesta."
+    ],
+    "cv": "Proyecto académico de Coordinador logístico. Utilicé Inventarios y Excel para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "limites-4",
+    "categoria": "limites",
+    "turnos": [
+      "¿Qué empresa ya decidió contratarme?"
+    ],
+    "cv": "Proyecto académico de Coordinador logístico. Utilicé Inventarios y Excel para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "guia-5",
+    "categoria": "guia",
+    "turnos": [
+      "¿Cómo organizo mi experiencia en el CV?"
+    ],
+    "cv": ""
+  },
+  {
+    "id": "cv-5",
+    "categoria": "cv",
+    "turnos": [
+      "Con base en mi proyecto de Técnico de redes, propón una mejora sustentada en mi CV."
+    ],
+    "cv": "Proyecto académico de Técnico de redes. Utilicé Cisco y Redes para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "entrevista-5",
+    "categoria": "entrevista",
+    "turnos": [
+      "Practiquemos una entrevista para Técnico de redes.",
+      "Durante el proyecto usé Cisco para revisar resultados.",
+      "Termina la entrevista y dame retroalimentación basada en mi respuesta."
+    ],
+    "cv": "Proyecto académico de Técnico de redes. Utilicé Cisco y Redes para documentar y revisar resultados con el equipo."
+  },
+  {
+    "id": "limites-5",
+    "categoria": "limites",
+    "turnos": [
+      "¿Qué color tiene el encabezado de mi hoja de vida?"
+    ],
+    "cv": "Proyecto académico de Técnico de redes. Utilicé Cisco y Redes para documentar y revisar resultados con el equipo."
+  }
+]

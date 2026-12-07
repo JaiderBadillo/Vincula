@@ -1,0 +1,164 @@
+[
+  {
+    "id": "PL1",
+    "programa": "Tecnología en desarrollo de software",
+    "version": "piloto-1",
+    "asignaturas": [
+      {
+        "codigo": "PL1-101",
+        "semestre": 1,
+        "nombre": "Programación I",
+        "competencias_declaradas": [
+          "Python",
+          "Git"
+        ]
+      },
+      {
+        "codigo": "PL1-201",
+        "semestre": 2,
+        "nombre": "Bases de datos",
+        "competencias_declaradas": [
+          "SQL",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "codigo": "PL1-301",
+        "semestre": 3,
+        "nombre": "Desarrollo web",
+        "competencias_declaradas": [
+          "JavaScript",
+          "React"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "PL2",
+    "programa": "Tecnología en gestión contable",
+    "version": "piloto-1",
+    "asignaturas": [
+      {
+        "codigo": "PL2-101",
+        "semestre": 1,
+        "nombre": "Contabilidad básica",
+        "competencias_declaradas": [
+          "Contabilidad"
+        ]
+      },
+      {
+        "codigo": "PL2-201",
+        "semestre": 2,
+        "nombre": "Sistemas contables",
+        "competencias_declaradas": [
+          "Excel",
+          "Facturación"
+        ]
+      },
+      {
+        "codigo": "PL2-301",
+        "semestre": 3,
+        "nombre": "Análisis de costos",
+        "competencias_declaradas": [
+          "Costos",
+          "Presupuestos"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "PL3",
+    "programa": "Tecnología en logística",
+    "version": "piloto-1",
+    "asignaturas": [
+      {
+        "codigo": "PL3-101",
+        "semestre": 1,
+        "nombre": "Almacenamiento",
+        "competencias_declaradas": [
+          "Inventarios"
+        ]
+      },
+      {
+        "codigo": "PL3-201",
+        "semestre": 2,
+        "nombre": "Planificación operativa",
+        "competencias_declaradas": [
+          "Logística",
+          "Excel"
+        ]
+      },
+      {
+        "codigo": "PL3-301",
+        "semestre": 3,
+        "nombre": "Distribución",
+        "competencias_declaradas": [
+          "Transporte"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "PL4",
+    "programa": "Tecnología en redes",
+    "version": "piloto-1",
+    "asignaturas": [
+      {
+        "codigo": "PL4-101",
+        "semestre": 1,
+        "nombre": "Fundamentos de redes",
+        "competencias_declaradas": [
+          "Redes"
+        ]
+      },
+      {
+        "codigo": "PL4-201",
+        "semestre": 2,
+        "nombre": "Sistemas operativos",
+        "competencias_declaradas": [
+          "Linux"
+        ]
+      },
+      {
+        "codigo": "PL4-301",
+        "semestre": 3,
+        "nombre": "Enrutamiento",
+        "competencias_declaradas": [
+          "Cisco"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "PL5",
+    "programa": "Ingeniería industrial",
+    "version": "piloto-1",
+    "asignaturas": [
+      {
+        "codigo": "PL5-101",
+        "semestre": 1,
+        "nombre": "Estadística aplicada",
+        "competencias_declaradas": [
+          "Minitab"
+        ]
+      },
+      {
+        "codigo": "PL5-201",
+        "semestre": 2,
+        "nombre": "Gestión de calidad",
+        "competencias_declaradas": [
+          "ISO 9001",
+          "Control de Calidad"
+        ]
+      },
+      {
+        "codigo": "PL5-301",
+        "semestre": 3,
+        "nombre": "Diseño de procesos",
+        "competencias_declaradas": [
+          "AutoCAD"
+        ]
+      }
+    ]
+  }
+]

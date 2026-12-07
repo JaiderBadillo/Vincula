@@ -1,0 +1,196 @@
+{
+  "perfiles": [
+    {
+      "id": "P01",
+      "interes": "Analista de datos",
+      "habilidades": [
+        "Python",
+        "SQL"
+      ]
+    },
+    {
+      "id": "P02",
+      "interes": "Desarrollador web",
+      "habilidades": [
+        "JavaScript",
+        "React"
+      ]
+    },
+    {
+      "id": "P03",
+      "interes": "Auxiliar contable",
+      "habilidades": [
+        "Excel",
+        "Contabilidad"
+      ]
+    },
+    {
+      "id": "P04",
+      "interes": "Coordinador logístico",
+      "habilidades": [
+        "Inventarios",
+        "Excel"
+      ]
+    },
+    {
+      "id": "P05",
+      "interes": "Técnico de redes",
+      "habilidades": [
+        "Cisco",
+        "Redes"
+      ]
+    },
+    {
+      "id": "P06",
+      "interes": "Analista de calidad",
+      "habilidades": [
+        "ISO 9001",
+        "Control de Calidad"
+      ]
+    },
+    {
+      "id": "P07",
+      "interes": "Diseñador mecánico",
+      "habilidades": [
+        "AutoCAD",
+        "SolidWorks"
+      ]
+    },
+    {
+      "id": "P08",
+      "interes": "Analista comercial",
+      "habilidades": [
+        "Ventas",
+        "Excel"
+      ]
+    },
+    {
+      "id": "P09",
+      "interes": "Técnico de soporte",
+      "habilidades": [
+        "Linux",
+        "Redes"
+      ]
+    },
+    {
+      "id": "P10",
+      "interes": "Analista de talento",
+      "habilidades": [
+        "Selección",
+        "Nómina"
+      ]
+    }
+  ],
+  "vacantes": [
+    {
+      "id": "V01",
+      "cargo": "Analista de datos",
+      "obligatorias": [
+        "Python",
+        "Power BI"
+      ],
+      "deseables": [
+        "SQL"
+      ]
+    },
+    {
+      "id": "V02",
+      "cargo": "Desarrollador web",
+      "obligatorias": [
+        "JavaScript",
+        "Git"
+      ],
+      "deseables": [
+        "React"
+      ]
+    },
+    {
+      "id": "V03",
+      "cargo": "Auxiliar contable",
+      "obligatorias": [
+        "Excel",
+        "Facturación"
+      ],
+      "deseables": [
+        "Contabilidad"
+      ]
+    },
+    {
+      "id": "V04",
+      "cargo": "Coordinador logístico",
+      "obligatorias": [
+        "Inventarios",
+        "Logística"
+      ],
+      "deseables": [
+        "Excel"
+      ]
+    },
+    {
+      "id": "V05",
+      "cargo": "Técnico de redes",
+      "obligatorias": [
+        "Cisco",
+        "Linux"
+      ],
+      "deseables": [
+        "Redes"
+      ]
+    },
+    {
+      "id": "V06",
+      "cargo": "Analista de calidad",
+      "obligatorias": [
+        "ISO 9001",
+        "Minitab"
+      ],
+      "deseables": [
+        "Control de Calidad"
+      ]
+    },
+    {
+      "id": "V07",
+      "cargo": "Diseñador mecánico",
+      "obligatorias": [
+        "AutoCAD",
+        "Metrología"
+      ],
+      "deseables": [
+        "SolidWorks"
+      ]
+    },
+    {
+      "id": "V08",
+      "cargo": "Analista comercial",
+      "obligatorias": [
+        "Ventas",
+        "CRM"
+      ],
+      "deseables": [
+        "Excel"
+      ]
+    },
+    {
+      "id": "V09",
+      "cargo": "Técnico de soporte",
+      "obligatorias": [
+        "Linux",
+        "Servicio al cliente"
+      ],
+      "deseables": [
+        "Redes"
+      ]
+    },
+    {
+      "id": "V10",
+      "cargo": "Analista de talento",
+      "obligatorias": [
+        "Selección",
+        "Comunicación asertiva"
+      ],
+      "deseables": [
+        "Nómina"
+      ]
+    }
+  ]
+}

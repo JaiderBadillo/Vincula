@@ -1,0 +1,1 @@
+warning: in the working copy of 'frontend/tests/cvSuggestions.test.mjs', LF will be replaced by CRLF the next time Git touches it

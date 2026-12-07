@@ -1,0 +1,602 @@
+[
+  {
+    "documento": "CV01",
+    "paginas": 1,
+    "bytes": 1841,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.500263+00:00",
+    "ms": 5.091900000024907,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV02",
+    "paginas": 2,
+    "bytes": 2772,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.505386+00:00",
+    "ms": 8.181699999909142,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV03",
+    "paginas": 3,
+    "bytes": 3705,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.513583+00:00",
+    "ms": 11.990800000035051,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV04",
+    "paginas": 1,
+    "bytes": 152240,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.525588+00:00",
+    "ms": 4.413799999952062,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV05",
+    "paginas": 2,
+    "bytes": 603311,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.530031+00:00",
+    "ms": 8.186600000044564,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV06",
+    "paginas": 3,
+    "bytes": 1354473,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.538236+00:00",
+    "ms": 12.277100000005703,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV07",
+    "paginas": 1,
+    "bytes": 1840255,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.550525+00:00",
+    "ms": 4.83540000004723,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV08",
+    "paginas": 2,
+    "bytes": 2403861,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.555370+00:00",
+    "ms": 8.470399999964684,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV09",
+    "paginas": 3,
+    "bytes": 3042489,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.563849+00:00",
+    "ms": 12.126299999977164,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV10",
+    "paginas": 1,
+    "bytes": 3904888,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.575983+00:00",
+    "ms": 5.353700000000572,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV11",
+    "paginas": 2,
+    "bytes": 2772,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.581346+00:00",
+    "ms": 8.02129999999579,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV12",
+    "paginas": 3,
+    "bytes": 3705,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.589377+00:00",
+    "ms": 11.601499999983389,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV13",
+    "paginas": 1,
+    "bytes": 1841,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.600987+00:00",
+    "ms": 4.028500000003987,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV14",
+    "paginas": 2,
+    "bytes": 153173,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.605023+00:00",
+    "ms": 8.05579999996553,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV15",
+    "paginas": 3,
+    "bytes": 604243,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.613086+00:00",
+    "ms": 12.810900000090442,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV16",
+    "paginas": 1,
+    "bytes": 1352605,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.625906+00:00",
+    "ms": 4.517700000064906,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV17",
+    "paginas": 2,
+    "bytes": 1841187,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.630432+00:00",
+    "ms": 8.298899999999776,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV18",
+    "paginas": 3,
+    "bytes": 2404795,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.638739+00:00",
+    "ms": 12.396800000033181,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV19",
+    "paginas": 1,
+    "bytes": 3040626,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.651144+00:00",
+    "ms": 4.942200000073171,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV20",
+    "paginas": 2,
+    "bytes": 3905821,
+    "ronda": 1,
+    "utc": "2026-12-02T00:06:48.656098+00:00",
+    "ms": 8.903499999973974,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV01",
+    "paginas": 1,
+    "bytes": 1841,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.665014+00:00",
+    "ms": 4.047000000014123,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV02",
+    "paginas": 2,
+    "bytes": 2772,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.669070+00:00",
+    "ms": 7.9977999999982785,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV03",
+    "paginas": 3,
+    "bytes": 3705,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.677080+00:00",
+    "ms": 18.365299999913987,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV04",
+    "paginas": 1,
+    "bytes": 152240,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.695465+00:00",
+    "ms": 5.7510999999976775,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV05",
+    "paginas": 2,
+    "bytes": 603311,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.701242+00:00",
+    "ms": 8.26069999993706,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV06",
+    "paginas": 3,
+    "bytes": 1354473,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.709518+00:00",
+    "ms": 13.301099999921462,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV07",
+    "paginas": 1,
+    "bytes": 1840255,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.722833+00:00",
+    "ms": 4.8679000000220185,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV08",
+    "paginas": 2,
+    "bytes": 2403861,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.727719+00:00",
+    "ms": 42.74499999996806,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV09",
+    "paginas": 3,
+    "bytes": 3042489,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.770486+00:00",
+    "ms": 40.772700000047735,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV10",
+    "paginas": 1,
+    "bytes": 3904888,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.811295+00:00",
+    "ms": 6.022999999913736,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV11",
+    "paginas": 2,
+    "bytes": 2772,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.817340+00:00",
+    "ms": 13.563100000055783,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV12",
+    "paginas": 3,
+    "bytes": 3705,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.830926+00:00",
+    "ms": 22.63719999996283,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV13",
+    "paginas": 1,
+    "bytes": 1841,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.853595+00:00",
+    "ms": 11.767599999984668,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV14",
+    "paginas": 2,
+    "bytes": 153173,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.865399+00:00",
+    "ms": 8.9284000000589,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV15",
+    "paginas": 3,
+    "bytes": 604243,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.874345+00:00",
+    "ms": 12.414400000011483,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV16",
+    "paginas": 1,
+    "bytes": 1352605,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.886775+00:00",
+    "ms": 4.606700000067576,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV17",
+    "paginas": 2,
+    "bytes": 1841187,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.891398+00:00",
+    "ms": 8.670499999993808,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV18",
+    "paginas": 3,
+    "bytes": 2404795,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.900082+00:00",
+    "ms": 12.487399999940862,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV19",
+    "paginas": 1,
+    "bytes": 3040626,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.912584+00:00",
+    "ms": 4.735299999993003,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV20",
+    "paginas": 2,
+    "bytes": 3905821,
+    "ronda": 2,
+    "utc": "2026-12-02T00:06:48.917335+00:00",
+    "ms": 9.88340000003518,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV01",
+    "paginas": 1,
+    "bytes": 1841,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:48.927232+00:00",
+    "ms": 4.114299999969262,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV02",
+    "paginas": 2,
+    "bytes": 2772,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:48.931359+00:00",
+    "ms": 8.167599999978847,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV03",
+    "paginas": 3,
+    "bytes": 3705,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:48.939540+00:00",
+    "ms": 12.151199999948403,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV04",
+    "paginas": 1,
+    "bytes": 152240,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:48.951708+00:00",
+    "ms": 4.278699999986202,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV05",
+    "paginas": 2,
+    "bytes": 603311,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:48.956001+00:00",
+    "ms": 10.201600000073086,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV06",
+    "paginas": 3,
+    "bytes": 1354473,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:48.966218+00:00",
+    "ms": 12.592199999971854,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV07",
+    "paginas": 1,
+    "bytes": 1840255,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:48.978824+00:00",
+    "ms": 4.637699999989309,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV08",
+    "paginas": 2,
+    "bytes": 2403861,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:48.983474+00:00",
+    "ms": 8.508300000016789,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV09",
+    "paginas": 3,
+    "bytes": 3042489,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:48.991993+00:00",
+    "ms": 13.22010000001228,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV10",
+    "paginas": 1,
+    "bytes": 3904888,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:49.005224+00:00",
+    "ms": 5.009799999925235,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV11",
+    "paginas": 2,
+    "bytes": 2772,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:49.010245+00:00",
+    "ms": 8.003400000006877,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV12",
+    "paginas": 3,
+    "bytes": 3705,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:49.018261+00:00",
+    "ms": 11.602799999991475,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV13",
+    "paginas": 1,
+    "bytes": 1841,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:49.029874+00:00",
+    "ms": 4.095399999982874,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV14",
+    "paginas": 2,
+    "bytes": 153173,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:49.033978+00:00",
+    "ms": 8.911000000011882,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV15",
+    "paginas": 3,
+    "bytes": 604243,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:49.042899+00:00",
+    "ms": 12.333799999964867,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV16",
+    "paginas": 1,
+    "bytes": 1352605,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:49.055247+00:00",
+    "ms": 4.4848000000001775,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV17",
+    "paginas": 2,
+    "bytes": 1841187,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:49.059746+00:00",
+    "ms": 10.92319999997926,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV18",
+    "paginas": 3,
+    "bytes": 2404795,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:49.070683+00:00",
+    "ms": 12.678899999968962,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV19",
+    "paginas": 1,
+    "bytes": 3040626,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:49.083380+00:00",
+    "ms": 4.9909999999044885,
+    "correcto": true,
+    "error": null
+  },
+  {
+    "documento": "CV20",
+    "paginas": 2,
+    "bytes": 3905821,
+    "ronda": 3,
+    "utc": "2026-12-02T00:06:49.088386+00:00",
+    "ms": 8.900199999970937,
+    "correcto": true,
+    "error": null
+  }
+]

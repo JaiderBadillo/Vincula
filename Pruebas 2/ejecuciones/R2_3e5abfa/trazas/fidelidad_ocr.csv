@@ -1,0 +1,25 @@
+﻿semestre,posicion,impreso,reconocido,coincidencia
+1,1,Cálculo Diferencial,Cølculo Diferencial,False
+1,2,Programación de Comput,Programaciøn de Comput,False
+1,3,Bases de Datos,Bases de Datos,True
+1,4,Redes de Datos,Redes de Datos,True
+1,5,Estadística Aplicada,Estadøstica Aplicada,False
+1,6,Gestión de Proyectos,Gestiūn de Proyectos,False
+2,1,Programación de Comput,Programaciøn de Comput,False
+2,2,Bases de Datos,Bases de Datos,True
+2,3,Redes de Datos,Redes de Datos,True
+2,4,Estadística Aplicada,Estadøstica Aplicada,False
+2,5,Gestión de Proyectos,Gestin de Proyectos,False
+2,6,Contabilidad General,Contabilidad General,True
+3,1,Bases de Datos,Bases de Datos,True
+3,2,Redes de Datos,Redes de Datos,True
+3,3,Estadística Aplicada,Estadøstica Aplicada,False
+3,4,Gestión de Proyectos,Gestin de Proyectos,False
+3,5,Contabilidad General,Contabilidad General,True
+3,6,Logística y Suministro,Logøstica y Suministro,False
+4,1,Redes de Datos,Redes de Datos,True
+4,2,Estadística Aplicada,Estadøstica Aplicada,False
+4,3,Gestión de Proyectos,Gestin de Proyectos,False
+4,4,Contabilidad General,Contabilidad General,True
+4,5,Logística y Suministro,Logøstica y Suministro,False
+4,6,Cálculo Diferencial,Clculo Diferencial,False

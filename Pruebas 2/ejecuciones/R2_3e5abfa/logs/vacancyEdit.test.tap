@@ -1,0 +1,17 @@
+TAP version 13
+# vacancyEdit: ok
+# Subtest: U:\\Bolsa_de_empleo\\frontend\\tests\\vacancyEdit.test.mjs
+ok 1 - U:\\Bolsa_de_empleo\\frontend\\tests\\vacancyEdit.test.mjs
+  ---
+  duration_ms: 128.3768
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 136.7594

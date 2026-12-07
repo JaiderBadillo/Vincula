@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: detecta un token a punto de vencer
+ok 1 - detecta un token a punto de vencer
+  ---
+  duration_ms: 15.1371
+  type: 'test'
+  ...
+# Subtest: renueva antes de pedir y una sola vez para peticiones simultáneas
+ok 2 - renueva antes de pedir y una sola vez para peticiones simultáneas
+  ---
+  duration_ms: 20.1425
+  type: 'test'
+  ...
+# Subtest: tras un 401 renueva y reintenta
+ok 3 - tras un 401 renueva y reintenta
+  ---
+  duration_ms: 0.5063
+  type: 'test'
+  ...
+# Subtest: si la renovación se rechaza, cierra la sesión
+ok 4 - si la renovación se rechaza, cierra la sesión
+  ---
+  duration_ms: 0.3412
+  type: 'test'
+  ...
+# Subtest: el inicio de sesión envía y recibe la cookie, sin reintentos
+ok 5 - el inicio de sesión envía y recibe la cookie, sin reintentos
+  ---
+  duration_ms: 0.6455
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 105.8076
