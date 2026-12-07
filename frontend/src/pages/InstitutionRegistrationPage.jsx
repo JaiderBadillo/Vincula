@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { passwordProblem } from '../utils/passwordPolicy.js';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { primaryButton } from '../utils/classes.js';
 import { COLOMBIAN_LOCATIONS } from '../data/profile.js';
@@ -118,7 +119,7 @@ export default function InstitutionRegistrationPage() {
     if (!actaPosesionFile) e.actaPosesion = 'Adjunta el acta de posesión del rector(a) o acuerdo superior.';
     if (!rutFile) e.rut = 'Adjunta el RUT institucional expedido por la DIAN.';
     if (!password) e.password = 'Crea una contraseña.';
-    else if (password.length < 8) e.password = 'Debe tener al menos 8 caracteres.';
+    else if (passwordProblem(password)) e.password = passwordProblem(password);
     if (!confirmPassword) e.confirmPassword = 'Confirma tu contraseña.';
     else if (confirmPassword !== password) e.confirmPassword = 'Las contraseñas no coinciden.';
     if (!juramento) e.juramento = 'Debes declarar la veracidad de la información para radicar la solicitud.';

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { passwordProblem } from '../utils/passwordPolicy.js';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { primaryButton } from '../utils/classes.js';
 import { COLOMBIAN_LOCATIONS } from '../data/profile.js';
@@ -185,7 +186,7 @@ export default function GraduateRegistrationPage() {
     }
     if (!diplomaFile) e.diploma = 'Adjunta tu diploma o acta de grado en PDF.';
     if (!password) e.password = 'Crea una contraseña.';
-    else if (password.length < 8) e.password = 'Debe tener al menos 8 caracteres.';
+    else if (passwordProblem(password)) e.password = passwordProblem(password);
     if (!confirmPassword) e.confirmPassword = 'Confirma tu contraseña.';
     else if (confirmPassword !== password) e.confirmPassword = 'Las contraseñas no coinciden.';
     if (!habeasData) e.habeasData = 'Debes autorizar la verificación de datos para continuar.';

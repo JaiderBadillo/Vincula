@@ -20,6 +20,7 @@ from app.integrations.email_service import EmailService
 from app.integrations.transactional_notifications import send_vincula_email
 from app.modules.iam.activation import PENDING
 from app.models.iam import Usuario, PasswordResetCode
+from app.core.password_policy import StrongPassword
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/recuperar-contrasena", tags=["IAM - Recuperación"])
@@ -34,7 +35,7 @@ class RequestCode(BaseModel):
 class ResetPassword(BaseModel):
     correo: EmailStr
     codigo: str = Field(pattern=r"^\d{6}$")
-    nueva_contrasena: str = Field(min_length=10, max_length=72)
+    nueva_contrasena: StrongPassword
 
 
 def _email_configured() -> bool:

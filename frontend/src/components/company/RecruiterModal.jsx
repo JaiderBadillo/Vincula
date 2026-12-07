@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { passwordProblem } from '../../utils/passwordPolicy.js';
 import { useCompanySites } from '../../hooks/useCompanySites.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -72,7 +73,7 @@ export default function RecruiterModal({ isOpen, onClose, onSave, recruiter, ava
     const next = {};
     if (!form.fullName.trim()) next.fullName = 'Escribe el nombre completo.';
     if (!EMAIL_PATTERN.test(form.email.trim())) next.email = 'Escribe un correo válido.';
-    if ((!recruiter || form.password) && form.password.length < 8) next.password = 'La contraseña debe tener al menos 8 caracteres.';
+    if ((!recruiter || form.password) && passwordProblem(form.password)) next.password = passwordProblem(form.password);
     if ((!recruiter || form.password) && form.password !== form.passwordConfirmation) next.passwordConfirmation = 'Las contraseñas no coinciden.';
     setErrors(next);
     if (Object.keys(next).length > 0) return;

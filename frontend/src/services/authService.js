@@ -53,6 +53,9 @@ function translatePydanticError(err) {
   const msg = String(err.msg || '');
   const ctx = err.ctx || {};
 
+  // Nuestros validadores del servidor (contraseña y otros) ya explican el motivo en español
+  if (type === 'value_error' && msg.startsWith('Value error, ')) return msg.slice('Value error, '.length);
+
   // Validaciones de Contraseña
   if (fieldKey === 'password' || fieldKey === 'contrasena') {
     if (type === 'string_too_short' || msg.includes('at least')) {
@@ -329,7 +332,7 @@ class AuthService {
     formData.append('direccion', data.address?.trim() || '');
     formData.append('telefono', data.companyPhone?.trim() || '');
     formData.append('correo_contacto', (data.recruiterEmail || data.email)?.trim().toLowerCase() || '');
-    formData.append('password', data.password || 'Empresa123*');
+    formData.append('password', data.password || '');
     if (data.website) formData.append('sitio_web', data.website.trim());
 
     // Representante Legal y contacto
@@ -388,7 +391,7 @@ class AuthService {
     formData.append('direccion', data.address?.trim() || '');
     if (data.website) formData.append('sitio_web', data.website.trim());
     formData.append('correo_institucional', data.advisorEmail?.trim().toLowerCase() || '');
-    formData.append('password', data.password || 'IesAdmin123*');
+    formData.append('password', data.password || '');
     formData.append('telefono', data.phone?.trim() || 'No suministrado');
     formData.append('nombre_rector', data.rectorName?.trim() || '');
     formData.append('documento_rector', data.rectorDoc?.trim() || 'No suministrado');
@@ -447,7 +450,7 @@ class AuthService {
       formData.append('numero_documento', data.docNumber?.trim() || '');
       formData.append('nombre_completo', data.fullName?.trim() || '');
       formData.append('correo', data.email?.trim().toLowerCase() || '');
-      formData.append('password', data.password || 'Egresado123*');
+      formData.append('password', data.password || '');
       if (data.phone) formData.append('telefono', data.phone.trim());
       formData.append('departamento', data.dept);
       formData.append('ciudad', data.city);
@@ -468,7 +471,7 @@ class AuthService {
         numero_documento: data.docNumber?.trim() || '',
         nombre_completo: data.fullName?.trim() || '',
         correo: data.email?.trim().toLowerCase() || '',
-        password: data.password || 'Egresado123*',
+        password: data.password || '',
         telefono: data.phone?.trim() || null,
         departamento: data.dept,
         ciudad: data.city,

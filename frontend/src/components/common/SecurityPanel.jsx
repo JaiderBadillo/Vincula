@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { PASSWORD_HINT, passwordProblem } from '../../utils/passwordPolicy.js';
 import { authService } from '../../services/authService.js';
 import { GOOGLE_CLIENT_ID, formatDateTime } from './settingsApi.js';
 
@@ -61,6 +62,7 @@ export default function SecurityPanel({ request, account, setAccount, notify }) 
 
   const savePassword = (event) => {
     event.preventDefault();
+    if (passwordProblem(next)) { notify({ error: passwordProblem(next) }); return; }
     if (next !== confirmation) { notify({ error: 'Las contraseñas no coinciden.' }); return; }
     run(() => request('/contrasena', 'PUT', { contrasena_actual: current, nueva_contrasena: next }));
   };
@@ -114,15 +116,15 @@ export default function SecurityPanel({ request, account, setAccount, notify }) 
           </form>}
       </Row>
 
-      <Row title="Contraseña" value="Mínimo 10 caracteres" open={open === 'clave'} action={toggleButton('clave', 'Cambiar')}>
+      <Row title="Contraseña" value={PASSWORD_HINT} open={open === 'clave'} action={toggleButton('clave', 'Cambiar')}>
         <form onSubmit={savePassword} className="grid gap-3">
           {passwordField}
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="grid gap-1 text-xs font-semibold text-ink">Nueva contraseña
-              <input type="password" required minLength={10} maxLength={72} autoComplete="new-password" className={field} value={next} onChange={(event) => setNext(event.target.value)} />
+              <input type="password" required minLength={8} maxLength={72} autoComplete="new-password" className={field} value={next} onChange={(event) => setNext(event.target.value)} />
             </label>
             <label className="grid gap-1 text-xs font-semibold text-ink">Confirmar contraseña
-              <input type="password" required minLength={10} autoComplete="new-password" className={field} value={confirmation} onChange={(event) => setConfirmation(event.target.value)} />
+              <input type="password" required minLength={8} maxLength={72} autoComplete="new-password" className={field} value={confirmation} onChange={(event) => setConfirmation(event.target.value)} />
             </label>
           </div>
           <div className="flex justify-end"><button type="submit" disabled={busy} className={primary}>Actualizar contraseña</button></div>

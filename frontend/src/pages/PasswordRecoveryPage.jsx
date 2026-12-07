@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PASSWORD_HINT, passwordProblem } from '../utils/passwordPolicy.js';
 import { Link, useSearchParams } from 'react-router-dom';
 import { extractErrorMessage } from '../services/authService.js';
 
@@ -41,6 +42,7 @@ export default function PasswordRecoveryPage() {
 
   async function changePassword(event) {
     event.preventDefault(); setError('');
+    if (passwordProblem(password)) return setError(passwordProblem(password));
     if (password !== confirm) return setError('Las contraseñas no coinciden.');
     setBusy(true);
     try {
@@ -75,10 +77,10 @@ export default function PasswordRecoveryPage() {
           <input className={field} type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={e => setCode(e.target.value.replace(/\D/g, ''))} placeholder="000000" />
         </label>
         <label className="grid gap-2 text-sm font-semibold">Nueva contraseña
-          <input className={field} type="password" autoComplete="new-password" minLength={10} maxLength={72} required value={password} onChange={e => setPassword(e.target.value)} placeholder="Mínimo 10 caracteres" />
+          <input className={field} type="password" autoComplete="new-password" minLength={8} maxLength={72} required value={password} onChange={e => setPassword(e.target.value)} placeholder={PASSWORD_HINT} />
         </label>
         <label className="grid gap-2 text-sm font-semibold">Confirmar contraseña
-          <input className={field} type="password" autoComplete="new-password" minLength={10} maxLength={72} required value={confirm} onChange={e => setConfirm(e.target.value)} />
+          <input className={field} type="password" autoComplete="new-password" minLength={8} maxLength={72} required value={confirm} onChange={e => setConfirm(e.target.value)} />
         </label>
         <button type="submit" disabled={busy} className="rounded-xl bg-green px-5 py-3 font-semibold text-white disabled:opacity-60">{busy ? 'Guardando…' : 'Restablecer contraseña'}</button>
         <button type="button" disabled={busy} onClick={requestCode} className="text-sm font-semibold text-green disabled:opacity-60">Enviar otro código</button>

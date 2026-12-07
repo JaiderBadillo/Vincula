@@ -5,6 +5,7 @@ y Asignación de Asesores Institucionales.
 
 from typing import Optional, List, Dict, Any
 from pydantic import BaseModel, EmailStr, Field
+from app.core.password_policy import StrongPassword
 
 
 # ----------------------------------------------------------------------
@@ -173,7 +174,7 @@ class ProgramSchema(BaseModel):
 
 class AsesorCreateRequest(BaseModel):
     correo: str = Field(..., description="Correo del asesor para su cuenta de acceso")
-    password: str = Field(..., min_length=8, description="Contraseña de acceso inicial")
+    password: StrongPassword = Field(..., description="Contraseña de acceso inicial")
     nombre_completo: str = Field(..., min_length=3, max_length=150)
     telefono: Optional[str] = Field(None, max_length=50)
     cargo: Optional[str] = Field(None, max_length=100)
@@ -198,7 +199,7 @@ class AsesorItemResponse(BaseModel):
 
 class AsesorUpdateRequest(BaseModel):
     correo_institucional: Optional[EmailStr] = None
-    password_nueva: Optional[str] = Field(None, min_length=8, max_length=128)
+    password_nueva: Optional[StrongPassword] = None
     nombre_completo: Optional[str] = None
     telefono: Optional[str] = None
     cargo: Optional[str] = None

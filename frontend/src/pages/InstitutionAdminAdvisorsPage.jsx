@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { PASSWORD_HINT, passwordProblem } from '../utils/passwordPolicy.js';
 import LoadingDots from '../components/common/LoadingDots.jsx';
 import { useSearchParams } from 'react-router-dom';
 import InstitutionPortalLayout from '../components/institution/InstitutionPortalLayout.jsx';
@@ -324,8 +325,8 @@ export default function InstitutionAdminAdvisorsPage() {
     const next = {};
     if (!form.fullName.trim()) next.fullName = 'Escribe el nombre completo del asesor.';
     if (!EMAIL_PATTERN.test(form.email.trim())) next.email = 'Escribe un correo electrónico válido.';
-    if ((!editingAdvisor || form.password) && form.password.length < 8) {
-      next.password = 'La contraseña debe tener al menos 8 caracteres.';
+    if ((!editingAdvisor || form.password) && passwordProblem(form.password)) {
+      next.password = passwordProblem(form.password);
     }
     if (!form.campusIds || form.campusIds.length === 0) {
       next.campusIds = 'Selecciona al menos una sede o campus para el asesor.';
@@ -1135,7 +1136,7 @@ export default function InstitutionAdminAdvisorsPage() {
                         setForm({ ...form, password: e.target.value });
                         if (errors.password) setErrors((p) => ({ ...p, password: undefined }));
                       }}
-                      placeholder={editingAdvisor ? 'Dejar en blanco para conservar la actual' : 'Mínimo 8 caracteres'}
+                      placeholder={editingAdvisor ? 'Dejar en blanco para conservar la actual' : PASSWORD_HINT}
                       autoComplete="new-password"
                       minLength={8}
                       className={`w-full rounded-xl border bg-cream/50 px-3.5 py-2.5 text-xs text-ink placeholder:text-secondary focus:outline-none transition-colors ${errors.password ? 'border-rose-500' : 'border-sand-line focus:border-terracotta focus:bg-white'}`}

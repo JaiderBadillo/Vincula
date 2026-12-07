@@ -4,6 +4,7 @@ Esquemas Pydantic para Gestión Empresarial, Sedes Multi-Campus, Reclutadores y 
 
 from typing import Optional, List, Dict, Any
 from pydantic import BaseModel, Field, EmailStr
+from app.core.password_policy import StrongPassword
 
 
 class SubsanarDocumentoRequest(BaseModel):
@@ -95,7 +96,7 @@ class AreaSedeResponse(BaseModel):
 class ReclutadorCreateRequest(BaseModel):
     nombre_completo: str = Field(..., min_length=3, max_length=150)
     correo_corporativo: EmailStr
-    password: str = Field(..., min_length=8, description="Contraseña provisional de acceso")
+    password: StrongPassword = Field(..., description="Contraseña provisional de acceso")
     telefono: Optional[str] = Field(None, max_length=50)
     cargo: Optional[str] = Field(None, max_length=100)
     sedes_asignadas_ids: Optional[List[str]] = Field(default_factory=list, description="Lista de UUIDs de sedes")
@@ -105,7 +106,7 @@ class ReclutadorUpdateRequest(BaseModel):
     nombre_completo: Optional[str] = Field(None, min_length=3, max_length=150)
     telefono: Optional[str] = Field(None, max_length=50)
     cargo: Optional[str] = Field(None, max_length=100)
-    password: Optional[str] = Field(None, min_length=8, description="Nueva contraseña para el reclutador")
+    password: Optional[StrongPassword] = Field(None, description="Nueva contraseña para el reclutador")
     estado: Optional[str] = Field(None, description="'active', 'suspended' o 'inactive'")
 
 

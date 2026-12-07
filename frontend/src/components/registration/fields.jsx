@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { PASSWORD_HINT } from '../../utils/passwordPolicy.js';
 
 const inputBase =
   'min-h-12 w-full rounded-xl border bg-white px-4 py-3 text-sm text-ink outline-none transition-all placeholder:text-secondary/80 focus:border-green focus:ring-4 focus:ring-green/10';
@@ -72,7 +73,7 @@ export function PasswordPair({ password, setPassword, confirmPassword, setConfir
         <i className="bx bx-lock-alt text-lg text-green" /> Contraseña de tu cuenta
       </p>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field id="password" label="Contraseña" error={errors.password} hint="Mínimo 8 caracteres.">
+        <Field id="password" label="Contraseña" error={errors.password} hint={PASSWORD_HINT}>
           <PasswordInput id="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Crea una contraseña" error={errors.password} />
         </Field>
         <Field id="confirmPassword" label="Confirmar contraseña" error={errors.confirmPassword}>

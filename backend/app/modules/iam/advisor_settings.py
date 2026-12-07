@@ -20,6 +20,7 @@ from app.core.security import verify_password, get_password_hash
 from app.models.iam import Usuario, AccesoAsesorIES
 from app.models.institutions import AsesorIES, Institucion
 from app.integrations.transactional_notifications import _send_with_brevo
+from app.core.password_policy import StrongPassword
 
 advisor_only = require_role(["asesor_ies"])
 router = APIRouter(prefix="/asesor/configuracion", tags=["Configuración Asesor IES"])
@@ -33,7 +34,7 @@ class EmailChange(BaseModel):
 
 class PasswordChange(BaseModel):
     contrasena_actual: str
-    nueva_contrasena: str = Field(min_length=10, max_length=72)
+    nueva_contrasena: StrongPassword
 
 
 class GoogleLink(BaseModel):

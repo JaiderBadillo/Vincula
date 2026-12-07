@@ -34,6 +34,7 @@ router = APIRouter(prefix="/auth", tags=["IAM - Autenticación y Registro"])
 from app.modules.iam.password_reset import router as password_reset_router
 from app.modules.iam.advisor_settings import router as advisor_settings_router, record_advisor_access
 from app.modules.iam.account_settings import router as account_settings_router
+from app.core.password_policy import StrongPassword
 router.include_router(password_reset_router)
 router.include_router(advisor_settings_router)
 router.include_router(account_settings_router)
@@ -186,7 +187,7 @@ async def registro_egresado_form(
     numero_documento: str = Form(...),
     nombre_completo: str = Form(...),
     correo: str = Form(...),
-    password: Optional[str] = Form("Egresado123*"),
+    password: str = Form(...),
     telefono: Optional[str] = Form(None),
     departamento: str = Form(...),
     ciudad: str = Form(...),
@@ -256,7 +257,7 @@ async def registro_empresa_form(
     direccion: str = Form(...),
     telefono: str = Form(...),
     correo_contacto: str = Form(...),
-    password: Optional[str] = Form("Empresa123*"),
+    password: str = Form(...),
     nombre_representante_legal: str = Form(...),
     documento_representante_legal: str = Form(...),
     persona_contacto: str = Form(...),
@@ -328,7 +329,7 @@ async def registro_institucion_form(
     direccion: str = Form(...),
     sitio_web: Optional[str] = Form(None),
     correo_institucional: str = Form(...),
-    password: Optional[str] = Form("IesAdmin123*"),
+    password: str = Form(...),
     telefono: str = Form(...),
     nombre_rector: str = Form(...),
     documento_rector: Optional[str] = Form("No suministrado"),

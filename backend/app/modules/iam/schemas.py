@@ -4,6 +4,7 @@ Esquemas Pydantic para Autenticación, Registro Multirrol y Usuarios (IAM).
 
 from typing import Optional, List
 from pydantic import BaseModel, EmailStr, Field
+from app.core.password_policy import StrongPassword
 
 
 class LoginRequest(BaseModel):
@@ -33,7 +34,7 @@ class RegisterGraduateRequest(BaseModel):
     numero_documento: str
     nombre_completo: str
     correo: EmailStr
-    password: Optional[str] = Field(default="Egresado123*", min_length=6)
+    password: StrongPassword  # sin valor por defecto: nunca una clave conocida
     telefono: Optional[str] = None
     departamento: str
     ciudad: str
@@ -63,7 +64,7 @@ class RegisterCompanyRequest(BaseModel):
     direccion: str
     telefono: str
     correo_contacto: EmailStr
-    password: Optional[str] = Field(default="Empresa123*", min_length=6)
+    password: StrongPassword
     sitio_web: Optional[str] = None
     nombre_representante_legal: str
     documento_representante_legal: str
@@ -83,7 +84,7 @@ class RegisterInstitutionRequest(BaseModel):
     direccion: str
     sitio_web: Optional[str] = None
     correo_institucional: EmailStr
-    password: Optional[str] = Field(default="IesAdmin123*", min_length=6)
+    password: StrongPassword
     telefono: str
     nombre_rector: str
     documento_rector: Optional[str] = "No suministrado"
