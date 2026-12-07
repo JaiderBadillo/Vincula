@@ -1,0 +1,159 @@
+{
+ "utc": "2026-12-07T21:23:14+00:00",
+ "modelo": "gemini-embedding-001/768/t2",
+ "suelo": 0.78,
+ "techo": 0.92,
+ "peso_semantico": 0.5,
+ "textos": [
+  {
+   "variante": "con_titular",
+   "id": "P01",
+   "texto": "Analista de datos\nPython\nSQL"
+  },
+  {
+   "variante": "con_titular",
+   "id": "P02",
+   "texto": "Desarrollador web\nJavaScript\nReact"
+  },
+  {
+   "variante": "con_titular",
+   "id": "P03",
+   "texto": "Auxiliar contable\nExcel\nContabilidad"
+  },
+  {
+   "variante": "con_titular",
+   "id": "P04",
+   "texto": "Coordinador logístico\nInventarios\nExcel"
+  },
+  {
+   "variante": "con_titular",
+   "id": "P05",
+   "texto": "Técnico de redes\nCisco\nRedes"
+  },
+  {
+   "variante": "con_titular",
+   "id": "P06",
+   "texto": "Analista de calidad\nISO 9001\nControl de Calidad"
+  },
+  {
+   "variante": "con_titular",
+   "id": "P07",
+   "texto": "Diseñador mecánico\nAutoCAD\nSolidWorks"
+  },
+  {
+   "variante": "con_titular",
+   "id": "P08",
+   "texto": "Analista comercial\nVentas\nExcel"
+  },
+  {
+   "variante": "con_titular",
+   "id": "P09",
+   "texto": "Técnico de soporte\nLinux\nRedes"
+  },
+  {
+   "variante": "con_titular",
+   "id": "P10",
+   "texto": "Analista de talento\nSelección\nNómina"
+  },
+  {
+   "variante": "sin_titular",
+   "id": "P01",
+   "texto": "Python\nSQL"
+  },
+  {
+   "variante": "sin_titular",
+   "id": "P02",
+   "texto": "JavaScript\nReact"
+  },
+  {
+   "variante": "sin_titular",
+   "id": "P03",
+   "texto": "Excel\nContabilidad"
+  },
+  {
+   "variante": "sin_titular",
+   "id": "P04",
+   "texto": "Inventarios\nExcel"
+  },
+  {
+   "variante": "sin_titular",
+   "id": "P05",
+   "texto": "Cisco\nRedes"
+  },
+  {
+   "variante": "sin_titular",
+   "id": "P06",
+   "texto": "ISO 9001\nControl de Calidad"
+  },
+  {
+   "variante": "sin_titular",
+   "id": "P07",
+   "texto": "AutoCAD\nSolidWorks"
+  },
+  {
+   "variante": "sin_titular",
+   "id": "P08",
+   "texto": "Ventas\nExcel"
+  },
+  {
+   "variante": "sin_titular",
+   "id": "P09",
+   "texto": "Linux\nRedes"
+  },
+  {
+   "variante": "sin_titular",
+   "id": "P10",
+   "texto": "Selección\nNómina"
+  },
+  {
+   "variante": "vacante",
+   "id": "V01",
+   "texto": "Analista de datos\nPython\nPower BI\nSQL"
+  },
+  {
+   "variante": "vacante",
+   "id": "V02",
+   "texto": "Desarrollador web\nJavaScript\nGit\nReact"
+  },
+  {
+   "variante": "vacante",
+   "id": "V03",
+   "texto": "Auxiliar contable\nExcel\nFacturación\nContabilidad"
+  },
+  {
+   "variante": "vacante",
+   "id": "V04",
+   "texto": "Coordinador logístico\nInventarios\nLogística\nExcel"
+  },
+  {
+   "variante": "vacante",
+   "id": "V05",
+   "texto": "Técnico de redes\nCisco\nLinux\nRedes"
+  },
+  {
+   "variante": "vacante",
+   "id": "V06",
+   "texto": "Analista de calidad\nISO 9001\nMinitab\nControl de Calidad"
+  },
+  {
+   "variante": "vacante",
+   "id": "V07",
+   "texto": "Diseñador mecánico\nAutoCAD\nMetrología\nSolidWorks"
+  },
+  {
+   "variante": "vacante",
+   "id": "V08",
+   "texto": "Analista comercial\nVentas\nCRM\nExcel"
+  },
+  {
+   "variante": "vacante",
+   "id": "V09",
+   "texto": "Técnico de soporte\nLinux\nServicio al cliente\nRedes"
+  },
+  {
+   "variante": "vacante",
+   "id": "V10",
+   "texto": "Analista de talento\nSelección\nComunicación asertiva\nNómina"
+  }
+ ]
+}
