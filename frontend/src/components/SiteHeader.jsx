@@ -12,7 +12,7 @@ const navItems = [
 function Brand() {
   return (
     <a className="flex items-center gap-3 text-white no-underline" href="#inicio" aria-label="Vincula, inicio">
-      <BrandMark className="h-9" onDark />
+      <BrandMark className="h-9" />
       <span className="grid gap-0.5">
         <span className="font-display text-sm font-bold tracking-[0.12em]">VINCULA</span>
         <span className="text-xs text-white/55">Red de talento universitario</span>

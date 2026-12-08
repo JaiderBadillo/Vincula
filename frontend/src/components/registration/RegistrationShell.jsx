@@ -101,7 +101,7 @@ export default function RegistrationShell({ copy, steps, step, onGoStep, banner,
         <div className="pointer-events-none absolute -bottom-32 -left-20 size-96 rounded-full bg-lime/10 blur-3xl" />
         <div className="sticky top-0 flex min-h-screen flex-col justify-between p-10 xl:p-12">
           <Link to="/" className="inline-flex no-underline" aria-label="Vincula, volver al inicio">
-            <BrandMark onDark className="h-12" />
+            <BrandMark className="h-12" />
           </Link>
 
           <div>

@@ -253,7 +253,7 @@ def _generate_vincula_email_html(
 
     # Logo alojado en el frontend (los clientes de correo no cargan imágenes adjuntas CID de forma fiable);
     # va dentro de una insignia blanca porque el encabezado del correo es oscuro.
-    logo = f"""<span style="display: inline-block; background-color: #FFFFFF; border-radius: 14px; padding: 8px 16px;"><img src="{LOGO_URL}" width="76" height="54" alt="Vincula" style="display: block; border: 0;" /></span>"""
+    logo = f"""<span style="display: inline-block; background-color: #FFFFFF; border-radius: 14px; padding: 8px 16px;"><img src="{LOGO_URL}" width="52" height="52" alt="Vincula" style="display: block; border: 0;" /></span>"""
 
     return f"""<!DOCTYPE html>
 <html lang="es">

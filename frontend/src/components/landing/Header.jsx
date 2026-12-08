@@ -29,7 +29,7 @@ export default function Header() {
           href="#inicio"
           aria-label="Vincula, inicio"
         >
-          <BrandMark className="h-9" onDark />
+          <BrandMark className="h-9" />
           <span className="grid gap-y-0.5">
             <span className="font-display text-base font-medium leading-none tracking-[-0.01em] text-[#f3f6f7]">
               Vincula
