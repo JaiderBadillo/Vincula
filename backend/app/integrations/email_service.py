@@ -1,13 +1,11 @@
 """
 Servicio Transaccional de Correo Electrónico vía Gmail SMTP.
 Diseño visual alineado con el sistema de diseño de la plataforma Vincula:
-- Paleta oficial: Ink (#001A23), Forest Green (#336F24), Lime (#B1CC74),
-  Page (#FBFCF9), Panel (#E9EFF2), Line (#DCE4E6), Blue Muted (#284D5D).
+- Paleta oficial: Ink (#001A23), Teal (#06806F, verde del logo oscurecido para texto blanco),
+  Page (#F7F9FC), Panel (#E9EFF2), Line (#DCE4E6), Blue Muted (#284D5D).
 - Soporta envíos asíncronos mediante asyncio.to_thread sin bloquear FastAPI.
 """
 
-import os
-import re
 import time
 import smtplib
 import asyncio
@@ -15,7 +13,6 @@ import logging
 from typing import Dict, Any, Optional, List, Tuple
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
-from email.mime.image import MIMEImage
 
 from app.core.config import settings
 
@@ -133,7 +130,7 @@ def _build_metadata_card_html(rows: List[Tuple[str, str]]) -> str:
         )
 
     return f"""
-    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FBFCF9; border: 1px solid #DCE4E6; border-radius: 12px; margin: 20px 0; border-collapse: separate; overflow: hidden;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #F7F9FC; border: 1px solid #DCE4E6; border-radius: 12px; margin: 20px 0; border-collapse: separate; overflow: hidden;">
         {''.join(trs)}
     </table>
     """
@@ -145,7 +142,7 @@ def _build_pipeline_tracker_html(current_stage_raw: str) -> str:
 
     if norm_current == "descartados":
         return """
-        <div style="background-color: #FBFCF9; border: 1px solid #DCE4E6; border-radius: 12px; padding: 16px 18px; margin: 20px 0;">
+        <div style="background-color: #F7F9FC; border: 1px solid #DCE4E6; border-radius: 12px; padding: 16px 18px; margin: 20px 0;">
             <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #718188; margin-bottom: 6px;">
                 ESTADO DEL PROCESO DE SELECCIÓN
             </div>
@@ -168,7 +165,7 @@ def _build_pipeline_tracker_html(current_stage_raw: str) -> str:
     return f"""
     <div style="margin: 24px 0 8px; text-align: center;">
         <div style="font-size: 13px; font-weight: 700; color: #001A23; margin-bottom: 14px;">Así va tu proceso de selección</div>
-        <img src="cid:vincula_fase_{current_idx + 1}" width="520" alt="Fase {stage['step']} de 5: {stage['label']}" style="display: block; margin: 0 auto; max-width: 100%; height: auto; border: 0;" />
+        <img src="{FASES_URL}/vincula_fase_{current_idx + 1}.gif" width="520" alt="Fase {stage['step']} de 5: {stage['label']}" style="display: block; margin: 0 auto; max-width: 100%; height: auto; border: 0;" />
         <div style="font-size: 13px; color: #4A5A61; line-height: 1.55; margin-top: 10px;">{stage['description']}</div>
     </div>
     """
@@ -220,7 +217,7 @@ def _generate_vincula_email_html(
     if cta_text and cta_url:
         button_html = f"""
         <div style="text-align: center; margin: 26px 0 6px;">
-            <a href="{cta_url}" style="background-color: #336F24; color: #FFFFFF; text-decoration: none; padding: 13px 30px; border-radius: 999px; font-weight: 700; font-size: 14px; display: inline-block;">{cta_text}</a>
+            <a href="{cta_url}" style="background-color: #06806F; color: #FFFFFF; text-decoration: none; padding: 13px 30px; border-radius: 999px; font-weight: 700; font-size: 14px; display: inline-block;">{cta_text}</a>
         </div>"""
 
     steps_html = ""
@@ -229,7 +226,7 @@ def _generate_vincula_email_html(
             width = int(100 / len(steps_items))
             cols = "".join(
                 f"""<td width="{width}%" valign="top" style="padding: 0 8px; text-align: center;">
-                    <div style="width: 40px; height: 40px; line-height: 40px; margin: 0 auto 10px; border-radius: 50%; background-color: #EEF5EC; color: #336F24; font-size: 16px; font-weight: 800;">{i}</div>
+                    <div style="width: 40px; height: 40px; line-height: 40px; margin: 0 auto 10px; border-radius: 50%; background-color: #E6F4F1; color: #06806F; font-size: 16px; font-weight: 800;">{i}</div>
                     <div style="font-size: 13px; color: #4A5A61; line-height: 1.55;">{item}</div>
                 </td>"""
                 for i, item in enumerate(steps_items, 1)
@@ -292,11 +289,11 @@ def _generate_vincula_email_html(
                     <tr>
                         <td align="center" style="padding: 8px 24px 30px;">
                             <div style="font-size: 12px; font-weight: 700; margin-bottom: 14px;">
-                                <a href="https://vincula-henna.vercel.app/login" style="color: #336F24; text-decoration: none;">Ingresar</a>
+                                <a href="https://vincula-henna.vercel.app/login" style="color: #06806F; text-decoration: none;">Ingresar</a>
                                 <span style="color: #9AA8AE;"> | </span>
-                                <a href="https://vincula-henna.vercel.app" style="color: #336F24; text-decoration: none;">Ayuda y contacto</a>
+                                <a href="https://vincula-henna.vercel.app" style="color: #06806F; text-decoration: none;">Ayuda y contacto</a>
                                 <span style="color: #9AA8AE;"> | </span>
-                                <a href="https://vincula-henna.vercel.app" style="color: #336F24; text-decoration: none;">Privacidad</a>
+                                <a href="https://vincula-henna.vercel.app" style="color: #06806F; text-decoration: none;">Privacidad</a>
                             </div>
                             <p style="margin: 0 0 12px; font-size: 11px; color: #718188; line-height: 1.6;">
                                 Vincula nunca te pedirá tu contraseña por correo. Si no reconoces esta actividad, ignora este mensaje.
@@ -316,6 +313,7 @@ def _generate_vincula_email_html(
 
 
 LOGO_URL = "https://vincula-henna.vercel.app/logo-vincula.png"  # public/logo-vincula.png del frontend
+FASES_URL = "https://vincula-henna.vercel.app/email"  # public/email/vincula_fase_N.gif; Brevo no envía imágenes adjuntas (cid)
 
 class EmailService:
     """Servicio para enviar correos transaccionales de Vincula vía Gmail SMTP."""
@@ -349,16 +347,6 @@ class EmailService:
         alt.attach(MIMEText(plain_body, "plain", "utf-8"))
         alt.attach(MIMEText(html_body, "html", "utf-8"))
         msg.attach(alt)
-
-        assets_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "email_assets")
-        for cid in sorted(set(re.findall(r"cid:([A-Za-z0-9_]+)", html_body))):
-            img_path = os.path.join(assets_dir, f"{cid}.gif")
-            if os.path.isfile(img_path):
-                with open(img_path, "rb") as fh:
-                    img = MIMEImage(fh.read(), _subtype="gif")
-                img.add_header("Content-ID", f"<{cid}>")
-                img.add_header("Content-Disposition", "inline", filename=f"{cid}.gif")
-                msg.attach(img)
 
         last_error = None
         for attempt in range(1, 4):

@@ -21,9 +21,11 @@ class TransactionalNotificationTests(unittest.IsolatedAsyncioTestCase):
                     "codigo": "VAC-01", "candidato": "Carlos Ruiz",
                 })
                 self.assertTrue(subject and plain)
-                self.assertIn("#336F24", html)
+                self.assertIn("#06806F", html)
                 self.assertIn("Ana &lt;Test&gt;", html)
-                self.assertNotIn("cid:vincula_logo", html)
+                self.assertNotIn("cid:", html)  # Brevo no envía imágenes adjuntas
+                if kind == "fase_postulacion":
+                    self.assertIn("https://vincula-henna.vercel.app/email/vincula_fase_4.gif", html)
 
     async def test_returns_false_when_brevo_is_not_configured(self):
         with patch("app.integrations.transactional_notifications.settings") as config:
