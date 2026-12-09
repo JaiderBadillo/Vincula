@@ -23,8 +23,39 @@ window.fetch = createSessionFetch({
   },
 });
 
+/** Un error al pintar una vista deja un aviso con salida, no la página en blanco. */
+class RenderErrorBoundary extends React.Component {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error) {
+    console.error('[Vincula] Error al mostrar la vista:', error);
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <main className="grid min-h-screen place-items-center bg-page p-6 text-center">
+        <div className="max-w-md">
+          <h1 className="m-0 font-display text-xl font-bold text-ink">No se pudo mostrar esta página</h1>
+          <p className="m-0 mt-2 text-sm text-secondary">Ocurrió un error al cargar la vista. Recarga para intentarlo de nuevo; tus datos no se perdieron.</p>
+          <button type="button" onClick={() => window.location.reload()}
+            className="mt-5 cursor-pointer rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-white hover:bg-ink-soft">
+            Recargar
+          </button>
+        </div>
+      </main>
+    );
+  }
+}
+
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <App />
+    <RenderErrorBoundary>
+      <App />
+    </RenderErrorBoundary>
   </React.StrictMode>,
 );

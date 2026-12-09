@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDeepLink } from '../hooks/useDeepLink.js';
 import VinculaAdminLayout from '../components/admin/VinculaAdminLayout.jsx';
 import { moderationService } from '../services/moderationService.js';
@@ -76,7 +76,11 @@ function Empty({ children }) {
 export default function VinculaAdminModerationPage() {
   const [tab, setTab] = useState('reportes');
   const [reportFilter, setReportFilter] = useState('pendiente');
-  const [data, setData] = useState(null);
+  // Cada respuesta va marcada con su pestaña: al cambiar de pestaña no se pintan datos de otra (los
+  // reportes, el historial y las cuentas tienen formas distintas y mezclarlos rompía la vista).
+  const [result, setResult] = useState(null);
+  const data = result?.tab === tab ? result.data : null;
+  const latest = useRef(0);  // solo cuenta la última petición; una lenta anterior no la pisa
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
@@ -105,6 +109,7 @@ export default function VinculaAdminModerationPage() {
 
   const load = useCallback(async () => {
     if (tab === 'cuentas') return;
+    const req = ++latest.current;
     setLoading(true);
     setError('');
     try {
@@ -113,24 +118,30 @@ export default function VinculaAdminModerationPage() {
         inhabilitadas: () => moderationService.listDisabledVacancies(),
         historial: () => moderationService.listHistory(),
       };
-      setData(await loaders[tab]());
+      const res = await loaders[tab]();
+      if (req === latest.current) setResult({ tab, data: res });
     } catch (err) {
-      setData(null);
-      setError(err.message);
+      if (req === latest.current) { setResult(null); setError(err.message); }
     } finally {
-      setLoading(false);
+      if (req === latest.current) setLoading(false);
     }
   }, [tab, reportFilter]);
 
-  useEffect(() => { setData(null); void load(); }, [load]);
+  useEffect(() => { setResult(null); void load(); }, [load]);
 
   async function search(event) {
     event.preventDefault();
+    const req = ++latest.current;
     setLoading(true);
     setError('');
-    try { setData(await moderationService.searchAccounts(query)); }
-    catch (err) { setData(null); setError(err.message); }
-    finally { setLoading(false); }
+    try {
+      const res = await moderationService.searchAccounts(query);
+      if (req === latest.current) setResult({ tab: 'cuentas', data: res });
+    } catch (err) {
+      if (req === latest.current) { setResult(null); setError(err.message); }
+    } finally {
+      if (req === latest.current) setLoading(false);
+    }
   }
 
   /** Abre el diálogo y, al confirmar, ejecuta la acción, avisa y recarga la vista. */
@@ -142,7 +153,7 @@ export default function VinculaAdminModerationPage() {
           const res = await action(reason);
           setToast(res.mensaje);
           setDialog(null);
-          if (tab === 'cuentas' && query.trim().length >= 3) setData(await moderationService.searchAccounts(query));
+          if (tab === 'cuentas' && query.trim().length >= 3) setResult({ tab: 'cuentas', data: await moderationService.searchAccounts(query) });
           else await load();
         } catch (err) {
           setToast(`No se pudo completar: ${err.message}`);
