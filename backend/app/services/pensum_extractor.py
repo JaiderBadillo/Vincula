@@ -34,7 +34,7 @@ SEMESTER_PATTERNS = [
 ]
 
 SKIP_BOILERPLATE = [
-    "unidades tecnologicas", "facultad de ciencias", "programa academico",
+    "unidades tecnologicas", "universitaria tecnologica", "facultad de ciencias", "programa academico",
     "modalidad presencial", "lugar de desarrollo", "malla curricular", "docencia",
     "total tiempos", "nivel tecnologico", "ciclo tecnologico",
     "creditos", "propedeutico", "area de formacion", "pagina", "version",

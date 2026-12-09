@@ -193,7 +193,7 @@ export default function InstitutionRegistrationPage() {
           <div className="space-y-5">
             <div className="grid gap-4 sm:grid-cols-[1fr_minmax(0,11rem)]">
               <Field id="legalName" label="Nombre oficial de la institución" error={errors.legalName}>
-                <TextInput id="legalName" value={legalName} onChange={(e) => setLegalName(e.target.value)} placeholder="Ej: Unidades Tecnológicas de Santander" autoComplete="organization" error={errors.legalName} />
+                <TextInput id="legalName" value={legalName} onChange={(e) => setLegalName(e.target.value)} placeholder="Ej: Universitaria Tecnológica de Santander" autoComplete="organization" error={errors.legalName} />
               </Field>
               <Field id="acronym" label="Sigla (opcional)">
                 <TextInput id="acronym" value={acronym} onChange={(e) => setAcronym(e.target.value)} placeholder="Ej: UTS" />

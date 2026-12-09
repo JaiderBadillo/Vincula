@@ -30,7 +30,7 @@ export const INITIAL_CREDENTIALS = {
     roleId: 'institution_admin',
     roleLabel: 'Administrador IES (UTS)',
     category: 'Institución de Educación Superior',
-    name: 'Unidades Tecnológicas de Santander',
+    name: 'Universitaria Tecnológica de Santander',
     email: 'ies@uts.edu.co',
     password: 'IesAdmin123*',
     lastChanged: 'Hoy',

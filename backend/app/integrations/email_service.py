@@ -299,7 +299,7 @@ def _generate_vincula_email_html(
                                 Vincula nunca te pedirá tu contraseña por correo. Si no reconoces esta actividad, ignora este mensaje.
                             </p>
                             <p style="margin: 0; font-size: 11px; color: #718188; line-height: 1.6;">
-                                Recibes este correo por tu actividad en Vincula, la bolsa de empleo de las Unidades Tecnológicas de Santander e IES aliadas.
+                                Recibes este correo por tu actividad en Vincula, la bolsa de empleo de la Universitaria Tecnológica de Santander e IES aliadas.
                                 Tus datos están protegidos bajo la Ley 1581 de 2012 &middot; Bucaramanga, Colombia.
                             </p>
                         </td>
