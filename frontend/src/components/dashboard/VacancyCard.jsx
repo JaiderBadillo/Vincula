@@ -1,4 +1,5 @@
 import { formatClosingLabel } from '../../utils/formatters.js';
+import CompanyLogoBadge from '../common/CompanyLogoBadge.jsx';
 
 // Misma tarjeta para guardadas (clara) y alto match (oscura, con los colores de la marca).
 const TONES = {
@@ -27,9 +28,7 @@ export default function VacancyCard({ job, tone = 'light', isApplied = false, on
       <div>
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <span className={`grid size-11 shrink-0 place-items-center rounded-xl text-xs font-bold font-display shadow-xs ${tone === 'dark' ? 'bg-white/10 text-lime' : job.companyLogoBg}`}>
-              {(job.companyShort || job.company || '').slice(0, 3).toUpperCase()}
-            </span>
+            <CompanyLogoBadge item={job} sizeClass="size-11" borderClass="" className="text-xs font-bold shadow-xs" fallbackClass={tone === 'dark' ? 'bg-white/10 text-lime' : undefined} />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 truncate">
                 <span className={`font-display text-sm font-bold truncate ${t.company}`}>{job.company}</span>

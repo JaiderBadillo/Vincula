@@ -42,6 +42,7 @@ export function mapVacancyDetail(v) {
     companySize: '',
     companyFounded: '',
     companyWebsite: v.empresa?.sitio_web || '',
+    companyLogo: v.empresa_logo || v.empresa?.url_logo || null,
     companyCover: vacancyCoverUrl(v) || v.empresa_logo || '',
     companyLogoBg: 'bg-ink',
     workplacePhotos: [],

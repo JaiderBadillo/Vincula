@@ -14,6 +14,7 @@ import { applicationService } from '../services/applicationService.js';
 import { aiService } from '../services/aiService.js';
 import { authService } from '../services/authService.js';
 import { mapVacancyDetail } from '../utils/vacancyDetail.js';
+import CompanyLogoBadge from '../components/common/CompanyLogoBadge.jsx';
 
 const MODE_OPTIONS = [
   { value: '', label: 'Todas las modalidades' },
@@ -714,9 +715,7 @@ export default function VacanciesPage() {
                         {/* Company row */}
                         <div className="flex items-center justify-between gap-3">
                           <div className="flex items-center gap-2.5">
-                            <span className={`grid size-9 place-items-center rounded-xl text-xs font-black shadow-xs font-display ${job.companyLogoBg}`}>
-                              {job.companyShort.slice(0, 3).toUpperCase()}
-                            </span>
+                            <CompanyLogoBadge item={job} borderClass="" className="text-xs font-black shadow-xs" />
                             <div>
                               <div className="flex items-center gap-1.5">
                                 <span className="font-display text-sm font-bold text-ink">
@@ -827,9 +826,7 @@ export default function VacanciesPage() {
                       {/* Company identity over banner bottom */}
                       <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3 text-white">
                         <div className="flex items-center gap-3.5">
-                          <span className={`grid size-14 place-items-center rounded-2xl text-base font-black shadow-lg font-display border-2 border-white/30 ${selectedJob.companyLogoBg}`}>
-                            {selectedJob.companyShort.slice(0, 3).toUpperCase()}
-                          </span>
+                          <CompanyLogoBadge item={selectedJob} sizeClass="size-14" roundedClass="rounded-2xl" borderClass="border-2 border-white/30" className="text-base font-black shadow-lg" />
                           <div>
                             <div className="flex items-center gap-1.5">
                               <h2 className="m-0 font-display text-lg sm:text-xl font-bold leading-tight">
@@ -1285,9 +1282,7 @@ export default function VacanciesPage() {
                         </div>
 
                         <div className="absolute bottom-3 left-4 flex items-center gap-2.5 text-white">
-                          <span className={`grid size-10 place-items-center rounded-xl text-xs font-black shadow-lg font-display ${job.companyLogoBg}`}>
-                            {job.companyShort.slice(0, 3).toUpperCase()}
-                          </span>
+                          <CompanyLogoBadge item={job} sizeClass="size-10" borderClass="" className="text-xs font-black shadow-lg" />
                           <div>
                             <span className="font-display text-sm font-bold text-white block">
                               {job.company}
@@ -1365,9 +1360,7 @@ export default function VacanciesPage() {
           <div className="relative w-full max-w-lg rounded-2xl border border-line bg-white p-6 shadow-hero animate-rise-in">
             <div className="flex items-start justify-between gap-3 border-b border-line-soft pb-4">
               <div className="flex items-center gap-3">
-                <span className={`grid size-11 place-items-center rounded-xl text-xs font-bold font-display ${applyModalJob.companyLogoBg}`}>
-                  {applyModalJob.companyShort.slice(0, 3).toUpperCase()}
-                </span>
+                <CompanyLogoBadge item={applyModalJob} sizeClass="size-11" borderClass="" className="text-xs font-bold" />
                 <div>
                   <h3 className="m-0 font-display text-base font-bold text-ink">
                     Postularme a {applyModalJob.title}

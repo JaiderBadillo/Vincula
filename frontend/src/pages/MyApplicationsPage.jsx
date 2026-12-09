@@ -1,55 +1,13 @@
 import GraduatePageHero from '../components/dashboard/GraduatePageHero.jsx';
 import { useDeepLink } from '../hooks/useDeepLink.js';
 import LoadingDots from '../components/common/LoadingDots.jsx';
+import CompanyLogoBadge, { resolveApiMediaUrl } from '../components/common/CompanyLogoBadge.jsx';
 import { graduatePhotos } from '../data/graduateImages.js';
 import { useEffect, useMemo, useState } from 'react';
 import GraduatePortalLayout from '../components/dashboard/GraduatePortalLayout.jsx';
 import { phaseDefinitions } from '../data/proposalApplications.js';
 import { applicationService } from '../services/applicationService.js';
 import { isPastInterview, plural } from '../utils/formatters.js';
-
-const API_BASE_URL = import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
-const API_ORIGIN = API_BASE_URL.replace(/\/api\/v1\/?$/, '');
-
-function resolveApiMediaUrl(url) {
-  if (!url || typeof url !== 'string') return null;
-  if (/^(https?:|data:|blob:)/i.test(url)) return url;
-  if (url.startsWith('/api/')) return `${API_ORIGIN}${url}`;
-  return url;
-}
-
-function CompanyLogoBadge({ app, sizeClass = 'size-9', roundedClass = 'rounded-xl', borderClass = 'border border-line' }) {
-  const [failed, setFailed] = useState(false);
-  const logoSrc = resolveApiMediaUrl(app?.companyLogo);
-  const shortCode = (app?.companyShort || app?.companyName || 'EM').slice(0, 3).toUpperCase();
-
-  useEffect(() => {
-    setFailed(false);
-  }, [logoSrc]);
-
-  if (logoSrc && !failed) {
-    return (
-      <span
-        className={`grid ${sizeClass} shrink-0 place-items-center overflow-hidden ${roundedClass} bg-white p-1 shadow-2xs ${borderClass}`}
-      >
-        <img
-          src={logoSrc}
-          alt={app?.companyName || 'Logo de empresa'}
-          className="size-full object-contain"
-          onError={() => setFailed(true)}
-        />
-      </span>
-    );
-  }
-
-  return (
-    <span
-      className={`grid ${sizeClass} shrink-0 place-items-center ${roundedClass} text-xs font-bold font-display shadow-2xs ${borderClass} ${app?.companyLogoBg || 'bg-ink text-white'}`}
-    >
-      {shortCode}
-    </span>
-  );
-}
 
 const phaseOptions = [
   { value: '1', label: 'Fase 1: Postulación recibida', shortLabel: 'Fase 1', dot: 'bg-amber-500' },
@@ -509,7 +467,7 @@ export default function MyApplicationsPage() {
                         {/* Company header row */}
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <CompanyLogoBadge app={app} sizeClass="size-9" roundedClass="rounded-xl" />
+                            <CompanyLogoBadge item={app} sizeClass="size-9" roundedClass="rounded-xl" />
                             <div className="min-w-0">
                               <span className="font-display text-xs font-bold text-ink truncate block">
                                 {app.companyName}
@@ -597,7 +555,7 @@ export default function MyApplicationsPage() {
                       <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
                         <div className="flex items-center gap-3">
                           <CompanyLogoBadge
-                            app={selectedApp}
+                            item={selectedApp}
                             sizeClass="size-12"
                             roundedClass="rounded-xl"
                             borderClass="border border-white/30 shadow-lg"
@@ -887,7 +845,7 @@ export default function MyApplicationsPage() {
           <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl border border-line bg-white shadow-hero animate-rise-in p-5 space-y-5">
             <div className="flex items-center justify-between border-b border-line-soft pb-3">
               <div className="flex items-center gap-2.5">
-                <CompanyLogoBadge app={selectedApp} sizeClass="size-9" roundedClass="rounded-xl" />
+                <CompanyLogoBadge item={selectedApp} sizeClass="size-9" roundedClass="rounded-xl" />
                 <div>
                   <h3 className="m-0 font-display text-sm font-bold text-ink">{selectedApp.companyName}</h3>
                   <span className="text-[0.65rem] text-secondary">{selectedApp.location}</span>

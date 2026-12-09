@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import CompanyLogoBadge from '../common/CompanyLogoBadge.jsx';
 import { vacancyService } from '../../services/vacancyService.js';
 import { formatClosingLabel } from '../../utils/formatters.js';
 import ReportVacancyModal from './ReportVacancyModal.jsx';
@@ -154,11 +155,7 @@ export default function GridVacancyDetailModal({
             {/* Identidad de la empresa y título */}
             <div className="absolute bottom-4 left-5 right-5 sm:right-32 flex items-end justify-between gap-4 text-white">
               <div className="flex items-center gap-3.5 min-w-0">
-                <span
-                  className={`grid size-12 sm:size-14 shrink-0 place-items-center rounded-2xl text-sm sm:text-base font-black shadow-xl font-display border-2 border-white/30 ${job.companyLogoBg}`}
-                >
-                  {job.companyShort.slice(0, 3).toUpperCase()}
-                </span>
+                <CompanyLogoBadge item={job} sizeClass="size-12 sm:size-14" roundedClass="rounded-2xl" borderClass="border-2 border-white/30" className="text-sm sm:text-base font-black shadow-xl" />
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="m-0 font-display text-base sm:text-lg font-bold leading-tight truncate">
