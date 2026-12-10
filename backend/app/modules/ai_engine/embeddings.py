@@ -22,6 +22,7 @@ from sqlalchemy import text
 
 from app.core.circuit import CircuitBreaker
 from app.core.config import settings
+from app.modules.ai_engine.redaction import redact_contact
 
 logger = logging.getLogger(__name__)
 
@@ -67,7 +68,7 @@ async def embed(texts: list) -> list:
     vectors = []
     async with httpx.AsyncClient(timeout=PROVIDER_TIMEOUT) as client:
         for start in range(0, len(texts), BATCH):
-            body = {"requests": [{"model": f"models/{settings.EMBEDDINGS_MODEL}", "content": {"parts": [{"text": t}]},
+            body = {"requests": [{"model": f"models/{settings.EMBEDDINGS_MODEL}", "content": {"parts": [{"text": redact_contact(t)}]},
                                   "taskType": "SEMANTIC_SIMILARITY", "outputDimensionality": settings.EMBEDDINGS_DIM}
                                  for t in texts[start:start + BATCH]]}
             response = await client.post(url, headers={"x-goog-api-key": settings.GEMINI_API_KEY}, json=body)
